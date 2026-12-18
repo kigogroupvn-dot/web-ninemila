@@ -281,23 +281,26 @@
     catch { throw new Error("Sai mật khẩu."); }
   }
   function layToken() {
-    const t = sessionStorage.getItem(K_TOKEN) || localStorage.getItem(K_TOKEN);
+    // chỉ giữ trong tab đang mở (đóng tab là mất), không lưu lại trên máy
+    try { localStorage.removeItem(K_TOKEN); } catch {}
+    const t = sessionStorage.getItem(K_TOKEN);
     if (t) return Promise.resolve(t);
     return new Promise((ok, huy) => {
-      const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Máy này sẽ nhớ cho những lần sau.</p>
-        <label>Mật khẩu</label><input type="password" autocomplete="current-password">
-        <label style="font-weight:400"><input type="checkbox" checked> Nhớ trên máy này</label>
+      const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Máy không lưu lại: đóng tab là phải nhập lại.</p>
+        <label>Mật khẩu</label><input type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label style="font-weight:400;cursor:pointer"><input type="checkbox" data-hien> Hiện mật khẩu</label>
+        <p style="font-size:13px">Nếu gõ không ra chữ: tắt bộ gõ tiếng Việt (Unikey/EVKey chuyển sang E) rồi gõ lại.</p>
         <p class="loi" hidden></p><div class="nut"><button data-d>Hủy</button><button class="chinh" data-ok>Mở khóa</button></div>`);
-      const i = $("input[type=password]", md), loi = $(".loi", md);
+      const i = $(".hop > input", md), loi = $(".loi", md);
       const thu = async () => {
         loi.hidden = true; $("[data-ok]", md).disabled = true;
         try {
           const t = await moKhoa(i.value);
           sessionStorage.setItem(K_TOKEN, t);
-          if ($("input[type=checkbox]", md).checked) localStorage.setItem(K_TOKEN, t);
           md.remove(); ok(t);
         } catch (e) { loi.textContent = e.message; loi.hidden = false; $("[data-ok]", md).disabled = false; }
       };
+      $("[data-hien]", md).onchange = (e) => { i.type = e.target.checked ? "text" : "password"; i.focus(); };
       $("[data-ok]", md).onclick = thu; i.onkeydown = (e) => e.key === "Enter" && thu();
       $("[data-d]", md).onclick = () => { md.remove(); huy(new Error("huy")); };
       $(".x", md).onclick = $("[data-d]", md).onclick;
@@ -308,7 +311,7 @@
   // ---------- lưu lên GitHub (1 lần commit) ----------
   async function gh(token, p, opt = {}) {
     const r = await fetch(API + p, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json", ...(opt.headers || {}) }, cache: "no-store" });
-    if (r.status === 401) { sessionStorage.removeItem(K_TOKEN); localStorage.removeItem(K_TOKEN); throw new Error("Chìa khóa GitHub hết hạn hoặc bị thu hồi. Báo người quản lý tạo chìa khóa mới ở trang cài đặt."); }
+    if (r.status === 401) { sessionStorage.removeItem(K_TOKEN); throw new Error("Chìa khóa GitHub hết hạn hoặc bị thu hồi. Báo người quản lý tạo chìa khóa mới ở trang cài đặt."); }
     if (!r.ok) throw Object.assign(new Error("GitHub báo lỗi " + r.status + ": " + (await r.text()).slice(0, 160)), { status: r.status });
     return r.status === 204 ? null : r.json();
   }
