@@ -10,7 +10,8 @@
     "tinhTrang": [
       "rung-toc",
       "gau-ngua",
-      "dau-bet"
+      "dau-bet",
+      "da-dau-kho"
     ],
     "dungTich": "500ml",
     "huong": "Hương bưởi",
@@ -117,7 +118,7 @@
         ],
         [
           "Bảo quản",
-          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+          "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
         ],
         [
           "Xuất xứ",
@@ -165,7 +166,8 @@
     "buoc": "buoc-3",
     "tinhTrang": [
       "rung-toc",
-      "dau-bet"
+      "dau-bet",
+      "da-dau-kho"
     ],
     "dungTich": "120ml",
     "huong": "Cỏ roi ngựa, cam chanh",
@@ -271,7 +273,7 @@
         ],
         [
           "Bảo quản",
-          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+          "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
         ],
         [
           "Xuất xứ",
@@ -495,7 +497,7 @@
         ],
         [
           "Bảo quản",
-          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát."
+          "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
         ],
         [
           "Xuất xứ",

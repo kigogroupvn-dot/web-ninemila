@@ -18,7 +18,13 @@ export const galSp = (sp: SanPham) => Array.from({ length: sp.soAnh }, (_, i) =>
 
 export const spTheoId = (id: string) => SP.find((s) => s.id === id);
 export const spTheoBuoc = (buoc: string) => SP.filter((s) => s.buoc === buoc);
-export const spTheoTinhTrang = (tt: string) => SP.filter((s) => s.tinhTrang.includes(tt));
+/** Sản phẩm theo tình trạng: các sản phẩm xếp sẵn trong danh-muc.json (tinhTrang[].sp) đứng trước, theo đúng thứ tự đó. */
+export const spTheoTinhTrang = (tt: string) => {
+  const thuTu: string[] = (DM.tinhTrang.find((t) => t.id === tt) as any)?.sp || [];
+  const ds = SP.filter((s) => s.tinhTrang.includes(tt) || thuTu.includes(s.id));
+  const vt = (id: string) => (thuTu.includes(id) ? thuTu.indexOf(id) : 99);
+  return ds.sort((a, b) => vt(a.id) - vt(b.id));
+};
 export const buocTheoId = (id: string) => DM.buoc.find((b) => b.id === id);
 export const bcTheoSp = (id: string) => BC["tai-lieu"].filter((t) => t.sanPham.includes(id));
 

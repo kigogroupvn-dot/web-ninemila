@@ -15,6 +15,8 @@ const cidCua = (el) => Object.keys(el.attributes).filter((a) => a.startsWith("da
 const themCid = (html, cids) => (cids.length ? html.replace(/<([a-z][a-z0-9]*)(?=[\s>\/])/gi, (m, t) => `<${t} ${cids.join(" ")}`) : html);
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+// SUA_MAP=file: ghi bảng khóa → trang + nội dung gốc (để tra chỗ team đã sửa)
+const BAN_DO = process.env.SUA_MAP ? {} : null;
 let nChu = 0, nAnh = 0, apChu = 0, apAnh = 0;
 
 function laKhoiChu(el) {
@@ -46,6 +48,7 @@ function duyet(el, pham, trang) {
         const goc = sach(c.innerHTML);
         const k = "c" + fnv((ph === "chung" ? "chung" : trang) + "|" + goc);
         c.setAttribute("data-k", k); nChu++;
+        if (BAN_DO) (BAN_DO[k] ||= { trang: [], goc }).trang.push(trang);
         if (SUA.chu[k] != null) { c.set_content(themCid(SUA.chu[k], cidCua(c))); apChu++; }
         continue;
       }
@@ -63,4 +66,5 @@ for (const f of walk("dist").filter((f) => f.endsWith(".html") && !f.includes(pa
   duyet(body, trang, trang.replace(/\/$/, "") + "/");
   fs.writeFileSync(f, root.toString());
 }
+if (BAN_DO) fs.writeFileSync(process.env.SUA_MAP, JSON.stringify(BAN_DO, null, 1));
 console.log(`Chữ sửa được: ${nChu}, ảnh: ${nAnh}. Đã áp ${apChu} chữ, ${apAnh} ảnh từ sua.json.`);

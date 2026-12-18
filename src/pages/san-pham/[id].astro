@@ -73,7 +73,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
         <div class="wrap">
           <div class="res-head reveal">
             <h2 class="tt tt-c">Kết quả <b>thử nghiệm trên người</b></h2>
-            <p class="lead">Các chỉ số được đo bằng thiết bị tại trung tâm nghiên cứu độc lập ở Hàn Quốc.</p>
+            <p class="lead">Các chỉ số được đo tại các trung tâm uy tín ở Hàn Quốc.</p>
           </div>
           <div class="res-grid">
             {ct.soLieu.map((s: any) => (
@@ -93,7 +93,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
         <div class="wrap ing">
           <div class="ing-img reveal"><img src={anhSp(sp, Math.min(ct.anhThanhPhan || 2, sp.soAnh))} alt="" loading="lazy" /></div>
           <div>
-            <h2 class="tt reveal">Thành phần <b>chính</b></h2>
+            <h2 class="tt reveal">Thành phần <b>chủ đạo</b></h2>
             <div class="ing-ds">
               {ct.thanhPhan.map((t: any) => <div class="ing-i reveal"><h3>{t.ten}</h3><p>{t.moTa}</p></div>)}
             </div>
@@ -104,7 +104,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
       <section class="section cream-2">
         <div class="wrap use">
           <div class="reveal">
-            <h2 class="tt">{ct.cachDung ? <>Cách <b>sử dụng</b></> : <>Thông tin <b>sản phẩm</b></>}</h2>
+            <h2 class="tt">{ct.cachDung ? <>Hướng dẫn <b>sử dụng</b></> : <>Thông tin <b>sản phẩm</b></>}</h2>
             {ct.cachDung && <p class="use-p">{ct.cachDung}</p>}
             <img src={anhSp(sp, Math.min(ct.anhCachDung || 2, sp.soAnh))} alt="" loading="lazy" class="use-img" />
           </div>
