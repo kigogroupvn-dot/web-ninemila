@@ -2,6 +2,9 @@ import sanPham from "../data/san-pham.json";
 import danhMuc from "../data/danh-muc.json";
 import site from "../data/site.json";
 import bangChung from "../data/bang-chung.json";
+import sua from "../data/sua.json";
+/** Chỗ team sửa trên web (chế độ ?sua): chữ, ảnh, link mua. Áp vào lúc build (tools/sua_build.mjs) */
+export const SUA = sua as { ver: number; chu: Record<string, string>; anh: Record<string, string>; sp: Record<string, { tiktok?: string; shopee?: string }> };
 
 export type SanPham = (typeof sanPham)[number] & { chiTiet?: any; banChay?: boolean; mau?: string[]; chuThich?: string };
 export const SP = sanPham as SanPham[];
@@ -21,7 +24,7 @@ export const bcTheoSp = (id: string) => BC["tai-lieu"].filter((t) => t.sanPham.i
 
 /** Link mua: link riêng của sản phẩm, không có thì về gian hàng chung, chưa có thì rỗng. */
 export function linkMua(kenh: "tiktok" | "shopee", sp?: SanPham) {
-  return (sp?.link?.[kenh] || SITE.shop[kenh] || "") as string;
+  return ((sp && SUA.sp[sp.id]?.[kenh]) || sp?.link?.[kenh] || SITE.shop[kenh] || "") as string;
 }
 
 /** Trang sản phẩm nào đã có nội dung chi tiết (bản demo chỉ dựng những trang này). */

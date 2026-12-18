@@ -4,7 +4,7 @@ const { tl } = Astro.props;
 const anh = tl.trang.map((_: number, i: number) => `/bang-chung/${tl.id}-${i + 1}.webp`);
 const nhanNhom: Record<string, string> = { "lam-sang": "Thử nghiệm hiệu quả", "an-toan": "An toàn cho da", "sang-che": "Bằng sáng chế", "chung-nhan": "Chứng nhận" };
 ---
-<article class="pc" data-nhom={tl.nhom} data-sp={tl.sanPham.join(" ")}>
+<article class="pc" data-pham="chung" data-nhom={tl.nhom} data-sp={tl.sanPham.join(" ")}>
   <button class="pc-doc" data-xem={JSON.stringify(anh)} data-tieu-de={`${tl.ten} · ${tl.sanPhamTen}`} aria-label={`Xem tài liệu: ${tl.ten}`}>
     <img src={anh[0]} alt={`Trang bìa: ${tl.ten}`} loading="lazy" />
     <span class="pc-n">Xem ngay</span>

@@ -3,7 +3,7 @@ import { anhSp, urlSp, linkMua, type SanPham } from "../lib/data";
 interface Props { sp: SanPham; }
 const { sp } = Astro.props;
 ---
-<article class="pc2">
+<article class="pc2" data-pham="chung">
   <a href={urlSp(sp)} class="pc2-img">
     <img src={anhSp(sp)} alt={sp.ten} loading="lazy" />
     {sp.soAnh > 1 && <img src={anhSp(sp, 2)} alt="" loading="lazy" class="pc2-alt" />}

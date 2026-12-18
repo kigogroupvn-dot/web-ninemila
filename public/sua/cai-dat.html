@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cài đặt sửa web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Philosopher:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #FEF9F5; --choco: #2D0800; --orange: #F16100; --muted: #7a4a38; --line: #ead8cc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--choco); font: 15px/1.55 "Be Vietnam Pro", system-ui, sans-serif; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 40px 16px 60px; }
+  h1 { font: 700 34px Philosopher, serif; margin: 0 0 6px; }
+  h2 { font: 700 22px Philosopher, serif; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 0 0 12px; }
+  .the { background: #fff; border: 1px solid var(--line); padding: 22px; margin-top: 22px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 5px; }
+  input { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #d9c3b5; background: #fff; color: var(--choco); }
+  button { margin-top: 18px; font: inherit; font-weight: 600; background: var(--orange); color: #fff; border: 0; padding: 12px 20px; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  .kq { margin-top: 12px; font-weight: 600; }
+  .loi { color: #c0392b; } .ok { color: #1e7d3a; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cài đặt sửa web</h1>
+  <p>Trang dành cho người quản lý. Team chỉ cần mật khẩu chung để sửa web, không cần vào trang này.</p>
+
+  <div class="the">
+    <h2>1. Cài lần đầu / thay chìa khóa mới</h2>
+    <p>Dán chìa khóa GitHub (token) và đặt mật khẩu chung cho team. Làm lại bước này khi chìa khóa hết hạn hoặc khi muốn đổi chìa khóa.</p>
+    <label>Chìa khóa GitHub (bắt đầu bằng github_pat_)</label>
+    <input id="tk" type="password" autocomplete="off" spellcheck="false">
+    <label>Mật khẩu chung (ít nhất 10 ký tự, có cả chữ và số)</label>
+    <input id="m1" type="password" autocomplete="new-password">
+    <label>Nhập lại mật khẩu</label>
+    <input id="m2" type="password" autocomplete="new-password">
+    <button id="b1">Lưu cài đặt</button>
+    <div class="kq" id="k1"></div>
+  </div>
+
+  <div class="the">
+    <h2>2. Đổi mật khẩu chung</h2>
+    <p>Dùng khi có người nghỉ việc. Sau khi đổi, ai đã nhớ mật khẩu cũ trên máy sẽ phải nhập mật khẩu mới khi chìa khóa được thay (mục 1).</p>
+    <label>Mật khẩu hiện tại</label>
+    <input id="c0" type="password" autocomplete="current-password">
+    <label>Mật khẩu mới</label>
+    <input id="c1" type="password" autocomplete="new-password">
+    <label>Nhập lại mật khẩu mới</label>
+    <input id="c2" type="password" autocomplete="new-password">
+    <button id="b2">Đổi mật khẩu</button>
+    <div class="kq" id="k2"></div>
+    <p style="margin-top:14px"><small>Lưu ý: đổi mật khẩu không vô hiệu hóa chìa khóa người cũ đã lưu trên máy họ. Muốn chặn hẳn, hãy xóa chìa khóa cũ trên GitHub và cài chìa khóa mới ở mục 1.</small></p>
+  </div>
+</div>
+
+<script>
+  const REPO = "kigogroupvn-dot/web-ninemila", API = "https://api.github.com/repos/" + REPO, VONG = 600000;
+  const $ = (id) => document.getElementById(id);
+  const b64 = (u8) => btoa(String.fromCharCode(...u8)), tu64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const bao = (id, t, ok) => { $(id).textContent = t; $(id).className = "kq " + (ok ? "ok" : "loi"); };
+  const mkHopLe = (a, b) => { if (a !== b) return "Hai lần nhập mật khẩu không khớp."; if (a.length < 10 || !/\d/.test(a) || !/\D/.test(a)) return "Mật khẩu cần ít nhất 10 ký tự, có cả chữ và số."; return ""; };
+
+  async function khoaTu(mk, salt) {
+    const g = await crypto.subtle.importKey("raw", new TextEncoder().encode(mk), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: VONG, hash: "SHA-256" }, g, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function maHoa(token, mk) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await khoaTu(mk, salt), new TextEncoder().encode(token)));
+    return { vong: VONG, salt: b64(salt), iv: b64(iv), data: b64(data) };
+  }
+  async function gh(token, p, opt = {}) {
+    const r = await fetch(API + p, { ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" }, cache: "no-store" });
+    if (!r.ok && r.status !== 404) throw new Error(r.status === 401 ? "Chìa khóa không đúng hoặc đã hết hạn." : "GitHub báo lỗi " + r.status);
+    return r.status === 404 ? null : r.json();
+  }
+  async function ghiKhoa(token, khoa, msg) {
+    const cu = await gh(token, "/contents/public/sua/khoa.json?ref=main");
+    const noiDung = btoa(JSON.stringify(khoa, null, 2) + "\n");
+    await gh(token, "/contents/public/sua/khoa.json", { method: "PUT", body: JSON.stringify({ message: msg, content: noiDung, branch: "main", ...(cu ? { sha: cu.sha } : {}) }) });
+  }
+
+  $("b1").onclick = async () => {
+    const tk = $("tk").value.trim(), loi = mkHopLe($("m1").value, $("m2").value);
+    if (!tk) return bao("k1", "Chưa dán chìa khóa GitHub.");
+    if (loi) return bao("k1", loi);
+    $("b1").disabled = true; bao("k1", "Đang kiểm tra chìa khóa…", true);
+    try {
+      const repo = await gh(tk, "");
+      if (!repo) throw new Error("Chìa khóa không thấy kho web-ninemila. Kiểm tra lại mục Repository access khi tạo chìa khóa.");
+      if (!repo.permissions?.push) throw new Error("Chìa khóa chưa có quyền ghi. Ở mục Permissions, chọn Contents: Read and write.");
+      bao("k1", "Đang lưu…", true);
+      await ghiKhoa(tk, await maHoa(tk, $("m1").value), "Cài đặt chìa khóa sửa web");
+      ["tk", "m1", "m2"].forEach((i) => ($(i).value = ""));
+      bao("k1", "Đã cài xong ✓ Team mở web với ?sua ở cuối link, nhập mật khẩu chung là sửa được.", true);
+    } catch (e) { bao("k1", e.message); }
+    $("b1").disabled = false;
+  };
+
+  $("b2").onclick = async () => {
+    const loi = mkHopLe($("c1").value, $("c2").value);
+    if (loi) return bao("k2", loi);
+    $("b2").disabled = true; bao("k2", "Đang mở khóa…", true);
+    try {
+      const r = await fetch(API + "/contents/public/sua/khoa.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+      if (!r.ok) throw new Error("Chưa có cài đặt nào. Hãy làm mục 1 trước.");
+      const k = await r.json();
+      let tk;
+      try { tk = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: tu64(k.iv) }, await khoaTu($("c0").value, tu64(k.salt)), tu64(k.data))); }
+      catch { throw new Error("Mật khẩu hiện tại không đúng."); }
+      await ghiKhoa(tk, await maHoa(tk, $("c1").value), "Đổi mật khẩu sửa web");
+      ["c0", "c1", "c2"].forEach((i) => ($(i).value = ""));
+      bao("k2", "Đã đổi mật khẩu ✓", true);
+    } catch (e) { bao("k2", e.message); }
+    $("b2").disabled = false;
+  };
+</script>
+</body>
+</html>

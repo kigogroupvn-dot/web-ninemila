@@ -4,8 +4,8 @@ const path = Astro.url.pathname;
 const on = (p: string) => (path.startsWith(p) ? "on" : "");
 const menBia = spTheoId("dau-goi-men-bia")!;
 ---
-<div class="ann"><span class="ann-d">Ninemila - Thương hiệu bán chạy Top 1 ngành hàng Hair Care tại Olive Young.</span><span class="ann-m">Top 1 ngành hàng Hair Care tại Olive Young</span></div>
-<header class="hd" id="hd">
+<div class="ann" data-pham="chung"><span class="ann-d">Ninemila - Thương hiệu bán chạy Top 1 ngành hàng Hair Care tại Olive Young.</span><span class="ann-m">Top 1 ngành hàng Hair Care tại Olive Young</span></div>
+<header class="hd" id="hd" data-pham="chung">
   <div class="hd-in">
     <button class="hd-burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
 
@@ -61,7 +61,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" data-pham="chung">
   <div class="drawer-in">
     <details>
       <summary>Sản phẩm</summary>

@@ -207,7 +207,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
   const sl = [...document.querySelectorAll<HTMLElement>("#hero .slide")], dt = [...document.querySelectorAll<HTMLButtonElement>("#hero .dots button")];
   let cur = 0, timer: any;
   const go = (n: number) => { cur = (n + sl.length) % sl.length; sl.forEach((s, i) => s.classList.toggle("on", i === cur)); dt.forEach((d, i) => d.classList.toggle("on", i === cur)); };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); };
+  const auto = () => { clearInterval(timer); if (document.documentElement.dataset.sua) return; timer = setInterval(() => go(cur + 1), 6000); };
   dt.forEach((d, i) => d.addEventListener("click", () => { go(i); auto(); }));
   auto();
   document.querySelectorAll<HTMLButtonElement>("[data-rail]").forEach((b) => b.addEventListener("click", () => {

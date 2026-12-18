@@ -4,7 +4,7 @@ interface Props { v: { k: string; ten: string; sp: string; loi: string }; }
 const { v } = Astro.props;
 const sp = spTheoId(v.sp)!;
 ---
-<figure class="vc">
+<figure class="vc" data-pham="chung">
   <div class="vc-box">
     <video src={`/video/${v.k}.mp4`} poster={`/video/${v.k}.jpg`} preload="none" playsinline controls></video>
   </div>
