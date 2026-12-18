@@ -33,7 +33,11 @@ function duyet(el, pham, trang) {
     if (tag === "img") {
       const src = c.getAttribute("src") || "";
       if (!src.startsWith("/") || src.startsWith("/logo/")) continue;
-      const k = "a" + fnv((src.startsWith("/img/san/") ? "chung" : ph === "chung" ? "chung" : trang) + "|" + src);
+      // ảnh sản phẩm (/img/san/) dùng chung cả web — TRỪ trên trang chi tiết của chính sản phẩm đó: ở đó theo từng trang,
+      // để ảnh sửa ở trang khác (vd bài Tips đổi ảnh dầu gội thành serum) không lọt vào bộ ảnh sản phẩm (lỗi 18/12)
+      const spRieng = trang.match(/^\/san-pham\/([^/]+)\/$/);
+      const chungSp = src.startsWith("/img/san/") && !(spRieng && src.startsWith(`/img/san/${spRieng[1]}-`));
+      const k = "a" + fnv((chungSp ? "chung" : ph === "chung" ? "chung" : trang) + "|" + src);
       c.setAttribute("data-ka", k); nAnh++;
       if (SUA.anh[k]) {
         c.setAttribute("src", SUA.anh[k]);
