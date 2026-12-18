@@ -1,0 +1,44 @@
+---
+interface Props { tl: any; }
+const { tl } = Astro.props;
+const anh = tl.trang.map((_: number, i: number) => `/bang-chung/${tl.id}-${i + 1}.webp`);
+const nhanNhom: Record<string, string> = { "lam-sang": "Thử nghiệm hiệu quả", "an-toan": "An toàn cho da", "sang-che": "Bằng sáng chế", "chung-nhan": "Chứng nhận" };
+---
+<article class="pc" data-nhom={tl.nhom} data-sp={tl.sanPham.join(" ")}>
+  <button class="pc-doc" data-xem={JSON.stringify(anh)} data-tieu-de={`${tl.ten} · ${tl.sanPhamTen}`} aria-label={`Xem tài liệu: ${tl.ten}`}>
+    <img src={anh[0]} alt={`Trang bìa: ${tl.ten}`} loading="lazy" />
+    <span class="pc-n">Xem ngay</span>
+  </button>
+  <div class="pc-body">
+    <span class="pc-g">{nhanNhom[tl.nhom]}</span>
+    <div class="pc-so">{tl.so_lieu}</div>
+    <p class="pc-sm">{tl.so_lieu_mo_ta}</p>
+    <h3>{tl.ten}</h3>
+    <p class="pc-sp">{tl.sanPhamTen}</p>
+    {tl.chiTiet?.length > 0 && <ul>{tl.chiTiet.map((c: string) => <li>{c}</li>)}</ul>}
+    <dl>
+      <div><dt>Đơn vị</dt><dd>{tl.donVi}</dd></div>
+      {tl.so && tl.nhom !== "sang-che" && <div><dt>Số hiệu</dt><dd>{tl.so}</dd></div>}
+      {tl.ngay && <div><dt>Thời gian</dt><dd>{tl.ngay}</dd></div>}
+    </dl>
+  </div>
+</article>
+
+<style>
+  .pc { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 22px; background: var(--cream); border: 1px solid var(--line); }
+  .pc-doc { position: relative; align-self: start; background: #fff; box-shadow: 0 10px 22px -12px rgba(56, 14, 0, .35); transition: transform .3s; }
+  .pc-doc:hover { transform: translateY(-3px); }
+  .pc-doc img { width: 100%; aspect-ratio: 0.707; object-fit: cover; object-position: top; }
+  .pc-n { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(45, 8, 0, .88); color: var(--cream); font-family: var(--f-cond); font-weight: 600; font-size: 14px; text-transform: uppercase; padding: 7px 4px 5px; text-align: center; }
+  .pc-g { font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; color: var(--copper); }
+  .pc-so { font-family: var(--f-cond); font-weight: 700; font-size: 40px; text-transform: uppercase; line-height: 1.1; margin-top: 6px; color: var(--espresso); }
+  .pc-sm { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+  .pc h3 { font-family: var(--f-body); font-weight: 600; font-size: 16px; line-height: 1.4; }
+  .pc-sp { font-size: 13px; color: var(--cocoa); margin-top: 2px; }
+  .pc ul { margin: 10px 0 0; padding-left: 16px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .pc dl { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 3px; font-size: 12px; }
+  .pc dl div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+  .pc dt { color: var(--muted); }
+  .pc dd { margin: 0; }
+  @media (max-width: 600px) { .pc { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; } .pc-so { font-size: 28px; } }
+</style>

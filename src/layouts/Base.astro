@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../lib/data";
+
+interface Props { title?: string; description?: string; image?: string; }
+const { title, description = SITE.moTa, image = "/img/og.jpg" } = Astro.props;
+// Bản xem thử (GitHub Pages): BASE = thư mục con, NOINDEX = ẩn khỏi Google. Khi gắn tên miền thật: bỏ 2 biến này.
+const ORIGIN = import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn";
+const BASE = import.meta.env.PUBLIC_BASE || "";
+const NOINDEX = !!import.meta.env.PUBLIC_NOINDEX;
+const ogImg = ORIGIN + BASE + image;
+const ogUrl = ORIGIN + BASE + Astro.url.pathname;
+const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia";
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImg} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:site_name" content="Ninemila Việt Nam" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2D0800" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+
+    <!-- thanh dưới trên điện thoại -->
+    <nav class="mbar" aria-label="Lối tắt">
+      <a href="/san-pham/"><svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 2v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l2-2z"/><path d="M9 3h6"/></svg>Sản phẩm</a>
+      <a href="/tim-san-pham/"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Tìm sản phẩm</a>
+      <a href="/ve-ninemila/kiem-nghiem/"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Kiểm nghiệm</a>
+      <a href={SITE.zalo && SITE.zalo !== "xxx" ? `https://zalo.me/${SITE.zalo}` : "/lien-he/"}><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Zalo</a>
+    </nav>
+
+    <!-- bảng chọn nơi mua -->
+    <div class="buy" id="buy" role="dialog" aria-modal="true" aria-labelledby="buy-t" hidden>
+      <div class="buy-bg" data-dong></div>
+      <div class="buy-box">
+        <button class="buy-x" data-dong aria-label="Đóng">×</button>
+        <h3 id="buy-t">Mua hàng chính hãng</h3>
+        <p class="small muted" id="buy-sp"></p>
+        <div class="buy-btns">
+          <a class="buy-opt" id="buy-tt" target="_blank" rel="noopener">
+            <b>TikTok Shop</b><span>@ninemila.vietnam</span>
+          </a>
+          <a class="buy-opt" id="buy-sh" target="_blank" rel="noopener">
+            <b>Shopee</b><span>Gian hàng chính hãng Kigo</span>
+          </a>
+        </div>
+        <p class="note" id="buy-miss" hidden>Link gian hàng đang được cập nhật.</p>
+      </div>
+    </div>
+
+    <script define:vars={{ shop: SITE.shop }}>
+      // nút Mua: data-mua, có thể kèm data-tt / data-sh / data-ten của từng sản phẩm
+      const box = document.getElementById("buy");
+      const tt = document.getElementById("buy-tt"), sh = document.getElementById("buy-sh");
+      const ten = document.getElementById("buy-sp"), miss = document.getElementById("buy-miss");
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-mua]");
+        if (b) {
+          e.preventDefault();
+          const a = b.dataset.tt || shop.tiktok, c = b.dataset.sh || shop.shopee;
+          tt.href = a || "#"; sh.href = c || "#";
+          ten.textContent = b.dataset.ten || "";
+          miss.hidden = !!(a && c);
+          box.hidden = false;
+          document.body.style.overflow = "hidden";
+          return;
+        }
+        if (e.target.closest("[data-dong]")) { box.hidden = true; document.body.style.overflow = ""; }
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") { box.hidden = true; document.body.style.overflow = ""; } });
+
+      // hiện dần khi cuộn
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+
+    <style>
+      .mbar { display: none; }
+      @media (max-width: 960px) {
+        .mbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+          background: var(--cream); border-top: 1px solid var(--line); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
+        .mbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--cocoa); }
+        .mbar svg { width: 22px; height: 22px; fill: none; stroke: var(--espresso); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+      }
+      .buy[hidden] { display: none; }
+      .buy { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
+      .buy-bg { position: absolute; inset: 0; background: rgba(45, 8, 0, .55); }
+      .buy-box { position: relative; background: var(--cream); width: min(440px, 100%); padding: 40px 32px 32px; animation: up .3s ease; }
+      @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+      .buy-box h3 { font-size: 28px; margin-bottom: 6px; }
+      .buy-x { position: absolute; top: 10px; right: 14px; font-size: 30px; line-height: 1; color: var(--muted); }
+      .buy-btns { display: grid; gap: 12px; margin: 22px 0 10px; }
+      .buy-opt { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--line); transition: .2s; }
+      .buy-opt b { font-family: var(--f-cond); font-weight: 600; text-transform: uppercase; font-size: 22px; }
+      .buy-opt span { font-size: 13px; color: var(--muted); }
+      .buy-opt:first-child { background: #111; border-color: #111; color: #fff; }
+      .buy-opt:last-child { background: var(--orange); border-color: var(--orange); color: #fff; }
+      .buy-opt span { color: rgba(255, 255, 255, .8) !important; }
+      .buy-opt:hover { border-color: var(--espresso); }
+    </style>
+  </body>
+</html>

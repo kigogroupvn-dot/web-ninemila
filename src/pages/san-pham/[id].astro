@@ -1,0 +1,267 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import ProofCard from "../../components/ProofCard.astro";
+import DocViewer from "../../components/DocViewer.astro";
+import { SP, spTheoId, bcTheoSp, linkMua, galSp, anhSp, fp, type SanPham } from "../../lib/data";
+
+export function getStaticPaths() {
+  return SP.map((sp) => ({ params: { id: sp.id }, props: { sp } }));
+}
+const { sp } = Astro.props as { sp: SanPham };
+const ct = sp.chiTiet;
+const anh = galSp(sp);
+const nhomTen = sp.nhom === "co-the" ? "Chăm sóc cơ thể" : sp.nhom === "phu-bac" ? "Phủ bạc" : "Chăm sóc tóc";
+const lienQuan = (ct?.routine?.length ? ct.routine.map((id: string) => spTheoId(id)) : SP.filter((s) => s.id !== sp.id && s.nhom === sp.nhom)).filter(Boolean).slice(0, 4) as SanPham[];
+const bc = bcTheoSp(sp.id);
+const tt = linkMua("tiktok", sp), sh = linkMua("shopee", sp);
+const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
+---
+<Base title={tenDay} description={sp.moTa.slice(0, 155)} image={anh[0]}>
+  <section class="pd">
+    <div class="wrap pd-in">
+      <div class="pd-gal">
+        <div class="pd-main"><img src={anh[0]} alt={sp.ten} id="pd-big" fetchpriority="high" /></div>
+        <div class="pd-thumbs">
+          {anh.map((a, i) => <button class={`pd-th ${i === 0 ? "on" : ""}`} data-src={a} aria-label={`Ảnh ${i + 1}`}><img src={a} alt="" loading="lazy" /></button>)}
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <p class="pd-cat"><a href="/san-pham/">{nhomTen}</a> <span>•</span> {sp.loai}</p>
+        <h1>{tenDay}</h1>
+        <p class="pd-en">{sp.tenEn}</p>
+        <p class="pd-desc">{sp.moTa}</p>
+        {sp.chuThich && <p class="pd-fn">{sp.chuThich}</p>}
+        <div class="pd-khong">{sp.khong.map((k) => <span>{k}</span>)}</div>
+        {sp.mau && <div class="pd-row"><h4>Màu</h4><p>{sp.mau.join(", ")}</p></div>}
+        <div class="pd-row"><h4>Thích hợp với</h4><p>{sp.thichHop}</p></div>
+        <div class="pd-row"><h4>Thành phần chính</h4><p>{sp.thanhPhanNgan}</p></div>
+        {sp.huong && <div class="pd-row"><h4>Mùi hương</h4><p>{sp.huong}</p></div>}
+        <div class="pd-buy">
+          <a class="btn btn-tiktok" href={tt || "#"} target="_blank" rel="noopener" data-mua={tt ? undefined : ""} data-ten={sp.ten}>Mua trên TikTok Shop</a>
+          <a class="btn btn-buy" href={sh || "#"} target="_blank" rel="noopener" data-mua={sh ? undefined : ""} data-ten={sp.ten}>Mua trên Shopee</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {ct && (
+    <>
+      <section class="story2">
+        <div class="story2-img"><img src={ct.anhCauChuyen} class="fp" style={fp(ct.anhCauChuyen, 1.2, 1)} alt="" loading="lazy" /></div>
+        <div class="story2-txt reveal">
+          <h2 class="tt" set:html={ct.tieuDeCauChuyen} />
+          {ct.cauChuyen.split("\n\n").map((p: string) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap two">
+          <div class="reveal">
+            <h3 class="h3c">Lý tưởng cho</h3>
+            <ul class="dash">{ct.lyTuong.map((x: string) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="reveal">
+            <h3 class="h3c">Công dụng</h3>
+            <ul class="dash">{ct.congDungDs.map((x: string) => <li>{x}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      {ct.soLieu?.length >= 2 && <section class="section glow res">
+        <div class="wrap">
+          <div class="res-head reveal">
+            <h2 class="tt tt-c">Kết quả <b>thử nghiệm trên người</b></h2>
+            <p class="lead">Các chỉ số được đo bằng thiết bị tại trung tâm nghiên cứu độc lập ở Hàn Quốc.</p>
+          </div>
+          <div class="res-grid">
+            {ct.soLieu.map((s: any) => (
+              <div class="res-i reveal">
+                <p class="res-t">{s.ten} {s.chieu}</p>
+                <p class="res-n"><span class="hl-o">{s.so}</span></p>
+                <p class="res-d">{s.moTa}</p>
+                <p class="note">{s.nguon}</p>
+              </div>
+            ))}
+          </div>
+          <div class="res-btn reveal"><a href="#bang-chung" class="btn btn-light">Xem báo cáo gốc</a></div>
+        </div>
+      </section>}
+
+      <section class="section">
+        <div class="wrap ing">
+          <div class="ing-img reveal"><img src={anhSp(sp, Math.min(ct.anhThanhPhan || 2, sp.soAnh))} alt="" loading="lazy" /></div>
+          <div>
+            <h2 class="tt reveal">Thành phần <b>chính</b></h2>
+            <div class="ing-ds">
+              {ct.thanhPhan.map((t: any) => <div class="ing-i reveal"><h3>{t.ten}</h3><p>{t.moTa}</p></div>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cream-2">
+        <div class="wrap use">
+          <div class="reveal">
+            <h2 class="tt">{ct.cachDung ? <>Cách <b>sử dụng</b></> : <>Thông tin <b>sản phẩm</b></>}</h2>
+            {ct.cachDung && <p class="use-p">{ct.cachDung}</p>}
+            <img src={anhSp(sp, Math.min(ct.anhCachDung || 2, sp.soAnh))} alt="" loading="lazy" class="use-img" />
+          </div>
+          <div class="info reveal">
+            {ct.thongTin.map((r: string[]) => <div class="info-r"><h4>{r[0]}</h4><p>{r[1]}</p></div>)}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  {bc.length > 0 && (
+    <section class="section" id="bang-chung">
+      <div class="wrap">
+        <div class="bc-head reveal">
+          <h2 class="tt">Kiểm nghiệm <b>và sáng chế</b></h2>
+        </div>
+        <div class="grid g-2 m-rail">{bc.map((t) => <ProofCard tl={t} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {ct?.hoiDap?.length > 0 && (
+    <section class="section cream-2">
+      <div class="wrap faq-wrap">
+        <div class="reveal">
+          <h2 class="tt">Câu hỏi <b>&amp; trả lời</b></h2>
+          {ct.danhGia && <p class="lead" style="margin-top:18px">{ct.danhGia}</p>}
+        </div>
+        <div class="faq">
+          {ct.hoiDap.map((q: any, i: number) => <details open={i === 0}><summary>{q.hoi}</summary><p>{q.dap}</p></details>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {lienQuan.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="tt tt-c reveal" style="margin-bottom:44px">{ct ? <>Kết hợp trọn bộ <b>cho hiệu quả vượt trội</b></> : <>Sản phẩm <b>cùng dòng</b></>}</h2>
+        <div class="grid g-4 m-rail">{lienQuan.map((r) => <ProductCard sp={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <div class="stick" id="stick">
+    <img src={anh[0]} alt="" />
+    <span><b>{sp.ten}</b><small>{sp.dungTich}</small></span>
+    <button class="btn btn-buy" data-mua data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
+  </div>
+  <DocViewer />
+</Base>
+
+<script>
+  const big = document.getElementById("pd-big") as HTMLImageElement;
+  document.querySelectorAll<HTMLButtonElement>(".pd-th").forEach((b) => b.addEventListener("click", () => {
+    big.src = b.dataset.src!;
+    document.querySelectorAll(".pd-th").forEach((x) => x.classList.toggle("on", x === b));
+  }));
+  const st = document.getElementById("stick")!, buy = document.querySelector(".pd-buy")!;
+  new IntersectionObserver(([e]) => st.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(buy);
+</script>
+
+<style>
+  .pd { padding: 48px 0 var(--section); }
+  .pd-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+  .pd-in > * { min-width: 0; }
+  .pd-gal { position: sticky; top: calc(var(--header-h) + 20px); display: grid; grid-template-columns: 84px 1fr; gap: 14px; }
+  .pd-main { order: 2; aspect-ratio: 1; background: var(--cream-2); overflow: hidden; }
+  .pd-main img { width: 100%; height: 100%; object-fit: cover; }
+  .pd-thumbs { order: 1; display: flex; flex-direction: column; gap: 10px; }
+  .pd-th { width: 84px; height: 84px; border: 1px solid transparent; padding: 0; opacity: .7; }
+  .pd-th.on { border-color: var(--espresso); opacity: 1; }
+  .pd-th img { width: 100%; height: 100%; object-fit: cover; }
+  .pd-cat { font-size: 15px; color: var(--copper); }
+  .pd-cat span { margin: 0 6px; }
+  .pd-info h1 { font-size: clamp(32px, 3.6vw, 48px); margin: 10px 0 4px; }
+  .pd-en { font-family: var(--f-cond); font-weight: 600; text-transform: uppercase; font-size: 16px; color: var(--muted); }
+  .pd-desc { margin-top: 22px; font-size: 16px; }
+  .pd-fn { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .pd-khong { display: flex; flex-wrap: wrap; margin: 26px 0 6px; border-top: 1px solid var(--espresso); border-bottom: 1px solid var(--espresso); }
+  .pd-khong span { flex: 1 1 auto; text-align: center; font-size: 13px; padding: 10px 10px; border-left: 1px solid var(--line); }
+  .pd-khong span:first-child { border-left: 0; }
+  .pd-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pd-row h4 { font-family: var(--f-body); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
+  .pd-row p { font-size: 15px; color: var(--cocoa); }
+  .pd-buy { display: grid; gap: 10px; margin-top: 28px; }
+  .pd-buy .btn { width: 100%; padding-top: 17px; padding-bottom: 16px; }
+  @media (max-width: 900px) {
+    .pd { padding-top: 0; }
+    .pd-in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .pd-gal { position: static; display: block; margin: 0 calc(var(--gutter) * -1); }
+    .pd-thumbs { flex-direction: row; overflow-x: auto; padding: 10px var(--gutter) 0; }
+    .pd-th { flex: 0 0 64px; width: 64px; height: 64px; }
+  }
+
+  .story2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream-2); }
+  .story2-img img { width: 100%; height: 100%; object-fit: cover; min-height: 560px; }
+  .story2-txt { align-self: center; padding: 64px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 64px 72px; }
+  .story2-txt p { color: var(--cocoa); margin-top: 18px; max-width: 54ch; }
+  @media (max-width: 900px) { .story2 { grid-template-columns: 1fr; } .story2-img img { min-height: 0; aspect-ratio: 1; } .story2-txt { padding: 40px var(--gutter) 56px; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .h3c { font-family: var(--f-cond); font-weight: 700; font-size: 30px; text-transform: uppercase; padding-bottom: 14px; border-bottom: 1px solid var(--espresso); margin-bottom: 8px; }
+  .dash { list-style: none; padding: 0; margin: 0; }
+  .dash li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 40px; } }
+
+  .res-head { margin-bottom: 52px; }
+  .res-head .lead { margin: 14px auto 0; text-align: center; }
+  .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .res-i { background: rgba(254, 249, 245, .06); border: 1px solid var(--line-light); padding: 28px 22px 24px; text-align: center; }
+  .res-t { font-size: 16px; color: rgba(254, 249, 245, .85); }
+  .res-n { font-family: var(--f-cond); font-weight: 700; font-size: clamp(34px, 3.4vw, 50px); text-transform: uppercase; margin: 12px 0 8px; line-height: 1.1; }
+  .res-d { font-size: 15px; color: rgba(254, 249, 245, .75); margin-bottom: 14px; }
+  .res-btn { text-align: center; margin-top: 44px; }
+  @media (max-width: 960px) { .res-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .res-i { padding: 20px 12px; } }
+
+  .ing { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; }
+  .ing-img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .ing-ds { margin-top: 28px; }
+  .ing-i { padding: 18px 0; border-top: 1px solid var(--line); }
+  .ing-i h3 { font-family: var(--f-body); font-weight: 600; font-size: 17px; }
+  .ing-i p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  @media (max-width: 900px) { .ing { grid-template-columns: 1fr; gap: 28px; } }
+
+  .use { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .use-p { margin: 20px 0 28px; font-size: 16px; color: var(--cocoa); }
+  .use-img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; }
+  .info-r { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .info-r:first-child { border-top: 1px solid var(--espresso); }
+  .info-r h4 { font-family: var(--f-cond); font-weight: 700; font-size: 20px; text-transform: uppercase; margin: 0 0 4px; }
+  .info-r p { font-size: 15px; color: var(--cocoa); }
+  @media (max-width: 900px) { .use { grid-template-columns: 1fr; gap: 32px; } }
+
+  .bc-head { margin-bottom: 40px; }
+  .bc-head .lead { margin-top: 12px; }
+
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font-size: 17px; font-weight: 500; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-size: 24px; font-weight: 300; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { padding: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 20px; } }
+
+  .stick { display: none; }
+  @media (max-width: 960px) {
+    .stick { display: flex; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--cream); border-top: 1px solid var(--line);
+      padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .3s; }
+    .stick.show { transform: none; }
+    .stick img { width: 44px; height: 44px; object-fit: cover; }
+    .stick span { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+    .stick b { font-weight: 500; font-size: 14px; }
+    .stick small { font-size: 12px; color: var(--muted); }
+    .stick .btn { min-width: 0; gap: 12px; padding: 12px 14px 11px; font-size: 16px; }
+  }
+</style>

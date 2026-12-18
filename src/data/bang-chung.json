@@ -1,0 +1,592 @@
+{
+  "nhom": [
+    {
+      "id": "lam-sang",
+      "ten": "Thử nghiệm hiệu quả",
+      "moTa": "Đo trên người thật, tại trung tâm nghiên cứu lâm sàng độc lập ở Hàn Quốc."
+    },
+    {
+      "id": "an-toan",
+      "ten": "An toàn cho da",
+      "moTa": "Thử nghiệm kích ứng da trên người, thang điểm quốc tế (Mean score)."
+    },
+    {
+      "id": "sang-che",
+      "ten": "Bằng sáng chế",
+      "moTa": "Cấp bởi Cục Sở hữu trí tuệ Hàn Quốc (KIPO)."
+    },
+    {
+      "id": "chung-nhan",
+      "ten": "Chứng nhận",
+      "moTa": "Mỹ phẩm chức năng, thuần chay, nguồn gốc nguyên liệu."
+    }
+  ],
+  "tai-lieu": [
+    {
+      "id": "pk-men-bia-rung-toc",
+      "nhom": "lam-sang",
+      "ten": "Giảm rụng tóc và tăng đàn hồi da đầu",
+      "sanPhamTen": "Dầu gội men bia",
+      "donVi": "P&K Skin Research Center, Hàn Quốc",
+      "so": "PNK-25324-HM2R",
+      "ngay": "03 – 05/2025",
+      "so_lieu": "−73,2%",
+      "so_lieu_mo_ta": "lượng tóc rụng sau 4 tuần",
+      "chiTiet": [
+        "Độ đàn hồi da đầu tăng 9,4% sau 4 tuần",
+        "22 phụ nữ 20–59 tuổi hoàn thành thử nghiệm",
+        "Đếm tóc rụng: 167 → 45 sợi (trung bình)"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/250521_Thử nghiệm lâm sàng/*.pdf",
+      "trang": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "pk-bong-phong-nhiet",
+      "nhom": "lam-sang",
+      "ten": "Độ phồng chân tóc, độ bóng và bảo vệ tóc khỏi nhiệt",
+      "sanPhamTen": "Dầu gội men bia · Dầu hạt dưỡng tóc",
+      "donVi": "P&K Skin Research Center, Hàn Quốc",
+      "so": "PNK-26604-HP1R",
+      "ngay": "06/2026",
+      "so_lieu": "+61,185%",
+      "so_lieu_mo_ta": "độ phồng chân tóc ngay sau 1 lần gội",
+      "chiTiet": [
+        "Tóc bóng hơn 19,529% ngay sau 1 lần gội (dầu gội men bia)",
+        "Bảo vệ tóc khỏi nhiệt 230°C hơn 30,276% so với tóc không thoa (dầu hạt)",
+        "20 phụ nữ 20–59 tuổi"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "nguon": "Dầu hạt dưỡng tóc/PNK-26604*.pdf",
+      "trang": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "pk-serum-dau",
+      "nhom": "lam-sang",
+      "ten": "Giảm dầu và làm dịu da đầu",
+      "sanPhamTen": "Serum dưỡng da đầu men bia",
+      "donVi": "P&K Skin Research Center, Hàn Quốc",
+      "so": "PNK-25324-DP1R",
+      "ngay": "05/2025",
+      "so_lieu": "−89,357%",
+      "so_lieu_mo_ta": "dầu trên da đầu ngay sau 1 lần dùng",
+      "chiTiet": [
+        "Da đầu dịu hơn 16,019% (chỉ số đỏ) ngay sau 1 lần dùng",
+        "21 phụ nữ 20–59 tuổi"
+      ],
+      "sanPham": [
+        "serum-men-bia"
+      ],
+      "nguon": "Serum dưỡng da đầu/Thử nghiệm lâm sàng – 21_05_2025/*.pdf",
+      "trang": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "pk-dau-hat-che-ngon",
+      "nhom": "lam-sang",
+      "ten": "Giảm chẻ ngọn tức thì",
+      "sanPhamTen": "Dầu hạt dưỡng tóc",
+      "donVi": "P&K Skin Research Center, Hàn Quốc",
+      "so": "PNK-25324-HM3R",
+      "ngay": "03/2025",
+      "so_lieu": "−12,368%",
+      "so_lieu_mo_ta": "tóc chẻ ngọn ngay sau 1 lần dùng",
+      "chiTiet": [
+        "21 người tham gia",
+        "100% người dùng thấy tóc mượt, bóng, không bết (khảo sát)"
+      ],
+      "sanPham": [
+        "dau-hat-duong-toc"
+      ],
+      "nguon": "Dầu hạt dưỡng tóc/Thử nghiệm lâm sàng – 21_05_2025/*.pdf",
+      "trang": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "korea-hoat-chat",
+      "nhom": "lam-sang",
+      "ten": "Thử nghiệm lâm sàng 24 tuần trên người bị rụng tóc",
+      "sanPhamTen": "Tổ hợp hoạt chất L-Menthol · Axit salicylic · Dexpanthenol",
+      "donVi": "Khoa Da liễu, Bệnh viện Ansan – Đại học Korea",
+      "so": "Thử nghiệm mù đôi, có nhóm đối chứng",
+      "ngay": "07/2016 – 05/2017",
+      "so_lieu": "24 tuần",
+      "so_lieu_mo_ta": "mật độ và độ dày tóc tăng nhiều hơn nhóm đối chứng",
+      "chiTiet": [
+        "50 người rụng tóc kiểu nam và kiểu nữ",
+        "Khác biệt có ý nghĩa thống kê (máy soi Folliscope 2.5)",
+        "Thử nghiệm trên tổ hợp hoạt chất có trong sản phẩm"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "dau-goi-tao-bac-ha",
+        "dau-goi-collagen-do",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/*Korea*.pdf",
+      "trang": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "an-toan-men-bia",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Dầu gội men bia",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-190925-SA01-7476",
+      "ngay": "09/2019",
+      "so_lieu": "0,00",
+      "so_lieu_mo_ta": "chỉ số kích ứng trung bình · nhóm không kích ứng",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/*Semyung*.pdf",
+      "trang": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "an-toan-serum",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Serum dưỡng da đầu men bia",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-220928-SA01-7326",
+      "ngay": "09/2022",
+      "so_lieu": "0,00",
+      "so_lieu_mo_ta": "chỉ số kích ứng trung bình · nhóm không kích ứng",
+      "chiTiet": [],
+      "sanPham": [
+        "serum-men-bia"
+      ],
+      "nguon": "Serum dưỡng da đầu/*kích ứng da sơ cấp*.pdf",
+      "trang": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "an-toan-treatment",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Kem xả ủ tóc men bia",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-220127-SA01-7104",
+      "ngay": "01/2022",
+      "so_lieu": "Không kích ứng",
+      "so_lieu_mo_ta": "30 người · thang Mean score",
+      "chiTiet": [],
+      "sanPham": [
+        "treatment-xa-men-bia"
+      ],
+      "nguon": "Treatment - Xả/*Kirin*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "an-toan-tbc",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Tẩy tế bào chết da đầu men bia",
+      "donVi": "Skinmed Clinical Trial Center, Hàn Quốc",
+      "so": "SM-25A14-SA0157",
+      "ngay": "04/2025",
+      "so_lieu": "0,00",
+      "so_lieu_mo_ta": "chỉ số phản ứng da trung bình · 32 người",
+      "chiTiet": [],
+      "sanPham": [
+        "tay-te-bao-chet-men-bia"
+      ],
+      "nguon": "Tẩy TBC da đầu/Báo cáo kiểm tra kích ứng da*.pdf",
+      "trang": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "an-toan-collagen",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Dầu gội collagen đỏ",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-220727-SA01-7273",
+      "ngay": "07/2022",
+      "so_lieu": "Không kích ứng",
+      "so_lieu_mo_ta": "30 phụ nữ · thang Mean score",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-collagen-do"
+      ],
+      "nguon": "Dầu gội Collagen đỏ/*kích ứng da sơ cấp*.pdf",
+      "trang": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "an-toan-tao-bac-ha",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Dầu gội táo bạc hà",
+      "donVi": "Skinmed Clinical Trial Center, Hàn Quốc",
+      "so": "",
+      "ngay": "05/2023",
+      "so_lieu": "0,83",
+      "so_lieu_mo_ta": "chỉ số phản ứng da trung bình · nhóm ít kích ứng",
+      "chiTiet": [
+        "30 người tham gia"
+      ],
+      "sanPham": [
+        "dau-goi-tao-bac-ha"
+      ],
+      "nguon": "Dầu gội Táo bạc hà/*kích ứng*.pdf",
+      "trang": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "an-toan-dau-hat",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da",
+      "sanPhamTen": "Dầu hạt dưỡng tóc",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-220928-SA01-7327",
+      "ngay": "09/2022",
+      "so_lieu": "Không kích ứng",
+      "so_lieu_mo_ta": "30 người · thang Mean score",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-hat-duong-toc"
+      ],
+      "nguon": "Dầu hạt dưỡng tóc/Công ty TNHH Mỹ phẩm Kirin*.pdf",
+      "trang": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "an-toan-bubble",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da (1N và 4N)",
+      "sanPhamTen": "Gội phủ bạc Bubble Easy",
+      "donVi": "Trung tâm nghiên cứu lâm sàng mỹ phẩm, ĐH Semyung",
+      "so": "GCC-231227-SA01-7336 · 7337",
+      "ngay": "12/2023",
+      "so_lieu": "Không kích ứng",
+      "so_lieu_mo_ta": "cả 2 màu 1N và 4N · thang Mean score",
+      "chiTiet": [],
+      "sanPham": [
+        "phu-bac-bubble-easy"
+      ],
+      "nguon": "Dầu gội phủ bạc/*1N + *.pdf",
+      "trang": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "an-toan-hinoki",
+      "nhom": "an-toan",
+      "ten": "Thử nghiệm kích ứng da (6 báo cáo)",
+      "sanPhamTen": "Bộ Pure Hinoki: dầu gội, xả, sữa tắm, dưỡng thể",
+      "donVi": "Skinmed Clinical Trial Center, Hàn Quốc",
+      "so": "",
+      "ngay": "04/2024 – 11/2025",
+      "so_lieu": "Ít kích ứng",
+      "so_lieu_mo_ta": "tất cả mùi hương · thang 0,0–0,9",
+      "chiTiet": [
+        "White Musk, Blackberry, Misty Tulip"
+      ],
+      "sanPham": [
+        "hinoki-dau-goi",
+        "hinoki-dau-xa",
+        "hinoki-sua-tam",
+        "hinoki-duong-the"
+      ],
+      "nguon": "Hinoki - Full/05. Kiểm tra kích ứng da/*White Musk – 15_04_2024*Dầu gội*.pdf|Hinoki - Full/05. Kiểm tra kích ứng da/*Dầu gội Nine Mila Pure Hinoki White Musk*.pdf",
+      "trang": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "sc-men-bia",
+      "nhom": "sang-che",
+      "ten": "Chế phẩm cải thiện da đầu chứa chiết xuất men bia",
+      "sanPhamTen": "Men bia Calming Beer™",
+      "donVi": "Cục Sở hữu trí tuệ Hàn Quốc",
+      "so": "10-2736636",
+      "ngay": "27/11/2024",
+      "so_lieu": "10-2736636",
+      "so_lieu_mo_ta": "Bằng sáng chế men bia",
+      "chiTiet": [
+        "Chủ sở hữu: Kirin Cosmetics (nhà sản xuất Ninemila)"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "serum-men-bia",
+        "treatment-xa-men-bia",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/*Bản tiếng Anh.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "sc-amicell",
+      "nhom": "sang-che",
+      "ten": "Thành phần bảo vệ tóc chứa collagen (Amicell)",
+      "sanPhamTen": "Collagen nano Amicell",
+      "donVi": "Cục Sở hữu trí tuệ Hàn Quốc",
+      "so": "10-1915626",
+      "ngay": "31/10/2018",
+      "so_lieu": "10-1915626",
+      "so_lieu_mo_ta": "Bằng sáng chế collagen",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "dau-goi-collagen-do",
+        "dau-goi-tao-bac-ha",
+        "treatment-xa-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/*10-1915626.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "sc-lam-diu",
+      "nhom": "sang-che",
+      "ten": "Thành phần mỹ phẩm làm dịu da và giảm căng thẳng",
+      "sanPhamTen": "Phức hợp làm dịu",
+      "donVi": "Cục Sở hữu trí tuệ Hàn Quốc",
+      "so": "10-2073013",
+      "ngay": "29/01/2020",
+      "so_lieu": "10-2073013",
+      "so_lieu_mo_ta": "Bằng sáng chế làm dịu da",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "serum-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/5. Bằng sáng chế*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "sc-astaxanthin",
+      "nhom": "sang-che",
+      "ten": "Phương pháp sản xuất Astaxanthin (2 bằng)",
+      "sanPhamTen": "Collagen Astaxanthin",
+      "donVi": "Cục Sở hữu trí tuệ Hàn Quốc",
+      "so": "10-2423638 · 10-2423643",
+      "ngay": "18/07/2022",
+      "so_lieu": "10-2423638",
+      "so_lieu_mo_ta": "và 10-2423643 · Astaxanthin",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-collagen-do"
+      ],
+      "nguon": "Dầu gội Collagen đỏ/Bằng sáng chế Astaxanthin 1.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "sc-nhuom",
+      "nhom": "sang-che",
+      "ten": "Thành phần thuốc nhuộm tóc",
+      "sanPhamTen": "Bubble Easy",
+      "donVi": "Cục Sở hữu trí tuệ Hàn Quốc",
+      "so": "10-0633439",
+      "ngay": "02/10/2006",
+      "so_lieu": "10-0633439",
+      "so_lieu_mo_ta": "Bằng sáng chế nhuộm tóc",
+      "chiTiet": [
+        "Chủ sở hữu: Kirin Cosmetics"
+      ],
+      "sanPham": [
+        "phu-bac-bubble-easy"
+      ],
+      "nguon": "Dầu gội phủ bạc/Công nghệ nhuộm tóc 1 phút (Bằng sáng chế)/*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-mfds",
+      "nhom": "chung-nhan",
+      "ten": "Mỹ phẩm chức năng giảm triệu chứng rụng tóc",
+      "sanPhamTen": "Đã báo cáo với MFDS Hàn Quốc",
+      "donVi": "Bộ An toàn Thực phẩm & Dược phẩm Hàn Quốc (MFDS)",
+      "so": "",
+      "ngay": "",
+      "so_lieu": "MFDS",
+      "so_lieu_mo_ta": "mỹ phẩm chức năng giảm triệu chứng rụng tóc",
+      "chiTiet": [
+        "Dầu gội men bia, collagen đỏ, táo bạc hà, serum da đầu, tẩy tế bào chết"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "dau-goi-collagen-do",
+        "dau-goi-tao-bac-ha",
+        "serum-men-bia",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/Báo cáo mỹ phẩm có chức năng giảm rụng Nine Mila.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-vegan-serum-dau-hat",
+      "nhom": "chung-nhan",
+      "ten": "Chứng nhận thuần chay",
+      "sanPhamTen": "Serum da đầu men bia · Dầu hạt dưỡng tóc",
+      "donVi": "Korea Agency of Vegan Certification (KIVAC)",
+      "so": "",
+      "ngay": "",
+      "so_lieu": "Vegan",
+      "so_lieu_mo_ta": "thuần chay",
+      "chiTiet": [],
+      "sanPham": [
+        "serum-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "nguon": "Dầu hạt dưỡng tóc/Giấy chứng nhận thuần chay*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-vegan-tbc",
+      "nhom": "chung-nhan",
+      "ten": "Chứng nhận thuần chay",
+      "sanPhamTen": "Tẩy tế bào chết da đầu men bia",
+      "donVi": "Korea Agency of Vegan Certification (KIVAC)",
+      "so": "",
+      "ngay": "",
+      "so_lieu": "Vegan",
+      "so_lieu_mo_ta": "thuần chay",
+      "chiTiet": [],
+      "sanPham": [
+        "tay-te-bao-chet-men-bia"
+      ],
+      "nguon": "Tẩy TBC da đầu/Bản sao Giấy chứng nhận thuần chay – Tẩy*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-vegan-bubble",
+      "nhom": "chung-nhan",
+      "ten": "Chứng nhận thuần chay 1N & 4N",
+      "sanPhamTen": "Gội phủ bạc Bubble Easy",
+      "donVi": "Korea Agency of Vegan Certification (KIVAC)",
+      "so": "",
+      "ngay": "hiệu lực 02/2025 – 02/2028",
+      "so_lieu": "Vegan",
+      "so_lieu_mo_ta": "thuần chay",
+      "chiTiet": [],
+      "sanPham": [
+        "phu-bac-bubble-easy"
+      ],
+      "nguon": "Dầu gội phủ bạc/(26_02_2025–25_02_2028) Giấy chứng nhận*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-vegan-hinoki",
+      "nhom": "chung-nhan",
+      "ten": "Chứng nhận thuần chay",
+      "sanPhamTen": "Bộ Pure Hinoki (tất cả mùi hương)",
+      "donVi": "Korea Agency of Vegan Certification (KIVAC)",
+      "so": "",
+      "ngay": "hiệu lực đến 2028",
+      "so_lieu": "Vegan",
+      "so_lieu_mo_ta": "thuần chay",
+      "chiTiet": [],
+      "sanPham": [
+        "hinoki-dau-goi",
+        "hinoki-dau-xa",
+        "hinoki-sua-tam",
+        "hinoki-duong-the"
+      ],
+      "nguon": "Hinoki - Full/05. Kiểm tra kích ứng da/Giấy chứng nhận thuần chay – Kem dưỡng thể, Sữa tắm*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-allergen",
+      "nhom": "chung-nhan",
+      "ten": "Không chứa 26 chất gây dị ứng theo tiêu chuẩn châu Âu",
+      "sanPhamTen": "Hương liệu dầu gội men bia",
+      "donVi": "ANC Co., Ltd.",
+      "so": "GS201307",
+      "ngay": "12/2020",
+      "so_lieu": "0/26",
+      "so_lieu_mo_ta": "chất gây dị ứng EU",
+      "chiTiet": [],
+      "sanPham": [
+        "dau-goi-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/Tài liệuDữ liệu không gây dị ứng*.pdf",
+      "trang": [
+        1
+      ]
+    },
+    {
+      "id": "cn-nguyen-lieu-men-bia",
+      "nhom": "chung-nhan",
+      "ten": "Chiết xuất men bia: nguồn gốc, thuần chay, không thử trên động vật",
+      "sanPhamTen": "Nguyên liệu men bia",
+      "donVi": "Goldleben Inc., Hàn Quốc (nhà cung cấp)",
+      "so": "",
+      "ngay": "",
+      "so_lieu": "3",
+      "so_lieu_mo_ta": "bản xác nhận của nhà cung cấp",
+      "chiTiet": [
+        "Xác nhận nguồn gốc",
+        "Xác nhận thuần chay",
+        "Không thử nghiệm trên động vật"
+      ],
+      "sanPham": [
+        "dau-goi-men-bia",
+        "serum-men-bia"
+      ],
+      "nguon": "Dầu gội men bia/Chiết xuất men bia - Công bố nguồn gốc/Tuyên bố không thử nghiệm*.pdf",
+      "trang": [
+        1
+      ]
+    }
+  ]
+}

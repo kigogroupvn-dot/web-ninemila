@@ -1,0 +1,34 @@
+---
+import { spTheoId, anhSp, urlSp } from "../lib/data";
+interface Props { v: { k: string; ten: string; sp: string; loi: string }; }
+const { v } = Astro.props;
+const sp = spTheoId(v.sp)!;
+---
+<figure class="vc">
+  <div class="vc-box">
+    <video src={`/video/${v.k}.mp4`} poster={`/video/${v.k}.jpg`} preload="none" playsinline controls></video>
+  </div>
+  <figcaption>
+    <p class="vc-q">“{v.loi}”</p>
+    <p class="vc-n">{v.ten}</p>
+    <a href={urlSp(sp)} class="vc-sp"><img src={anhSp(sp)} alt="" loading="lazy" /><span>{sp.ten}</span></a>
+  </figcaption>
+</figure>
+
+<script>
+  // chỉ phát 1 video một lúc
+  document.addEventListener("play", (e) => {
+    document.querySelectorAll("video").forEach((o) => o !== e.target && o.pause());
+  }, true);
+</script>
+
+<style>
+  .vc { margin: 0; min-width: 0; }
+  .vc-box { aspect-ratio: 9 / 16; background: var(--choco); overflow: hidden; }
+  .vc-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vc-q { font-family: var(--f-title); font-size: 17px; line-height: 1.4; margin: 14px 0 8px; }
+  .vc-n { font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; color: var(--copper); }
+  .vc-sp { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--cocoa); }
+  .vc-sp img { width: 40px; height: 40px; object-fit: cover; flex: none; }
+  .vc-sp:hover { color: var(--orange); }
+</style>

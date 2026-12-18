@@ -1,0 +1,1265 @@
+[
+  {
+    "id": "dau-goi-men-bia",
+    "ten": "Dầu gội men bia",
+    "tenEn": "Beer Yeast Shampoo",
+    "dong": "men-bia",
+    "nhom": "toc",
+    "loai": "Dầu gội",
+    "buoc": "buoc-2",
+    "tinhTrang": [
+      "rung-toc",
+      "gau-ngua",
+      "dau-bet"
+    ],
+    "dungTich": "500ml",
+    "huong": "Hương bưởi",
+    "soAnh": 8,
+    "banChay": true,
+    "congDung": "Giảm rụng tóc, nuôi dưỡng nang tóc",
+    "moTa": "Dầu gội men bia giúp giảm rụng tóc và nuôi dưỡng nang tóc ngay từ da đầu. Chiết xuất men bia Calming Beer™ đã được cấp bằng sáng chế có kích thước siêu nhỏ, giúp da đầu hấp thụ protein tốt hơn và củng cố chân tóc. Sản phẩm được Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS) công nhận là mỹ phẩm chức năng giảm triệu chứng rụng tóc. Sau 4 tuần sử dụng, lượng tóc rụng giảm 73,2%*.",
+    "chuThich": "*Thử nghiệm trên 22 phụ nữ 20–59 tuổi tại P&K Skin Research Center (Hàn Quốc), báo cáo PNK-25324-HM2R, 05/2025.",
+    "khong": [
+      "Không silicone",
+      "Không paraben",
+      "pH 5.5",
+      "Chỉ số kích ứng 0,00"
+    ],
+    "thichHop": "Tóc rụng nhiều, chân tóc yếu, tóc mỏng dần, da đầu dễ bết dầu, có gàu hoặc bong vảy.",
+    "thanhPhanNgan": "Chiết xuất men bia Calming Beer™, collagen Amicell, probiotic, axit salicylic, L-Menthol, Dexpanthenol.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/nhu/ho-boi-2.webp",
+      "tieuDeCauChuyen": "Calming Beer™ <b>men bia được cấp bằng sáng chế</b>",
+      "cauChuyen": "Nang tóc nằm dưới da đầu. Muốn tóc bớt rụng và mọc chắc khỏe, cần bắt đầu từ một da đầu sạch và được nuôi dưỡng đủ. Men bia giàu biotin (vitamin B7), protein và khoáng chất, những dưỡng chất mà nang tóc cần.\n\nNinemila phát triển công nghệ Calming Beer™ để đưa tinh chất men bia về kích thước siêu nhỏ, nhỏ hơn cả lỗ chân lông, giúp da đầu hấp thụ protein tốt hơn trong một công thức đủ dịu nhẹ để dùng mỗi ngày. Từ chai dầu gội này, Ninemila trở thành thương hiệu đứng hạng 1 Hair Care tại Olive Young.",
+      "lyTuong": [
+        "Tóc rụng nhiều khi gội, khi chải",
+        "Chân tóc yếu, tóc mỏng và thưa dần",
+        "Rụng tóc sau sinh, do căng thẳng",
+        "Da đầu dễ bết dầu, có gàu, bong vảy"
+      ],
+      "congDungDs": [
+        "Giảm tình trạng rụng tóc",
+        "Nuôi dưỡng nang tóc, giúp chân tóc chắc khỏe",
+        "Hỗ trợ tóc mọc dày, phồng và bóng hơn",
+        "Làm sạch lớp sừng già, bã nhờn và làm dịu da đầu"
+      ],
+      "soLieu": [
+        {
+          "so": "73,2%",
+          "chieu": "giảm",
+          "ten": "Lượng tóc rụng",
+          "moTa": "sau 4 tuần sử dụng",
+          "nguon": "P&K Skin Research Center, PNK-25324-HM2R, 05/2025, 22 phụ nữ 20–59 tuổi"
+        },
+        {
+          "so": "61,185%",
+          "chieu": "tăng",
+          "ten": "Độ phồng chân tóc",
+          "moTa": "ngay sau 1 lần gội",
+          "nguon": "P&K, PNK-26604-HP1R, 06/2026, 20 phụ nữ 20–59 tuổi"
+        },
+        {
+          "so": "19,529%",
+          "chieu": "tăng",
+          "ten": "Độ bóng của tóc",
+          "moTa": "ngay sau 1 lần gội",
+          "nguon": "P&K, PNK-26604-HP1R, 06/2026"
+        },
+        {
+          "so": "9,4%",
+          "chieu": "tăng",
+          "ten": "Độ đàn hồi da đầu",
+          "moTa": "sau 4 tuần sử dụng",
+          "nguon": "P&K, PNK-25324-HM2R, 05/2025"
+        }
+      ],
+      "anhThanhPhan": 7,
+      "thanhPhan": [
+        {
+          "ten": "Chiết xuất men bia Calming Beer™",
+          "moTa": "Thành phần cốt lõi đã được cấp bằng sáng chế tại Hàn Quốc (số 10-2736636). Các hạt siêu nhỏ giúp da đầu hấp thụ protein tốt hơn, nuôi dưỡng nang tóc và cải thiện độ đàn hồi da đầu."
+        },
+        {
+          "ten": "Collagen Amicell",
+          "moTa": "Collagen kích thước nano bám lên bề mặt sợi tóc, giúp tóc mềm và đàn hồi hơn (bằng sáng chế số 10-1915626)."
+        },
+        {
+          "ten": "Probiotic",
+          "moTa": "Lợi khuẩn Lactobacillus hỗ trợ cân bằng hệ vi sinh và làm dịu da đầu."
+        },
+        {
+          "ten": "Axit salicylic (BHA)",
+          "moTa": "Làm mềm và làm sạch lớp sừng già, bã nhờn tích tụ quanh nang tóc."
+        },
+        {
+          "ten": "L-Menthol và Dexpanthenol",
+          "moTa": "L-Menthol mang lại cảm giác mát nhẹ, làm dịu da đầu nóng ngứa. Dexpanthenol (vitamin B5) giữ ẩm và phục hồi da đầu."
+        }
+      ],
+      "anhCachDung": 6,
+      "cachDung": "Làm ướt tóc và da đầu, lấy một lượng vừa đủ, dùng đầu ngón tay mát-xa nhẹ nhàng khắp da đầu. Để bọt trên da đầu 2–3 phút cho tinh chất thấm vào rồi gội sạch với nước. Có thể sử dụng hằng ngày.",
+      "thongTin": [
+        [
+          "Lượng dùng",
+          "Một lượng vừa đủ để tạo bọt."
+        ],
+        [
+          "Mùi hương",
+          "Hương bưởi tươi mát."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt, nếu dính vào mắt hãy rửa kỹ với nước sạch. Ngưng sử dụng nếu có kích ứng. Để xa tầm tay trẻ em."
+        ],
+        [
+          "Bảo quản",
+          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "tay-te-bao-chet-men-bia",
+        "serum-men-bia",
+        "treatment-xa-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "danhGia": "Hơn 9.000 đánh giá 5 sao trên Naver SmartStore và hơn 94% đánh giá 5 sao trên Olive Young tại Hàn Quốc.",
+      "hoiDap": [
+        {
+          "hoi": "Bao lâu thì thấy tóc bớt rụng?",
+          "dap": "Trong thử nghiệm của P&K Skin Research Center, lượng tóc rụng giảm 73,2% sau 4 tuần sử dụng đều đặn. Độ phồng và độ bóng của tóc thì cảm nhận được ngay sau lần gội đầu tiên. Kết quả có thể khác nhau tùy cơ địa mỗi người."
+        },
+        {
+          "hoi": "Dùng dầu gội men bia có giúp tóc mọc lại không?",
+          "dap": "Dầu gội men bia tập trung vào việc giảm rụng tóc và nuôi dưỡng nang tóc từ da đầu. Khi tóc bớt rụng và chân tóc chắc khỏe hơn, mái tóc sẽ dày dần lên. Để chăm sóc nang tóc chuyên sâu hơn, bạn có thể dùng kèm serum dưỡng da đầu men bia, sản phẩm đã được kiểm chứng giúp tăng 13,426% mật độ tóc sau 4 tuần."
+        },
+        {
+          "hoi": "Da đầu nhạy cảm có dùng được không?",
+          "dap": "Sản phẩm đã được thử nghiệm kích ứng da trên người tại Đại học Semyung (Hàn Quốc) với chỉ số kích ứng trung bình 0,00, thuộc nhóm không gây kích ứng. Công thức có pH 5.5, không silicone và không paraben."
+        },
+        {
+          "hoi": "Mẹ bầu và mẹ sau sinh có dùng được không?",
+          "dap": "Theo Ninemila Hàn Quốc, phụ nữ mang thai có thể sử dụng. Sản phẩm hiện có mặt tại nhiều trung tâm chăm sóc sau sinh ở Hàn Quốc."
+        },
+        {
+          "hoi": "Nên dùng kèm sản phẩm nào?",
+          "dap": "Bạn có thể tẩy tế bào chết da đầu 1–2 lần mỗi tuần, gội bằng dầu gội men bia, sau đó dùng serum da đầu để nuôi dưỡng nang tóc và kem xả ủ tóc cho thân tóc."
+        }
+      ]
+    }
+  },
+  {
+    "id": "serum-men-bia",
+    "ten": "Serum dưỡng da đầu men bia thuần chay",
+    "tenEn": "Beer Yeast Scalp Serum",
+    "dong": "men-bia",
+    "nhom": "toc",
+    "loai": "Dưỡng da đầu",
+    "buoc": "buoc-3",
+    "tinhTrang": [
+      "rung-toc",
+      "dau-bet"
+    ],
+    "dungTich": "120ml",
+    "huong": "Cỏ roi ngựa, cam chanh",
+    "soAnh": 6,
+    "banChay": true,
+    "congDung": "Nuôi dưỡng nang tóc, tăng mật độ tóc",
+    "moTa": "Serum men bia đưa tinh chất Calming Beer™, caffeine và biotin trực tiếp đến da đầu để nuôi dưỡng nang tóc và giảm rụng tóc. Sau 4 tuần sử dụng, lượng tóc rụng giảm 47,109% và mật độ tóc tăng 13,426%*. Đầu vòi nhỏ giúp chấm đúng vùng da đầu cần chăm sóc, thẩm thấu nhanh và không cần xả lại.",
+    "chuThich": "*Thử nghiệm trên 23 phụ nữ 20–59 tuổi tại P&K Skin Research Center (Hàn Quốc), 06–07/2026.",
+    "khong": [
+      "Thuần chay",
+      "Không cần xả",
+      "Chỉ số kích ứng 0,00"
+    ],
+    "thichHop": "Tóc rụng nhiều, tóc thưa ở đỉnh đầu và đường ngôi, da đầu dầu, da đầu nóng ngứa.",
+    "thanhPhanNgan": "Chiết xuất men bia Calming Beer™, probiotic, caffeine, biotin, Dexpanthenol, L-Menthol, tinh dầu bạc hà, tinh dầu tràm trà.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/md/serum-dau.webp",
+      "tieuDeCauChuyen": "Calming Beer™ <b>nuôi dưỡng từ nang tóc</b>",
+      "cauChuyen": "Dầu gội chỉ lưu lại trên da đầu vài phút. Để nang tóc được nuôi dưỡng lâu hơn, Ninemila phát triển serum men bia dạng ampoule, dùng sau khi gội và không cần xả lại.\n\nCông thức kết hợp chiết xuất men bia Calming Beer™ đã được cấp bằng sáng chế với caffeine, biotin và 12 chiết xuất thực vật làm dịu. Đầu vòi nhỏ giúp bạn chấm trực tiếp lên đường ngôi, vùng đỉnh đầu, nơi tóc thường thưa và rụng nhiều nhất.",
+      "lyTuong": [
+        "Tóc rụng nhiều, tóc mỏng và thưa",
+        "Đỉnh đầu, đường ngôi lộ da đầu",
+        "Da đầu dầu, bết nhanh",
+        "Da đầu nóng, ngứa, nhạy cảm"
+      ],
+      "congDungDs": [
+        "Nuôi dưỡng nang tóc, hỗ trợ tăng mật độ tóc",
+        "Giảm tình trạng rụng tóc",
+        "Giảm dầu thừa trên da đầu ngay sau một lần dùng",
+        "Làm mát và làm dịu da đầu"
+      ],
+      "soLieu": [
+        {
+          "so": "47,109%",
+          "chieu": "giảm",
+          "ten": "Lượng tóc rụng",
+          "moTa": "sau 4 tuần sử dụng",
+          "nguon": "P&K Skin Research Center, 06–07/2026, 23 phụ nữ 20–59 tuổi"
+        },
+        {
+          "so": "13,426%",
+          "chieu": "tăng",
+          "ten": "Mật độ tóc",
+          "moTa": "sau 4 tuần sử dụng",
+          "nguon": "P&K Skin Research Center, 06–07/2026, 23 phụ nữ 20–59 tuổi"
+        },
+        {
+          "so": "89,357%",
+          "chieu": "giảm",
+          "ten": "Dầu trên da đầu",
+          "moTa": "ngay sau 1 lần dùng",
+          "nguon": "P&K, PNK-25324-DP1R, 05/2025, 21 phụ nữ 20–59 tuổi"
+        },
+        {
+          "so": "16,019%",
+          "chieu": "tăng",
+          "ten": "Độ dịu của da đầu",
+          "moTa": "ngay sau 1 lần dùng",
+          "nguon": "P&K, PNK-25324-DP1R, 05/2025"
+        }
+      ],
+      "anhThanhPhan": 4,
+      "thanhPhan": [
+        {
+          "ten": "Chiết xuất men bia Calming Beer™",
+          "moTa": "Đã được cấp bằng sáng chế tại Hàn Quốc. Các hạt siêu nhỏ giúp da đầu hấp thụ protein tốt hơn, nuôi dưỡng nang tóc."
+        },
+        {
+          "ten": "Caffeine và Biotin",
+          "moTa": "Hai thành phần quen thuộc trong chăm sóc tóc rụng, hỗ trợ nuôi dưỡng nang tóc và chân tóc."
+        },
+        {
+          "ten": "Probiotic",
+          "moTa": "Lợi khuẩn Lactobacillus giúp làm dịu và cân bằng da đầu."
+        },
+        {
+          "ten": "L-Menthol, tinh dầu bạc hà, tràm trà",
+          "moTa": "Mang lại cảm giác mát lạnh, làm dịu da đầu nóng và hỗ trợ kiểm soát dầu."
+        },
+        {
+          "ten": "Dexpanthenol",
+          "moTa": "Vitamin B5 giữ ẩm và phục hồi da đầu."
+        }
+      ],
+      "anhCachDung": 5,
+      "cachDung": "Sau khi gội, chấm đầu vòi trực tiếp lên da đầu theo từng đường ngôi, bóp một lượng vừa đủ rồi mát-xa nhẹ nhàng cho tinh chất thấm hết. Không cần xả lại với nước.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Cỏ roi ngựa và cam chanh, không chứa hương liệu dễ gây dị ứng."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification)."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng. Để xa tầm tay trẻ em."
+        ],
+        [
+          "Bảo quản",
+          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "tay-te-bao-chet-men-bia",
+        "dau-goi-men-bia",
+        "treatment-xa-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "danhGia": "Hơn 8.400 đánh giá 5 sao trên Naver SmartStore và hơn 95% đánh giá 5 sao trên Olive Young tại Hàn Quốc.",
+      "hoiDap": [
+        {
+          "hoi": "Serum dùng vào lúc nào?",
+          "dap": "Bạn dùng sau khi gội đầu, chấm trực tiếp lên da đầu và mát-xa cho thấm. Serum không cần xả lại nên có thể dùng hằng ngày."
+        },
+        {
+          "hoi": "Bao lâu thì thấy tóc bớt rụng?",
+          "dap": "Trong thử nghiệm của P&K Skin Research Center, sau 4 tuần sử dụng, lượng tóc rụng giảm 47,109% và mật độ tóc tăng 13,426%. Kết quả có thể khác nhau tùy cơ địa."
+        },
+        {
+          "hoi": "Serum có làm tóc bết không?",
+          "dap": "Serum có kết cấu lỏng nhẹ, thấm nhanh vào da đầu. Trong thử nghiệm, lượng dầu trên da đầu còn giảm 89,357% ngay sau một lần dùng."
+        },
+        {
+          "hoi": "Mẹ bầu có dùng được không?",
+          "dap": "Theo Ninemila Hàn Quốc, phụ nữ mang thai có thể sử dụng. Sản phẩm có mặt tại nhiều trung tâm chăm sóc sau sinh ở Hàn Quốc."
+        }
+      ]
+    }
+  },
+  {
+    "id": "tay-te-bao-chet-men-bia",
+    "ten": "Tẩy tế bào chết da đầu men bia thuần chay",
+    "tenEn": "Beer Yeast Scalp Scrub",
+    "dong": "men-bia",
+    "nhom": "toc",
+    "loai": "Tẩy tế bào chết",
+    "buoc": "buoc-1",
+    "tinhTrang": [
+      "gau-ngua",
+      "dau-bet",
+      "rung-toc"
+    ],
+    "dungTich": "200ml",
+    "huong": "Bưởi, cam chanh",
+    "soAnh": 5,
+    "congDung": "Làm sạch sâu, thông thoáng nang tóc",
+    "moTa": "Kết hợp 40% muối biển Đông Hải và hạt cellulose siêu mịn cùng AHA, BHA, giúp làm sạch lớp sừng và bã nhờn bám quanh nang tóc mà dầu gội thông thường khó lấy đi. Chiết xuất men bia Calming Beer™ hỗ trợ nuôi dưỡng da đầu, tinh dầu tràm trà và bạc hà giúp làm dịu. Dùng 1–2 lần mỗi tuần.",
+    "khong": [
+      "Thuần chay",
+      "Chỉ số kích ứng 0,00",
+      "Cả nhà dùng được"
+    ],
+    "thichHop": "Da đầu dầu, có gàu, bong vảy, tóc nhanh bết, tóc rụng do da đầu bít tắc.",
+    "thanhPhanNgan": "Chiết xuất men bia Calming Beer™, muối biển Đông Hải, cellulose vi hạt, AHA, BHA, tinh dầu tràm trà, bạc hà.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/tay-te-bao-chet-men-bia-3.webp",
+      "tieuDeCauChuyen": "Da đầu thông thoáng, <b>nang tóc khỏe</b>",
+      "cauChuyen": "Dầu gội làm sạch bề mặt, nhưng lớp sừng già và bã nhờn tích tụ quanh nang tóc thì cần thêm một bước làm sạch chuyên sâu. Khi lỗ chân tóc bị bít, tóc dễ bết, dễ gàu và chân tóc yếu đi.\n\nTẩy tế bào chết men bia làm sạch theo hai cơ chế: hạt muối biển và cellulose siêu mịn lấy đi lớp sừng, AHA và BHA làm mềm phần bám sâu. Da đầu thông thoáng giúp các bước dưỡng tiếp theo như dầu gội và serum men bia phát huy tốt hơn.",
+      "lyTuong": [
+        "Da đầu dầu, gội sáng chiều đã bết",
+        "Gàu, bong vảy, ngứa da đầu",
+        "Da đầu bít tắc, tóc xẹp",
+        "Chuẩn bị da đầu trước khi dùng serum"
+      ],
+      "congDungDs": [
+        "Làm sạch sâu lớp sừng và bã nhờn quanh nang tóc",
+        "Giúp chân tóc tơi phồng, lâu bết",
+        "Làm dịu da đầu với tràm trà và bạc hà",
+        "Hỗ trợ giảm triệu chứng rụng tóc"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 4,
+      "thanhPhan": [
+        {
+          "ten": "Muối biển Đông Hải (40%)",
+          "moTa": "Hạt muối tự nhiên giúp làm sạch lớp sừng già cứng đầu trên da đầu."
+        },
+        {
+          "ten": "Cellulose vi hạt (MCC 0,9%)",
+          "moTa": "Hạt siêu mịn dạng kem, làm sạch nhẹ nhàng mà không cần chà mạnh."
+        },
+        {
+          "ten": "AHA và BHA",
+          "moTa": "Làm mềm và làm sạch phần sừng, bã nhờn còn sót lại trong lỗ chân tóc."
+        },
+        {
+          "ten": "Chiết xuất men bia Calming Beer™",
+          "moTa": "Đã được cấp bằng sáng chế (số 10-2736636), hỗ trợ nuôi dưỡng và cải thiện tình trạng da đầu."
+        },
+        {
+          "ten": "Tinh dầu tràm trà và bạc hà",
+          "moTa": "Làm dịu da đầu, cân bằng dầu và độ ẩm."
+        }
+      ],
+      "anhCachDung": 3,
+      "cachDung": "Làm ướt tóc và da đầu, lấy một lượng vừa đủ, mát-xa nhẹ nhàng khắp da đầu đến khi nổi bọt rồi xả sạch. Sau đó gội lại với dầu gội men bia. Dùng 1–2 lần mỗi tuần.",
+      "thongTin": [
+        [
+          "Tần suất",
+          "1–2 lần mỗi tuần, trước bước gội đầu."
+        ],
+        [
+          "Mùi hương",
+          "Bưởi và cam chanh, không chứa hương liệu dễ gây dị ứng."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification)."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Không chà xát mạnh. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "dau-goi-men-bia",
+        "serum-men-bia",
+        "treatment-xa-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "hoiDap": [
+        {
+          "hoi": "Bao lâu nên tẩy tế bào chết da đầu một lần?",
+          "dap": "Bạn nên dùng 1–2 lần mỗi tuần. Dùng quá thường xuyên có thể khiến da đầu khô và nhạy cảm."
+        },
+        {
+          "hoi": "Mát-xa với hạt có làm rụng tóc không?",
+          "dap": "Hạt muối và cellulose tan dần khi gặp nước, bạn chỉ cần mát-xa nhẹ bằng đầu ngón tay, không cần chà mạnh."
+        },
+        {
+          "hoi": "Da đầu nhạy cảm có dùng được không?",
+          "dap": "Sản phẩm đã thử nghiệm kích ứng da trên 32 người tại Skinmed Clinical Trial Center với chỉ số phản ứng da trung bình 0,00."
+        }
+      ]
+    }
+  },
+  {
+    "id": "treatment-xa-men-bia",
+    "ten": "Kem xả ủ tóc men bia",
+    "tenEn": "Beer Yeast Treatment",
+    "dong": "men-bia",
+    "nhom": "toc",
+    "loai": "Kem xả ủ",
+    "buoc": "buoc-4",
+    "tinhTrang": [
+      "kho-xo"
+    ],
+    "dungTich": "200ml",
+    "huong": "Bưởi, cam chanh",
+    "soAnh": 5,
+    "congDung": "Phục hồi tóc hư tổn, nuôi dưỡng sợi tóc",
+    "moTa": "Collagen Amicell kích thước nano cùng chiết xuất men bia, keratin và tơ tằm thủy phân nuôi dưỡng tóc khô xơ, hư tổn do nhiệt và hóa chất. Công thức mỏng nhẹ, thấm nhanh, giúp tóc mềm mượt mà vẫn giữ được độ phồng tự nhiên từ chân tóc.",
+    "khong": [
+      "Không gây kích ứng",
+      "Cả nhà dùng được"
+    ],
+    "thichHop": "Tóc khô xơ, chẻ ngọn, dễ gãy, tóc hư tổn do uốn nhuộm và nhiệt, tóc xẹp thiếu sức sống.",
+    "thanhPhanNgan": "Chiết xuất men bia Calming Beer™, collagen thủy phân, keratin, tơ tằm thủy phân, dầu jojoba, argan, dừa.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/treatment-xa-men-bia-5.webp",
+      "tieuDeCauChuyen": "Mềm mượt <b>mà không xẹp</b>",
+      "cauChuyen": "Nhiều loại dầu xả làm tóc mềm nhưng lại khiến tóc nặng và xẹp. Kem xả ủ tóc men bia có công thức mỏng nhẹ, thấm nhanh vào thân tóc, giúp tóc vừa mềm mượt vừa giữ được độ bồng tự nhiên.\n\nCollagen Amicell đã được cấp bằng sáng chế bổ sung độ ẩm sâu cho tóc hư tổn nặng, cùng chiết xuất men bia giúp mái tóc khỏe hơn sau mỗi lần gội.",
+      "lyTuong": [
+        "Tóc khô xơ, chẻ ngọn",
+        "Tóc hư tổn do uốn, nhuộm, duỗi",
+        "Tóc thường xuyên sấy, là",
+        "Tóc mỏng, xẹp, dễ rối"
+      ],
+      "congDungDs": [
+        "Phục hồi tóc khô xơ, hư tổn",
+        "Giúp tóc mềm mượt như lụa ngay sau khi xả",
+        "Giữ độ phồng tự nhiên từ chân tóc",
+        "Gỡ rối dễ dàng"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Collagen Amicell",
+          "moTa": "Collagen nano đã được cấp bằng sáng chế (số 10-1915626), cấp ẩm sâu cho tóc hư tổn nặng."
+        },
+        {
+          "ten": "Chiết xuất men bia Calming Beer™",
+          "moTa": "Đã được cấp bằng sáng chế, giúp tóc hấp thụ protein tốt hơn."
+        },
+        {
+          "ten": "Keratin và tơ tằm thủy phân",
+          "moTa": "Bổ sung protein cho sợi tóc, giúp tóc chắc và bóng hơn."
+        },
+        {
+          "ten": "Dầu jojoba, argan, dừa",
+          "moTa": "Nuôi dưỡng và bao bọc thân tóc, giảm khô xơ."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Sau khi gội, vắt bớt nước trên tóc, lấy một lượng vừa đủ thoa đều lên thân và ngọn tóc, tránh vùng da đầu. Sau đó xả sạch với nước.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Bưởi và cam chanh, không chứa hương liệu dễ gây dị ứng."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Bảo quản",
+          "Đóng kín nắp sau khi sử dụng. Bảo quản nơi khô ráo, thoáng mát."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "dau-goi-men-bia",
+        "serum-men-bia",
+        "dau-hat-duong-toc",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "hoiDap": [
+        {
+          "hoi": "Kem xả ủ có thoa lên da đầu được không?",
+          "dap": "Bạn nên thoa lên thân và ngọn tóc. Để chăm sóc da đầu và nang tóc, hãy dùng serum dưỡng da đầu men bia."
+        },
+        {
+          "hoi": "Tóc mỏng có dùng được không?",
+          "dap": "Được. Công thức mỏng nhẹ, thấm nhanh nên không làm tóc nặng hay xẹp."
+        }
+      ]
+    }
+  },
+  {
+    "id": "dau-hat-duong-toc",
+    "ten": "Dầu hạt dưỡng tóc thuần chay",
+    "tenEn": "Seed Oil Hair Essence",
+    "dong": "dau-hat",
+    "nhom": "toc",
+    "loai": "Dưỡng tóc",
+    "buoc": "buoc-5",
+    "tinhTrang": [
+      "kho-xo"
+    ],
+    "dungTich": "150ml",
+    "huong": "Hương nước hoa hoa hồng trắng và xạ hương",
+    "soAnh": 5,
+    "congDung": "Mềm mượt, bảo vệ tóc khỏi nhiệt, hương nước hoa cao cấp",
+    "moTa": "Tinh chất cô đặc từ 9 loại dầu hạt giúp phục hồi tóc hư tổn, cho tóc mềm mượt, bóng khỏe mà không bết. Thoa trước khi sấy giúp bảo vệ tóc khỏi nhiệt độ cao đến 230°C. Sau một lần dùng, tình trạng chẻ ngọn giảm 12,368%*.",
+    "chuThich": "*Thử nghiệm trên 21 người tại P&K Skin Research Center (Hàn Quốc), PNK-25324-HM3R, 03/2025.",
+    "khong": [
+      "Thuần chay",
+      "Không bết dính",
+      "Dành cho mọi loại tóc"
+    ],
+    "thichHop": "Tóc khô xơ, chẻ ngọn, tóc thường xuyên sấy, uốn, duỗi.",
+    "thanhPhanNgan": "Dầu argan, jojoba, ô liu, dừa, tầm xuân, hạnh nhân ngọt, bơ, inca inchi, macadamia, vitamin E.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/dau-hat-duong-toc-5.webp",
+      "tieuDeCauChuyen": "Lớp bảo vệ <b>cho mỗi lần sấy</b>",
+      "cauChuyen": "Nhiệt từ máy sấy, máy uốn là một trong những nguyên nhân khiến tóc khô xơ và chẻ ngọn. Dầu hạt dưỡng tóc tạo một lớp màng mỏng bao bọc sợi tóc, giúp giảm tác động của nhiệt mà vẫn nhẹ, không bết.\n\nCông thức cô đặc từ 9 loại dầu hạt, mỗi loại đảm nhận một vai trò riêng: dưỡng, giữ ẩm, tăng bóng và bảo vệ.",
+      "lyTuong": [
+        "Tóc khô xơ, chẻ ngọn",
+        "Tóc thường xuyên sấy, uốn, duỗi",
+        "Tóc rối, thiếu bóng"
+      ],
+      "congDungDs": [
+        "Bảo vệ tóc khỏi nhiệt đến 230°C",
+        "Giảm chẻ ngọn ngay sau một lần dùng",
+        "Tóc mềm mượt, bóng khỏe mà không bết"
+      ],
+      "soLieu": [
+        {
+          "so": "12,368%",
+          "chieu": "giảm",
+          "ten": "Tóc chẻ ngọn",
+          "moTa": "ngay sau 1 lần dùng",
+          "nguon": "P&K Skin Research Center, PNK-25324-HM3R, 03/2025, 21 người"
+        },
+        {
+          "so": "30,276%",
+          "chieu": "tăng",
+          "ten": "Khả năng bảo vệ tóc khỏi nhiệt 230°C",
+          "moTa": "so với tóc không thoa",
+          "nguon": "P&K, PNK-26604-HP1R, 06/2026, 40 lọn tóc"
+        }
+      ],
+      "anhThanhPhan": 2,
+      "thanhPhan": [
+        {
+          "ten": "Dầu argan và jojoba",
+          "moTa": "Nuôi dưỡng và giữ ẩm cho sợi tóc."
+        },
+        {
+          "ten": "Dầu ô liu và dừa",
+          "moTa": "Tăng độ bóng và bảo vệ tóc."
+        },
+        {
+          "ten": "Dầu tầm xuân, hạnh nhân ngọt, bơ, inca inchi, macadamia",
+          "moTa": "Bổ sung dưỡng chất, giúp tóc mềm và chắc khỏe hơn."
+        },
+        {
+          "ten": "Vitamin E",
+          "moTa": "Chống oxy hóa, bảo vệ tóc."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Sau khi gội và lau khô bằng khăn, lấy 1–2 lần bơm thoa đều lên thân và ngọn tóc trước khi sấy. Ở bước cuối, có thể thoa thêm một lượng nhỏ lên ngọn tóc để tóc bóng hơn.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Hoa hồng trắng và xạ hương, mùi xà phòng sạch dịu nhẹ, lưu hương lâu."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification)."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "dau-goi-men-bia",
+        "treatment-xa-men-bia",
+        "serum-men-bia",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "hoiDap": [
+        {
+          "hoi": "Dầu hạt có làm tóc bết không?",
+          "dap": "Trong khảo sát kèm thử nghiệm, 100% người dùng cảm thấy tóc mượt, bóng ngay và nhẹ, không bết. Bạn nên bắt đầu với lượng nhỏ và tăng dần nếu tóc dày."
+        },
+        {
+          "hoi": "Dùng trên tóc ướt hay tóc khô?",
+          "dap": "Dùng được cả hai. Thoa trên tóc ẩm trước khi sấy để bảo vệ tóc khỏi nhiệt, hoặc thoa trên tóc khô để tăng độ bóng."
+        }
+      ]
+    }
+  },
+  {
+    "id": "dau-goi-collagen-do",
+    "ten": "Dầu gội collagen đỏ",
+    "tenEn": "Red Collagen Shampoo",
+    "dong": "collagen",
+    "nhom": "toc",
+    "loai": "Dầu gội",
+    "buoc": "buoc-2",
+    "tinhTrang": [
+      "da-dau-kho",
+      "rung-toc"
+    ],
+    "dungTich": "500ml",
+    "huong": "Hoa hồng xanh",
+    "soAnh": 4,
+    "congDung": "Giảm rụng tóc nhờ Astaxanthin và collagen đỏ",
+    "moTa": "Dầu gội giảm rụng tóc dành cho da đầu khô với công thức collagen kép: collagen Astaxanthin giữ ẩm và chống oxy hóa cho da đầu, collagen nano Amicell thấm vào sợi tóc giúp tóc mềm mà không cần dùng thêm dầu xả. Là mỹ phẩm chức năng giảm triệu chứng rụng tóc tại Hàn Quốc.",
+    "khong": [
+      "Không gây kích ứng",
+      "pH 5.5",
+      "Không cần dầu xả"
+    ],
+    "thichHop": "Da đầu khô, căng, ngứa, tóc khô và rụng.",
+    "thanhPhanNgan": "Astaxanthin, collagen Amicell, collagen thủy phân, L-Menthol, axit salicylic, Dexpanthenol.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/dau-goi-collagen-do-3.webp",
+      "tieuDeCauChuyen": "Collagen kép <b>cho da đầu khô</b>",
+      "cauChuyen": "Da đầu khô thường căng, ngứa sau khi gội và khiến chân tóc yếu đi. Dầu gội collagen đỏ được phát triển riêng cho da đầu khô, vừa làm sạch dịu nhẹ vừa giữ ẩm.\n\nCollagen Astaxanthin có khả năng chống oxy hóa mạnh gấp 540 lần vitamin E (đặc tính nguyên liệu), kết hợp collagen nano Amicell giúp tóc mềm ngay sau khi gội.",
+      "lyTuong": [
+        "Da đầu khô, căng sau khi gội",
+        "Tóc khô và rụng",
+        "Người muốn gội một bước, không cần dầu xả"
+      ],
+      "congDungDs": [
+        "Hỗ trợ giảm triệu chứng rụng tóc",
+        "Giữ ẩm, chống oxy hóa cho da đầu",
+        "Tóc mềm mà không cần dầu xả"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Collagen Astaxanthin",
+          "moTa": "Giữ ẩm và chống oxy hóa cho da đầu (2 bằng sáng chế về phương pháp sản xuất Astaxanthin)."
+        },
+        {
+          "ten": "Collagen Amicell",
+          "moTa": "Collagen nano bám lên sợi tóc hư tổn, giúp tóc mềm và đàn hồi (bằng sáng chế số 10-1915626)."
+        },
+        {
+          "ten": "L-Menthol, axit salicylic, Dexpanthenol",
+          "moTa": "Bộ ba hoạt chất của mỹ phẩm chức năng giảm triệu chứng rụng tóc tại Hàn Quốc."
+        }
+      ],
+      "anhCachDung": 2,
+      "cachDung": "Làm ướt tóc, lấy một lượng vừa đủ mát-xa da đầu đến khi nổi bọt rồi xả sạch bằng nước ấm.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Hoa hồng xanh: hương lá cỏ nhẹ và hoa hồng."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "serum-men-bia",
+        "dau-hat-duong-toc",
+        "tay-te-bao-chet-men-bia"
+      ],
+      "hoiDap": []
+    }
+  },
+  {
+    "id": "dau-goi-tao-bac-ha",
+    "ten": "Dầu gội táo bạc hà",
+    "tenEn": "Applemint Shampoo",
+    "dong": "tao-bac-ha",
+    "nhom": "toc",
+    "loai": "Dầu gội",
+    "buoc": "buoc-2",
+    "tinhTrang": [
+      "dau-bet",
+      "rung-toc"
+    ],
+    "dungTich": "500ml",
+    "huong": "Chanh vàng, thảo mộc",
+    "soAnh": 5,
+    "congDung": "Da đầu nhiều dầu, nhanh bết, hạ nhiệt độ da đầu",
+    "moTa": "Dầu gội giảm rụng tóc dành cho da đầu dầu, bít tắc. Ba thảo mộc làm mát gồm chiết xuất táo bạc hà, tinh dầu tràm trà và tinh dầu bạc hà mang lại cảm giác mát lạnh ngay khi gội, cùng AHA và BHA giúp kiểm soát dầu nhờn. 99,03% thành phần đạt mức an toàn xanh theo EWG.",
+    "khong": [
+      "EWG xanh 99,03%",
+      "Ít kích ứng",
+      "pH 5.5"
+    ],
+    "thichHop": "Da đầu dầu, nhanh bết, da đầu nóng, bít tắc, tóc rụng.",
+    "thanhPhanNgan": "Chiết xuất lá táo bạc hà, bạc hà, tinh dầu tràm trà, L-Menthol, axit salicylic, Dexpanthenol, collagen thủy phân.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/dau-goi-tao-bac-ha-2.webp",
+      "tieuDeCauChuyen": "Mát lạnh <b>cho da đầu dầu</b>",
+      "cauChuyen": "Da đầu tiết nhiều dầu dễ nóng, bít tắc và khiến tóc nhanh bết. Dầu gội táo bạc hà làm mát da đầu ngay khi gội, làm sạch mảng bám và giữ cảm giác tươi mát lâu hơn.\n\nTheo thử nghiệm của hãng, nhiệt độ da đầu giảm 2,7°C sau khi gội (từ 31,7°C xuống 29,0°C).",
+      "lyTuong": [
+        "Da đầu dầu, gội sáng chiều đã bết",
+        "Da đầu nóng, bít tắc",
+        "Tóc rụng kèm da đầu dầu"
+      ],
+      "congDungDs": [
+        "Hỗ trợ giảm triệu chứng rụng tóc",
+        "Làm mát, làm dịu da đầu tức thì",
+        "Kiểm soát dầu nhờn",
+        "Tóc mềm mà không cần dầu xả"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Chiết xuất táo bạc hà, tinh dầu tràm trà, tinh dầu bạc hà",
+          "moTa": "Ba thảo mộc làm mát, làm dịu da đầu bị quá nhiệt."
+        },
+        {
+          "ten": "AHA và BHA",
+          "moTa": "Làm sạch sừng và kiểm soát bã nhờn cho da đầu dầu."
+        },
+        {
+          "ten": "Collagen thủy phân",
+          "moTa": "Giúp tóc mềm và đàn hồi."
+        }
+      ],
+      "anhCachDung": 2,
+      "cachDung": "Làm ướt tóc, lấy một lượng vừa đủ mát-xa da đầu đến khi nổi bọt rồi xả sạch bằng nước ấm.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Chanh vàng và thảo mộc táo bạc hà."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "tay-te-bao-chet-men-bia",
+        "serum-men-bia",
+        "dau-hat-duong-toc"
+      ],
+      "hoiDap": []
+    }
+  },
+  {
+    "id": "hinoki-dau-goi",
+    "ten": "Dầu gội hương nước hoa Pure Hinoki thuần chay",
+    "tenEn": "Pure Hinoki Shampoo",
+    "dong": "hinoki",
+    "nhom": "toc",
+    "loai": "Dầu gội",
+    "buoc": "buoc-2",
+    "tinhTrang": [],
+    "dungTich": "1000ml",
+    "huong": "Xạ hương trắng (White Musk), Mâm xôi đen (Black Berry), Tulip sương mai (Misty Tulip)",
+    "soAnh": 5,
+    "congDung": "Làm sạch mềm tóc, dưỡng tóc lưu hương nước hoa",
+    "moTa": "Dầu gội hương nước hoa chai lớn 1000ml. Piroctone Olamine và BHA giúp điều tiết dầu thừa trên da đầu, mang lại cảm giác mềm ẩm và sảng khoái mỗi ngày. Dòng Pure Hinoki chứa 50.000 ppm nước gỗ bách Hinoki đảo Jeju giàu khoáng chất, giúp cân bằng độ ẩm, kết hợp 3 mùi hương nước hoa đặc trưng.",
+    "khong": [
+      "Thuần chay",
+      "Ít kích ứng",
+      "4,8/5 hài lòng",
+      "Chai 1000ml"
+    ],
+    "thichHop": "Mọi loại tóc, da đầu dễ đổ dầu, phù hợp dùng cho cả gia đình.",
+    "thanhPhanNgan": "Nước gỗ bách Hinoki Jeju (50.000 ppm), Piroctone Olamine, BHA.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/hinoki-dau-goi-2.webp",
+      "tieuDeCauChuyen": "Nước gỗ bách Hinoki <b>và hương nước hoa</b>",
+      "cauChuyen": "Pure Hinoki là dòng sản phẩm hương nước hoa của Ninemila cho cả tóc và cơ thể. Thành phần nền là nước gỗ bách Hinoki từ đảo Jeju, giàu khoáng chất, giúp da đầu và làn da giữ cân bằng độ ẩm.\n\nDầu gội Pure Hinoki làm sạch dịu nhẹ, điều tiết dầu thừa và lưu lại mùi hương nước hoa trên tóc. Bạn có thể chọn cùng một mùi hương cho dầu gội, dầu xả, sữa tắm và dưỡng thể để hoàn thiện chu trình tắm gội của riêng mình.",
+      "lyTuong": [
+        "Gia đình cần chai lớn dùng hằng ngày",
+        "Da đầu dễ đổ dầu, muốn sạch mà vẫn mềm",
+        "Người thích tóc thơm lâu"
+      ],
+      "congDungDs": [
+        "Làm sạch tóc và da đầu dịu nhẹ",
+        "Điều tiết dầu thừa trên da đầu",
+        "Tóc mềm ẩm, lưu hương nước hoa"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Nước gỗ bách Hinoki Jeju (50.000 ppm)",
+          "moTa": "Giàu khoáng chất, giúp cân bằng độ ẩm cho da đầu."
+        },
+        {
+          "ten": "Piroctone Olamine",
+          "moTa": "Hỗ trợ làm sạch và giữ da đầu thông thoáng."
+        },
+        {
+          "ten": "BHA",
+          "moTa": "Làm sạch dầu thừa và bã nhờn trên da đầu."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Làm ướt tóc, lấy một lượng vừa đủ mát-xa nhẹ nhàng trên da đầu đến khi nổi bọt rồi xả sạch với nước.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Tulip sương mai: hương hoa thanh khiết như không khí mùa xuân. Mâm xôi đen: hương trái cây ngọt dịu, bán chạy nhất. Xạ hương trắng: hương hoa trắng ấm áp, mềm mại như chăn gối vừa giặt."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification). Đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center."
+        ],
+        [
+          "Bao bì",
+          "Nhãn tách rời dễ dàng để tái chế chai."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "hinoki-dau-xa",
+        "hinoki-sua-tam",
+        "hinoki-duong-the"
+      ],
+      "danhGia": "Mức độ hài lòng 4,8/5 từ 2.728 đánh giá thực tế của khách hàng dòng Pure Hinoki.",
+      "hoiDap": [
+        {
+          "hoi": "Nên chọn mùi hương nào?",
+          "dap": "Tulip sương mai thanh khiết như mùa xuân, Mâm xôi đen ngọt dịu và được yêu thích nhất, Xạ hương trắng ấm áp, mềm mại. Bạn có thể dùng cùng một mùi cho dầu gội, dầu xả, sữa tắm và dưỡng thể để hương thơm đồng điệu."
+        },
+        {
+          "hoi": "Da nhạy cảm có dùng được không?",
+          "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hinoki-dau-xa",
+    "ten": "Dầu xả hương nước hoa Pure Hinoki thuần chay",
+    "tenEn": "Pure Hinoki Treatment",
+    "dong": "hinoki",
+    "nhom": "toc",
+    "loai": "Dầu xả",
+    "buoc": "buoc-4",
+    "tinhTrang": [
+      "kho-xo"
+    ],
+    "dungTich": "1000ml",
+    "huong": "Xạ hương trắng (White Musk), Mâm xôi đen (Black Berry), Tulip sương mai (Misty Tulip)",
+    "soAnh": 4,
+    "congDung": "Dưỡng tóc mềm mượt, lưu hương nước hoa",
+    "moTa": "Kem xả ủ tóc chai lớn 1000ml. Keratin và collagen bổ sung độ ẩm, dưỡng chất cho tóc khô xơ, giúp tóc chắc khỏe và bóng mượt hơn. Dòng Pure Hinoki chứa 50.000 ppm nước gỗ bách Hinoki đảo Jeju giàu khoáng chất, giúp cân bằng độ ẩm, kết hợp 3 mùi hương nước hoa đặc trưng.",
+    "khong": [
+      "Thuần chay",
+      "Ít kích ứng",
+      "4,8/5 hài lòng",
+      "Chai 1000ml"
+    ],
+    "thichHop": "Tóc khô xơ, thiếu bóng, phù hợp dùng cho cả gia đình.",
+    "thanhPhanNgan": "Nước gỗ bách Hinoki Jeju (50.000 ppm), keratin, collagen.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/hinoki-dau-xa-2.webp",
+      "tieuDeCauChuyen": "Nước gỗ bách Hinoki <b>và hương nước hoa</b>",
+      "cauChuyen": "Dầu xả Pure Hinoki bổ sung keratin và collagen cho sợi tóc, giúp tóc khô xơ trở nên mềm mượt và bóng khỏe, đồng thời lưu lại hương nước hoa nhẹ nhàng suốt cả ngày.",
+      "lyTuong": [
+        "Tóc khô xơ, thiếu bóng",
+        "Người thích tóc thơm lâu",
+        "Gia đình cần chai lớn dùng hằng ngày"
+      ],
+      "congDungDs": [
+        "Bổ sung độ ẩm và dưỡng chất cho tóc",
+        "Tóc mềm mượt, bóng khỏe",
+        "Lưu hương nước hoa trên tóc"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Keratin và collagen",
+          "moTa": "Lấp đầy độ ẩm và dưỡng chất cho sợi tóc khô xơ, giúp tóc chắc và bóng hơn."
+        },
+        {
+          "ten": "Nước gỗ bách Hinoki Jeju (50.000 ppm)",
+          "moTa": "Giàu khoáng chất, giúp cân bằng độ ẩm."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Sau khi gội, thoa một lượng vừa đủ lên thân và ngọn tóc, để vài phút rồi xả sạch với nước.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Tulip sương mai: hương hoa thanh khiết như không khí mùa xuân. Mâm xôi đen: hương trái cây ngọt dịu, bán chạy nhất. Xạ hương trắng: hương hoa trắng ấm áp, mềm mại như chăn gối vừa giặt."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification). Đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center."
+        ],
+        [
+          "Bao bì",
+          "Nhãn tách rời dễ dàng để tái chế chai."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "hinoki-dau-goi",
+        "hinoki-sua-tam",
+        "hinoki-duong-the"
+      ],
+      "danhGia": "Mức độ hài lòng 4,8/5 từ 2.728 đánh giá thực tế của khách hàng dòng Pure Hinoki.",
+      "hoiDap": [
+        {
+          "hoi": "Nên chọn mùi hương nào?",
+          "dap": "Tulip sương mai thanh khiết như mùa xuân, Mâm xôi đen ngọt dịu và được yêu thích nhất, Xạ hương trắng ấm áp, mềm mại. Bạn có thể dùng cùng một mùi cho dầu gội, dầu xả, sữa tắm và dưỡng thể để hương thơm đồng điệu."
+        },
+        {
+          "hoi": "Da nhạy cảm có dùng được không?",
+          "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
+        }
+      ]
+    }
+  },
+  {
+    "id": "phu-bac-bubble-easy",
+    "ten": "Gội phủ bạc thuần chay Bubble Easy",
+    "tenEn": "Bubble Easy Hair Color",
+    "dong": "phu-bac",
+    "nhom": "phu-bac",
+    "loai": "Phủ bạc",
+    "buoc": "",
+    "tinhTrang": [
+      "toc-bac"
+    ],
+    "dungTich": "",
+    "huong": "Không mùi",
+    "mau": [
+      "1N Nâu đen",
+      "4N Nâu tự nhiên"
+    ],
+    "soAnh": 5,
+    "congDung": "Phủ bạc dạng bọt, nhuộm trong 10 phút",
+    "moTa": "Phủ bạc dạng bọt tự làm tại nhà: chỉ cần bóp nhẹ chai là bọt thuốc nhuộm tạo ra ngay. Công nghệ nhuộm nhanh đã được cấp bằng sáng chế tại Mỹ và Hàn Quốc giúp tóc lên màu chỉ trong 10 phút. Không mùi, chứa 9 loại chiết xuất thực phẩm màu đen hỗ trợ chăm sóc da đầu. Được chứng nhận thuần chay.",
+    "khong": [
+      "Thuần chay",
+      "Không mùi",
+      "Không gây kích ứng"
+    ],
+    "thichHop": "Tóc bạc chân, tóc bạc rải rác.",
+    "thanhPhanNgan": "9 loại chiết xuất thực phẩm màu đen (danh sách chi tiết đang cập nhật).",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/phu-bac-bubble-easy-3.webp",
+      "tieuDeCauChuyen": "Phủ bạc <b>tại nhà, 10 phút</b>",
+      "cauChuyen": "Ra tiệm nhuộm tóc mất thời gian, nhuộm tại nhà thì sợ mùi hắc và khó thao tác. Bubble Easy dạng bọt với chai bóp giúp bạn tự phủ bạc dễ dàng: bóp nhẹ là bọt ra, thoa lên tóc như gội đầu.\n\nSản phẩm có 2 màu: 1N nâu đen và 4N nâu tự nhiên, được Korea Agency of Vegan Certification chứng nhận thuần chay và đã thử nghiệm không gây kích ứng da trên người.",
+      "lyTuong": [
+        "Tóc bạc chân, tóc bạc rải rác",
+        "Người muốn tự nhuộm tại nhà",
+        "Người nhạy cảm với mùi thuốc nhuộm"
+      ],
+      "congDungDs": [
+        "Phủ bạc nhanh, lên màu trong 10 phút",
+        "Dạng bọt dễ thao tác, không cần người hỗ trợ",
+        "Không mùi, không gây khó chịu cho da đầu"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 4,
+      "thanhPhan": [
+        {
+          "ten": "Công nghệ nhuộm nhanh",
+          "moTa": "Đã được cấp bằng sáng chế tại Mỹ và Hàn Quốc, rút ngắn thời gian nhuộm so với thông thường."
+        },
+        {
+          "ten": "9 chiết xuất thực phẩm màu đen",
+          "moTa": "Hỗ trợ chăm sóc da đầu và giúp màu tóc lên rõ nét."
+        }
+      ],
+      "anhCachDung": 2,
+      "thongTin": [
+        [
+          "Màu",
+          "1N Nâu đen, 4N Nâu tự nhiên."
+        ],
+        [
+          "Lưu ý",
+          "Thử phản ứng da 48 giờ trước khi nhuộm theo hướng dẫn trong hộp. Đeo găng tay khi sử dụng. Tránh tiếp xúc với mắt."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification), hiệu lực 02/2025 – 02/2028."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [],
+      "hoiDap": []
+    }
+  },
+  {
+    "id": "hinoki-sua-tam",
+    "ten": "Sữa tắm hương nước hoa Pure Hinoki thuần chay",
+    "tenEn": "Pure Hinoki Body Wash",
+    "dong": "hinoki",
+    "nhom": "co-the",
+    "loai": "Sữa tắm",
+    "buoc": "",
+    "tinhTrang": [],
+    "dungTich": "1000ml",
+    "huong": "Xạ hương trắng (White Musk), Mâm xôi đen (Black Berry), Tulip sương mai (Misty Tulip)",
+    "soAnh": 4,
+    "congDung": "Làm sạch dịu nhẹ, củng cố hàng rào bảo vệ da",
+    "moTa": "Sữa tắm chai lớn 1000ml. Ceramide có nguồn gốc từ dầu hạt hướng dương, hạnh nhân và bơ giúp củng cố hàng rào bảo vệ da, giữ làn da khỏe và cân bằng. Dòng Pure Hinoki chứa 50.000 ppm nước gỗ bách Hinoki đảo Jeju giàu khoáng chất, giúp cân bằng độ ẩm, kết hợp 3 mùi hương nước hoa đặc trưng.",
+    "khong": [
+      "Thuần chay",
+      "Ít kích ứng",
+      "4,8/5 hài lòng",
+      "Chai 1000ml"
+    ],
+    "thichHop": "Mọi loại da, kể cả da nhạy cảm, phù hợp dùng cho cả gia đình.",
+    "thanhPhanNgan": "Nước gỗ bách Hinoki Jeju (50.000 ppm), ceramide từ dầu hạt hướng dương, hạnh nhân, bơ.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/hinoki-sua-tam-2.webp",
+      "tieuDeCauChuyen": "Nước gỗ bách Hinoki <b>và hương nước hoa</b>",
+      "cauChuyen": "Sữa tắm Pure Hinoki làm sạch dịu nhẹ mà không làm khô da. Ceramide từ dầu thực vật giúp củng cố hàng rào bảo vệ da, để lại làn da mềm và hương nước hoa thư giãn như vừa đi spa.",
+      "lyTuong": [
+        "Da khô, da nhạy cảm",
+        "Người thích sữa tắm lưu hương lâu",
+        "Gia đình cần chai lớn dùng hằng ngày"
+      ],
+      "congDungDs": [
+        "Làm sạch dịu nhẹ, không khô căng",
+        "Củng cố hàng rào bảo vệ da",
+        "Lưu hương nước hoa thư giãn"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Ceramide",
+          "moTa": "Có nguồn gốc từ dầu hạt hướng dương, hạnh nhân và bơ, giúp củng cố hàng rào bảo vệ da."
+        },
+        {
+          "ten": "Nước gỗ bách Hinoki Jeju (50.000 ppm)",
+          "moTa": "Giàu khoáng chất, giúp cân bằng độ ẩm cho da."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Lấy một lượng vừa đủ ra tay hoặc bông tắm, tạo bọt và thoa đều lên da ướt rồi tắm sạch với nước.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Tulip sương mai: hương hoa thanh khiết như không khí mùa xuân. Mâm xôi đen: hương trái cây ngọt dịu, bán chạy nhất. Xạ hương trắng: hương hoa trắng ấm áp, mềm mại như chăn gối vừa giặt."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification). Đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center."
+        ],
+        [
+          "Bao bì",
+          "Nhãn tách rời dễ dàng để tái chế chai."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "hinoki-dau-goi",
+        "hinoki-dau-xa",
+        "hinoki-duong-the"
+      ],
+      "danhGia": "Mức độ hài lòng 4,8/5 từ 2.728 đánh giá thực tế của khách hàng dòng Pure Hinoki.",
+      "hoiDap": [
+        {
+          "hoi": "Nên chọn mùi hương nào?",
+          "dap": "Tulip sương mai thanh khiết như mùa xuân, Mâm xôi đen ngọt dịu và được yêu thích nhất, Xạ hương trắng ấm áp, mềm mại. Bạn có thể dùng cùng một mùi cho dầu gội, dầu xả, sữa tắm và dưỡng thể để hương thơm đồng điệu."
+        },
+        {
+          "hoi": "Da nhạy cảm có dùng được không?",
+          "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
+        }
+      ]
+    }
+  },
+  {
+    "id": "hinoki-duong-the",
+    "ten": "Dưỡng thể hương nước hoa Pure Hinoki thuần chay",
+    "tenEn": "Pure Hinoki Body Lotion",
+    "dong": "hinoki",
+    "nhom": "co-the",
+    "loai": "Dưỡng thể",
+    "buoc": "",
+    "tinhTrang": [],
+    "dungTich": "1000ml",
+    "huong": "Mâm xôi đen (Black Berry), Tulip sương mai (Misty Tulip)",
+    "soAnh": 4,
+    "congDung": "Dưỡng ẩm sâu, không bết dính, lưu hương nước hoa",
+    "moTa": "Sữa dưỡng thể chai lớn 1000ml. Bơ hạt mỡ (shea butter) và glycerin dưỡng ẩm sâu cho da khô, giữ làn da mềm mịn mà không bết dính. Dòng Pure Hinoki chứa 50.000 ppm nước gỗ bách Hinoki đảo Jeju giàu khoáng chất, giúp cân bằng độ ẩm, kết hợp 3 mùi hương nước hoa đặc trưng.",
+    "khong": [
+      "Thuần chay",
+      "Ít kích ứng",
+      "4,8/5 hài lòng",
+      "Chai 1000ml"
+    ],
+    "thichHop": "Da khô, da thiếu ẩm, phù hợp dùng cho cả gia đình.",
+    "thanhPhanNgan": "Nước gỗ bách Hinoki Jeju (50.000 ppm), bơ hạt mỡ (shea butter), glycerin.",
+    "link": {
+      "tiktok": "",
+      "shopee": ""
+    },
+    "chiTiet": {
+      "anhCauChuyen": "/img/san/hinoki-duong-the-2.webp",
+      "tieuDeCauChuyen": "Nước gỗ bách Hinoki <b>và hương nước hoa</b>",
+      "cauChuyen": "Dưỡng thể Pure Hinoki thấm nhanh, dưỡng ẩm sâu nhờ bơ hạt mỡ và glycerin, để lại làn da mềm mịn không bết dính và hương nước hoa nhẹ nhàng suốt ngày dài.",
+      "lyTuong": [
+        "Da khô, thiếu ẩm",
+        "Người không thích kem dưỡng bết dính",
+        "Người thích hương nước hoa nhẹ"
+      ],
+      "congDungDs": [
+        "Dưỡng ẩm sâu cho da khô",
+        "Da mềm mịn, không bết dính",
+        "Lưu hương nước hoa nhẹ nhàng"
+      ],
+      "soLieu": [],
+      "anhThanhPhan": 3,
+      "thanhPhan": [
+        {
+          "ten": "Bơ hạt mỡ (shea butter) và glycerin",
+          "moTa": "Dưỡng ẩm sâu, giúp da mềm mịn từ bên trong."
+        },
+        {
+          "ten": "Nước gỗ bách Hinoki Jeju (50.000 ppm)",
+          "moTa": "Giàu khoáng chất, giúp cân bằng độ ẩm cho da."
+        }
+      ],
+      "anhCachDung": 4,
+      "cachDung": "Sau khi tắm, lấy một lượng vừa đủ thoa đều lên da và mát-xa nhẹ cho thấm.",
+      "thongTin": [
+        [
+          "Mùi hương",
+          "Tulip sương mai: hương hoa thanh khiết như không khí mùa xuân. Mâm xôi đen: hương trái cây ngọt dịu, bán chạy nhất. Xạ hương trắng: hương hoa trắng ấm áp, mềm mại như chăn gối vừa giặt."
+        ],
+        [
+          "Chứng nhận",
+          "Thuần chay (Korea Agency of Vegan Certification). Đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center."
+        ],
+        [
+          "Bao bì",
+          "Nhãn tách rời dễ dàng để tái chế chai."
+        ],
+        [
+          "Lưu ý",
+          "Chỉ dùng ngoài da. Tránh tiếp xúc trực tiếp với mắt. Ngưng sử dụng nếu có kích ứng."
+        ],
+        [
+          "Xuất xứ",
+          "Hàn Quốc. Sản xuất bởi Kirin Cosmetics."
+        ]
+      ],
+      "routine": [
+        "hinoki-dau-goi",
+        "hinoki-dau-xa",
+        "hinoki-sua-tam"
+      ],
+      "danhGia": "Mức độ hài lòng 4,8/5 từ 2.728 đánh giá thực tế của khách hàng dòng Pure Hinoki.",
+      "hoiDap": [
+        {
+          "hoi": "Nên chọn mùi hương nào?",
+          "dap": "Tulip sương mai thanh khiết như mùa xuân, Mâm xôi đen ngọt dịu và được yêu thích nhất, Xạ hương trắng ấm áp, mềm mại. Bạn có thể dùng cùng một mùi cho dầu gội, dầu xả, sữa tắm và dưỡng thể để hương thơm đồng điệu."
+        },
+        {
+          "hoi": "Da nhạy cảm có dùng được không?",
+          "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
+        }
+      ]
+    }
+  }
+]

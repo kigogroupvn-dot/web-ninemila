@@ -1,0 +1,63 @@
+---
+// Form gửi về Google Sheet qua Google Apps Script (SITE.formUrl). Chưa có link thì báo nhắn Zalo.
+import { SITE } from "../lib/data";
+interface Truong { ten: string; nhan: string; kieu?: "text" | "tel" | "url" | "textarea" | "select"; chon?: string[]; batBuoc?: boolean; goiY?: string; }
+interface Props { loai: string; truong: Truong[]; nut?: string; }
+const { loai, truong, nut = "Gửi thông tin" } = Astro.props;
+---
+<form class="fm" data-form={loai} data-url={SITE.formUrl} novalidate>
+  <input type="hidden" name="loai" value={loai} />
+  <div class="fm-grid">
+    {truong.map((t) => (
+      <label class={t.kieu === "textarea" ? "full" : ""}>
+        <span>{t.nhan}{t.batBuoc && <i> *</i>}</span>
+        {t.kieu === "textarea" ? (
+          <textarea name={t.ten} rows="4" required={t.batBuoc} placeholder={t.goiY}></textarea>
+        ) : t.kieu === "select" ? (
+          <select name={t.ten} required={t.batBuoc}>
+            <option value="">Chọn</option>
+            {t.chon!.map((c) => <option>{c}</option>)}
+          </select>
+        ) : (
+          <input name={t.ten} type={t.kieu || "text"} required={t.batBuoc} placeholder={t.goiY} />
+        )}
+      </label>
+    ))}
+  </div>
+  <button type="submit" class="btn btn-buy">{nut}</button>
+  <p class="fm-msg" role="status"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("form[data-form]").forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = f.querySelector<HTMLElement>(".fm-msg")!;
+    if (!f.checkValidity()) { msg.textContent = "Vui lòng điền đủ các ô có dấu *."; msg.className = "fm-msg err"; return; }
+    const url = f.dataset.url;
+    if (!url) { msg.textContent = "Hệ thống nhận thông tin đang được cập nhật. Bạn vui lòng nhắn Zalo cho Ninemila trong lúc này nhé."; msg.className = "fm-msg err"; return; }
+    const btn = f.querySelector("button")!; btn.disabled = true;
+    try {
+      await fetch(url, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(f) as any) });
+      f.reset();
+      msg.textContent = "Cảm ơn bạn! Ninemila đã nhận được thông tin và sẽ liên hệ sớm.";
+      msg.className = "fm-msg ok";
+    } catch {
+      msg.textContent = "Chưa gửi được, bạn vui lòng thử lại hoặc nhắn Zalo cho Ninemila.";
+      msg.className = "fm-msg err";
+    }
+    btn.disabled = false;
+  }));
+</script>
+
+<style>
+  .fm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-bottom: 22px; }
+  .fm label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .fm label.full { grid-column: 1 / -1; }
+  .fm label i { color: var(--orange); font-style: normal; }
+  .fm input, .fm select, .fm textarea { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--line); background: var(--cream); color: var(--espresso); border-radius: 0; }
+  .fm input:focus, .fm select:focus, .fm textarea:focus { outline: none; border-color: var(--espresso); }
+  .fm-msg { margin-top: 14px; font-size: 14px; }
+  .fm-msg.ok { color: #2e6b2e; }
+  .fm-msg.err { color: #b3261e; }
+  @media (max-width: 600px) { .fm-grid { grid-template-columns: 1fr; } .fm .btn { width: 100%; } }
+</style>

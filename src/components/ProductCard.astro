@@ -1,0 +1,29 @@
+---
+import { anhSp, urlSp, linkMua, type SanPham } from "../lib/data";
+interface Props { sp: SanPham; }
+const { sp } = Astro.props;
+---
+<article class="pc2">
+  <a href={urlSp(sp)} class="pc2-img">
+    <img src={anhSp(sp)} alt={sp.ten} loading="lazy" />
+    {sp.soAnh > 1 && <img src={anhSp(sp, 2)} alt="" loading="lazy" class="pc2-alt" />}
+  </a>
+  <a href={urlSp(sp)} class="pc2-n">{sp.ten}{sp.dungTich && ` ${sp.dungTich}`}</a>
+  <p class="pc2-b">{sp.congDung}</p>
+  <button class="pc2-buy" data-mua data-ten={sp.ten} data-tt={linkMua("tiktok", sp)} data-sh={linkMua("shopee", sp)}>Mua ngay</button>
+</article>
+
+<style>
+  .pc2 { display: flex; flex-direction: column; }
+  .pc2-img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--cream-2); }
+  .pc2-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .8s ease; }
+  .pc2-alt { opacity: 0; }
+  .pc2:hover .pc2-alt { opacity: 1; }
+  .pc2:hover .pc2-img img { transform: scale(1.03); }
+  .pc2-n { margin-top: 16px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+  .pc2-n:hover { color: var(--cocoa); }
+  .pc2-b { margin-top: 4px; font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); line-height: 1.3; }
+  .pc2-buy { margin-top: 14px; align-self: flex-start; font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; padding: 9px 16px 8px; background: var(--orange); color: #fff; transition: background .2s; }
+  .pc2-buy:hover { background: #d95600; }
+  @media (max-width: 600px) { .pc2-n { font-size: 15px; } .pc2-b { font-size: 13px; } }
+</style>

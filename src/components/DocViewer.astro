@@ -1,0 +1,36 @@
+---
+// Xem trang tài liệu phóng to: bấm vào phần tử có data-xem='["/a.webp","/b.webp"]'
+---
+<div class="dv" id="dv" hidden role="dialog" aria-modal="true" aria-label="Xem tài liệu">
+  <div class="dv-top">
+    <span id="dv-t"></span>
+    <button id="dv-x" aria-label="Đóng">×</button>
+  </div>
+  <div class="dv-pages" id="dv-p"></div>
+</div>
+
+<script>
+  const dv = document.getElementById("dv")!, p = document.getElementById("dv-p")!, t = document.getElementById("dv-t")!;
+  const dong = () => { dv.hidden = true; document.body.style.overflow = ""; };
+  document.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-xem]");
+    if (!b) return;
+    const anh: string[] = JSON.parse(b.dataset.xem!);
+    t.textContent = b.dataset.tieuDe || "";
+    p.innerHTML = anh.map((a, i) => `<img src="${a}" alt="Trang ${i + 1}" />`).join("");
+    dv.hidden = false; dv.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  });
+  document.getElementById("dv-x")!.addEventListener("click", dong);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") dong(); });
+</script>
+
+<style>
+  .dv[hidden] { display: none; }
+  .dv { position: fixed; inset: 0; z-index: 110; background: rgba(45, 8, 0, .94); overflow-y: auto; padding: 0 16px 40px; }
+  .dv-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; color: var(--cream); font-family: var(--f-title); font-size: 18px; background: linear-gradient(rgba(45, 8, 0, 1), rgba(45, 8, 0, 0)); }
+  .dv-top button { color: var(--cream); font-size: 36px; line-height: 1; }
+  .dv-pages { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  .dv-pages :global(img) { width: min(560px, 100%); background: #fff; }
+  .dv-note { text-align: center; color: rgba(254, 249, 245, .6); font-size: 13px; margin-top: 20px; }
+</style>

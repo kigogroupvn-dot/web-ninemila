@@ -1,0 +1,95 @@
+---
+// Trang nội bộ để anh soát nội dung (không có trên menu, xoá khi ra mắt).
+import Base from "../layouts/Base.astro";
+import { SP, BC, DM, buocTheoId } from "../lib/data";
+const nhanNhom: Record<string, string> = Object.fromEntries(BC.nhom.map((n) => [n.id, n.ten]));
+const hoi = [
+  "Thông điệp \"giúp tóc mọc lên nhanh chóng\": em đang viết là \"nuôi dưỡng nang tóc, hỗ trợ tóc mọc dày và chắc khỏe hơn\", kèm số liệu thật (serum tăng 13,426% mật độ tóc sau 4 tuần). Luật quảng cáo mỹ phẩm VN không cho mỹ phẩm hứa \"kích thích mọc tóc\" hay \"mọc tóc nhanh\" vì đó là công dụng của thuốc. Anh có muốn giữ cách viết an toàn này không?",
+  "Hinoki và Bubble Easy: em đã lấy thông tin từ slide giới thiệu của hãng (3 mùi hương, 4,8/5 từ 2.728 đánh giá; Bubble Easy nhuộm 10 phút, không mùi, 9 chiết xuất thực phẩm màu đen). Thành phần chi tiết vẫn \"đang cập nhật\". Anh có phiếu công bố tiếng Việt thì gửi em.",
+  "Bubble Easy trong hồ sơ là thuốc nhuộm (1N, 4N). Trên web em gọi là \"Gội phủ bạc Bubble Easy\". Anh muốn giữ tên này hay đổi?",
+  "Trang chủ ghi \"6 bằng sáng chế công nghệ\". Trong đó 3 bằng đứng tên nhà cung cấp nguyên liệu (Amicell, Astaxanthin, phức hợp làm dịu). Anh thấy ghi vậy có ổn không?",
+  "Trang Review dùng 8 video KOC Việt đã booking (đã nén nhẹ). Câu trích dưới video lấy theo ghi chú lời KOC. Anh xem có KOC nào không muốn đưa lên web không.",
+  "Form Đại lý / KOC / Liên hệ cần 1 link Google Apps Script để đổ về Google Sheet (hướng dẫn trong docs/form-google-sheet.md). Chưa có link thì form báo khách nhắn Zalo.",
+];
+---
+<Base title="Duyệt nội dung">
+  <section class="section">
+    <div class="wrap">
+      <h1 class="tt">Bảng nội dung <b>để anh soát</b></h1>
+      <p class="lead" style="margin:14px 0 32px">Toàn bộ chữ trên web lấy từ 3 file: <code>src/data/san-pham.json</code>, <code>bang-chung.json</code>, <code>danh-muc.json</code>.</p>
+
+      <div class="q">
+        <h2>Cần anh xác nhận</h2>
+        <ol>{hoi.map((h) => <li>{h}</li>)}</ol>
+      </div>
+
+      <h2 class="h">1. Sản phẩm ({SP.length})</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Sản phẩm</th><th>Bước / Tình trạng</th><th>Công dụng (in hoa)</th><th>Mô tả</th><th>Thích hợp với · Thành phần chính</th></tr></thead>
+          <tbody>
+            {SP.map((s) => (
+              <tr>
+                <td><b>{s.ten} {s.dungTich}</b><br /><small>{s.tenEn} · {s.huong}</small></td>
+                <td>{s.buoc ? buocTheoId(s.buoc)?.ten : s.nhom === "phu-bac" ? "Phủ bạc" : "Cơ thể"}<br /><small>{s.tinhTrang.map((t) => DM.tinhTrang.find((x) => x.id === t)?.ten).join(", ") || "—"}</small></td>
+                <td>{s.congDung}<br /><small>{s.khong.join(" · ")}</small></td>
+                <td>{s.moTa}{s.chuThich && <><br /><small>{s.chuThich}</small></>}</td>
+                <td>{s.thichHop}<br /><small>{s.thanhPhanNgan}</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="h">2. Trang chi tiết Dầu gội men bia</h2>
+      {(() => { const c = SP.find((s) => s.id === "dau-goi-men-bia")!.chiTiet; return (
+        <div class="tbl">
+          <table>
+            <tbody>
+              <tr><th>Câu chuyện</th><td>{c.cauChuyen}</td></tr>
+              <tr><th>Lý tưởng cho</th><td><ul>{c.lyTuong.map((x: string) => <li>{x}</li>)}</ul></td></tr>
+              <tr><th>Công dụng</th><td><ul>{c.congDungDs.map((x: string) => <li>{x}</li>)}</ul></td></tr>
+              <tr><th>Kết quả thử nghiệm</th><td><ul>{c.soLieu.map((s: any) => <li><b>{s.ten} {s.chieu} {s.so}</b> {s.moTa} <small>({s.nguon})</small></li>)}</ul></td></tr>
+              <tr><th>Thành phần chính</th><td><ul>{c.thanhPhan.map((t: any) => <li><b>{t.ten}:</b> {t.moTa}</li>)}</ul></td></tr>
+              <tr><th>Cách sử dụng</th><td>{c.cachDung}</td></tr>
+              <tr><th>Thông tin</th><td><ul>{c.thongTin.map((r: string[]) => <li><b>{r[0]}:</b> {r[1]}</li>)}</ul></td></tr>
+              <tr><th>Hỏi đáp</th><td><ul>{c.hoiDap.map((q: any) => <li><b>{q.hoi}</b> {q.dap}</li>)}</ul></td></tr>
+            </tbody>
+          </table>
+        </div>
+      ); })()}
+
+      <h2 class="h">3. Tài liệu kiểm nghiệm và sáng chế ({BC["tai-lieu"].length})</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Nhóm</th><th>Tên · Sản phẩm</th><th>Kết quả hiển thị</th><th>Đơn vị · Số hiệu · Thời gian</th></tr></thead>
+          <tbody>
+            {BC["tai-lieu"].map((t) => (
+              <tr>
+                <td>{nhanNhom[t.nhom]}</td>
+                <td><b>{t.ten}</b><br /><small>{t.sanPhamTen}</small></td>
+                <td><b>{t.so_lieu}</b> {t.so_lieu_mo_ta}{t.chiTiet.length > 0 && <ul>{t.chiTiet.map((c) => <li>{c}</li>)}</ul>}</td>
+                <td>{t.donVi}<br /><small>{[t.so, t.ngay].filter(Boolean).join(" · ")}</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .q { background: var(--cream-2); padding: 26px 30px; margin-bottom: 56px; }
+  .q h2 { font-size: 26px; margin-bottom: 10px; }
+  .q li { margin: 8px 0; font-size: 15px; }
+  .h { font-size: 28px; margin: 48px 0 16px; }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; min-width: 760px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+  thead th, tbody th { background: var(--cream-2); font-weight: 600; }
+  tbody th { width: 160px; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  small { color: var(--muted); }
+  code { font-size: 13px; background: var(--cream-2); padding: 1px 5px; }
+</style>

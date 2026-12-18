@@ -1,0 +1,21 @@
+{
+  "buoc": [
+    { "id": "buoc-1", "so": "01", "ten": "Tẩy tế bào chết", "moTa": "Làm sạch sâu da đầu, 1–2 lần/tuần" },
+    { "id": "buoc-2", "so": "02", "ten": "Gội", "moTa": "Làm sạch và chăm da đầu mỗi ngày" },
+    { "id": "buoc-3", "so": "03", "ten": "Dưỡng da đầu", "moTa": "Serum thấm trực tiếp, không cần xả" },
+    { "id": "buoc-4", "so": "04", "ten": "Xả & ủ", "moTa": "Nuôi dưỡng thân và ngọn tóc" },
+    { "id": "buoc-5", "so": "05", "ten": "Dưỡng ngọn", "moTa": "Khóa ẩm, bảo vệ tóc khỏi nhiệt" }
+  ],
+  "tinhTrang": [
+    { "id": "rung-toc", "ten": "Rụng tóc", "moTa": "Tóc rụng nhiều khi gội, chải, chân tóc yếu" },
+    { "id": "gau-ngua", "ten": "Gàu, ngứa da đầu", "moTa": "Bong vảy, ngứa, da đầu khó chịu" },
+    { "id": "dau-bet", "ten": "Da đầu dầu, bết", "moTa": "Gội sáng, chiều đã bết, nóng da đầu" },
+    { "id": "da-dau-kho", "ten": "Da đầu khô", "moTa": "Căng, khô, dễ kích ứng sau khi gội" },
+    { "id": "kho-xo", "ten": "Tóc khô xơ, hư tổn", "moTa": "Chẻ ngọn, xơ rối, hư do nhiệt và hóa chất" },
+    { "id": "toc-bac", "ten": "Tóc bạc", "moTa": "Phủ bạc tại nhà, nhanh và dịu nhẹ" }
+  ],
+  "nhomKhac": [
+    { "id": "phu-bac", "ten": "Phủ bạc", "moTa": "Bubble Easy 1N · 4N" },
+    { "id": "co-the", "ten": "Chăm sóc cơ thể", "moTa": "Pure Hinoki sữa tắm · dưỡng thể" }
+  ]
+}

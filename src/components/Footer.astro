@@ -1,0 +1,65 @@
+---
+import { DM, SITE } from "../lib/data";
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img src="/logo/logo_word_white.svg" alt="Ninemila" width="170" height="44" />
+        <p>Thương hiệu chăm sóc tóc và da đầu từ Hàn Quốc, sản xuất bởi Kirin Cosmetics.</p>
+        <div class="ft-shop">
+          <a class="btn btn-tiktok-light" href={SITE.shop.tiktok || "#"} target="_blank" rel="noopener">TikTok Shop</a>
+          <a class="btn btn-buy" href={SITE.shop.shopee || "#"} target="_blank" rel="noopener">Shopee</a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <p class="ft-t">Sản phẩm</p>
+        {DM.buoc.map((b) => <a href={`/san-pham/?buoc=${b.id}`}>{b.ten}</a>)}
+        <a href="/san-pham/phu-bac-bubble-easy/">Phủ bạc</a>
+        <a href="/san-pham/?nhom=co-the">Chăm sóc cơ thể</a>
+      </div>
+      <div class="ft-col">
+        <p class="ft-t">Về Ninemila</p>
+        <a href="/ve-ninemila/">Câu chuyện thương hiệu</a>
+        <a href="/ve-ninemila/kiem-nghiem/">Kiểm nghiệm và sáng chế</a>
+        <a href="/review/">Review</a>
+        <a href="/tips/">Tips chăm sóc tóc</a>
+        <a href="/hop-tac/">Hợp tác đại lý, KOC</a>
+        <p class="ft-t" style="margin-top:18px">Theo dõi Ninemila</p>
+        <a href={SITE.mangXaHoi.facebook} target="_blank" rel="noopener">Facebook</a>
+        <a href={SITE.mangXaHoi.tiktok} target="_blank" rel="noopener">TikTok</a>
+        <a href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">Zalo</a>
+      </div>
+      <div class="ft-col ft-ct">
+        <p class="ft-t">{SITE.congTy}</p>
+        <span>MST: {SITE.mst}</span>
+        <span>Địa chỉ: {SITE.diaChi}</span>
+        <span>Đăng ký lần đầu: {SITE.dangKy}</span>
+        <span>Nơi cấp: {SITE.noiCap}</span>
+        <span>Hotline, Zalo: <a href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">{SITE.hotline}</a></span>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© {new Date().getFullYear()} Ninemila Việt Nam. Nhà phân phối chính thức: Kigo Group.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--choco); color: var(--cream); padding: 80px 0 36px; }
+  .ft-top { display: grid; grid-template-columns: 1.3fr .9fr .9fr 1.5fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-light); }
+  .ft-brand img { height: 32px; width: auto; margin-bottom: 20px; }
+  .ft-brand p { color: rgba(254, 249, 245, .7); font-size: 15px; max-width: 34ch; }
+  .ft-shop { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; max-width: 260px; }
+  .ft-col { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: rgba(254, 249, 245, .78); }
+  .ft-col a:hover { color: var(--amber); }
+  .ft-ct { font-size: 14px; }
+  .ft-t { font-family: var(--f-cond); font-weight: 600; font-size: 18px; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+  .ft-bot { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; font-size: 12px; color: rgba(254, 249, 245, .5); }
+  @media (max-width: 900px) {
+    .ft { padding: 56px 0 100px; }
+    .ft-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+    .ft-brand, .ft-ct { grid-column: 1 / -1; }
+    .ft-bot { flex-direction: column; gap: 6px; }
+  }
+</style>

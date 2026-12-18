@@ -1,0 +1,341 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import VideoCard from "../components/VideoCard.astro";
+import video from "../data/video.json";
+import { DM, spTheoId, spTheoTinhTrang, anhSp, urlSp, fp, TIPS } from "../lib/data";
+
+const menBia = spTheoId("dau-goi-men-bia")!;
+const banChay = ["dau-goi-men-bia", "serum-men-bia", "tay-te-bao-chet-men-bia", "treatment-xa-men-bia", "dau-hat-duong-toc", "dau-goi-tao-bac-ha", "dau-goi-collagen-do"].map((id) => spTheoId(id)!);
+
+const slides = [
+  { anh: "/img/nhu/ho-boi.webp", pos: "50% 40%", nhan: "Giảm rụng tóc, nuôi dưỡng nang tóc", ten: "Dầu gội men bia", noiDung: "Chiết xuất men bia Calming Beer™ đã được cấp bằng sáng chế giúp nuôi dưỡng nang tóc ngay từ da đầu. Sau 4 tuần sử dụng, lượng tóc rụng giảm 73,2%. Sản phẩm hạng 1 Hair Care tại Olive Young Hàn Quốc.", link: "/san-pham/dau-goi-men-bia/" },
+  { anh: "/img/san/serum-men-bia-5.webp", pos: "50% 50%", nhan: "Nuôi dưỡng nang tóc chuyên sâu", ten: "Serum dưỡng da đầu men bia", noiDung: "Chấm trực tiếp lên đường ngôi, không cần xả lại. Sau 4 tuần sử dụng, lượng tóc rụng giảm 47,109% và mật độ tóc tăng 13,426%.", link: "/san-pham/serum-men-bia/" },
+  { anh: "/img/md/4-sp-ban.webp", pos: "50% 88%", nhan: "Bộ sản phẩm men bia", ten: "Giảm rụng tóc từ gốc", noiDung: "Tẩy tế bào chết làm thông thoáng nang tóc, dầu gội giảm rụng, serum nuôi dưỡng nang tóc và kem xả ủ phục hồi thân tóc. Bốn bước cùng chiết xuất men bia Calming Beer™.", link: "/san-pham/?dong=men-bia" },
+];
+
+const tinhTrangAnh: Record<string, string> = {
+  "rung-toc": "/img/md/serum-dau.webp",
+  "gau-ngua": anhSp(spTheoId("tay-te-bao-chet-men-bia")!, 3),
+  "dau-bet": anhSp(spTheoId("dau-goi-tao-bac-ha")!, 1),
+  "da-dau-kho": anhSp(spTheoId("dau-goi-collagen-do")!, 1),
+  "kho-xo": anhSp(spTheoId("dau-hat-duong-toc")!, 2),
+  "toc-bac": anhSp(spTheoId("phu-bac-bubble-easy")!, 1),
+};
+const tinhTrangLoi: Record<string, string> = {
+  "rung-toc": "Tóc rụng nhiều thường bắt đầu từ da đầu bị bít tắc và thiếu dưỡng chất. Bộ sản phẩm men bia giúp làm sạch, làm dịu và nuôi dưỡng chân tóc, đã được kiểm chứng giảm 73,2% lượng tóc rụng sau 4 tuần.",
+  "gau-ngua": "Gàu và ngứa thường do lớp sừng già và bã nhờn tích tụ. Tẩy tế bào chết da đầu 1–2 lần mỗi tuần, kết hợp dầu gội men bia, giúp da đầu sạch thoáng và dịu hơn.",
+  "dau-bet": "Da đầu tiết nhiều dầu cần được làm sạch sâu nhưng vẫn dịu nhẹ. Dầu gội táo bạc hà mang lại cảm giác mát lạnh, serum men bia giúp giảm dầu ngay sau một lần dùng.",
+  "da-dau-kho": "Da đầu khô dễ căng và ngứa sau khi gội. Dầu gội collagen đỏ với collagen kép giúp giữ ẩm cho da đầu và làm mềm tóc mà không cần dùng thêm dầu xả.",
+  "kho-xo": "Tóc khô xơ, chẻ ngọn cần được bổ sung dưỡng chất và bảo vệ khỏi nhiệt. Kem xả ủ tóc men bia và dầu hạt dưỡng tóc giúp tóc mềm mượt, bóng khỏe hơn.",
+  "toc-bac": "Bubble Easy là sản phẩm phủ bạc dạng bọt, dễ dùng tại nhà với 2 màu nâu đen và nâu tự nhiên, được chứng nhận thuần chay.",
+};
+
+const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.tieuDe, tom: t.tomTat, slug: t.slug }));
+---
+<Base>
+  <!-- BANNER TRƯỢT -->
+  <section class="hero" id="hero">
+    {slides.map((s, i) => (
+      <div class={`slide ${i === 0 ? "on" : ""}`}>
+        <div class="slide-img"><img src={s.anh} style={`object-position:${s.pos}`} alt="" fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} /></div>
+        <div class="slide-txt">
+          <p class="cap">{s.nhan}</p>
+          <h1>{s.ten}</h1>
+          <p class="slide-p">{s.noiDung}</p>
+          <a href={s.link} class="btn btn-buy">Xem ngay</a>
+        </div>
+      </div>
+    ))}
+    <div class="dots">{slides.map((_, i) => <button class={i === 0 ? "on" : ""} aria-label={`Banner ${i + 1}`}></button>)}</div>
+  </section>
+
+  <!-- SẢN PHẨM NỔI BẬT, NỀN NÂU ÁNH CAM -->
+  <section class="feat glow">
+    <div class="wrap feat-in">
+      <div class="feat-l reveal">
+        <p class="cap">Best seller</p>
+        <h2>Dầu gội<br />men bia 500ml</h2>
+        <div class="feat-num">
+          <span>Lượng tóc rụng</span>
+          <b><span class="hl-o">giảm 73,2%</span></b>
+          <small>sau 4 tuần sử dụng*</small>
+        </div>
+      </div>
+      <div class="feat-img reveal"><img src={anhSp(menBia)} alt="Dầu gội men bia Ninemila" loading="lazy" /></div>
+      <div class="feat-r reveal">
+        <p>Dầu gội giúp giảm rụng tóc và nuôi dưỡng nang tóc, được Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS) công nhận là mỹ phẩm chức năng giảm triệu chứng rụng tóc. Công thức kết hợp ba thành phần đã được cấp bằng sáng chế: chiết xuất men bia Calming Beer™, collagen Amicell và probiotic.</p>
+        <a href="/san-pham/dau-goi-men-bia/" class="btn btn-light">Tìm hiểu thêm</a>
+        <p class="note">*Thử nghiệm của P&amp;K Skin Research Center (Hàn Quốc), 05/2025, trên 22 phụ nữ 20–59 tuổi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DẢI CHỮ CHẠY -->
+  <div class="marq" aria-hidden="true">
+    <div class="marq-in">
+      {[0, 1].map(() => <span>Giảm rụng tóc <i>·</i> Nuôi dưỡng nang tóc <i>·</i> Kiểm nghiệm lâm sàng <i>·</i> Hạng 1 Hair Care Olive Young <i>·</i> </span>)}
+    </div>
+  </div>
+
+  <!-- SẢN PHẨM BÁN CHẠY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="bs-head reveal">
+        <h2 class="tt tt-c">Sản phẩm <b>bán chạy</b></h2>
+        <p class="lead">Những sản phẩm được khách hàng tại Hàn Quốc và Việt Nam tin dùng nhiều nhất, giúp da đầu khỏe và mái tóc chắc khỏe hơn mỗi ngày.</p>
+      </div>
+      <div class="rail" id="rail-bs">
+        {banChay.map((sp) => <ProductCard sp={sp} />)}
+      </div>
+      <div class="bs-foot">
+        <div class="rail-nav"><button data-rail="rail-bs" data-dir="-1" aria-label="Trước">←</button><button data-rail="rail-bs" data-dir="1" aria-label="Sau">→</button></div>
+        <a href="/san-pham/" class="btn btn-line">Xem tất cả sản phẩm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ẢNH TRÀN + KHUNG CHỮ -->
+  <section class="story">
+    <div class="story-card reveal">
+      <h2 class="tt tt-c">Câu chuyện <b>thương hiệu</b></h2>
+      <p>Ninemila là thương hiệu chăm sóc tóc của Kirin Cosmetics, nhà sản xuất mỹ phẩm tại Hàn Quốc. Chúng tôi tin rằng mái tóc đẹp bắt đầu từ một da đầu khỏe, và mỗi công thức đều được kiểm nghiệm trên người trước khi đến tay bạn.</p>
+      <a href="/ve-ninemila/" class="btn">Tìm hiểu thêm</a>
+    </div>
+    <img src="/img/md/4-sp-buc.webp" alt="Bộ sản phẩm men bia Ninemila" loading="lazy" />
+  </section>
+
+  <!-- KIỂM NGHIỆM -->
+  <section class="section cert">
+    <div class="wrap">
+      <h2 class="cert-t reveal">Kiểm nghiệm bởi các tổ chức uy tín tại Hàn Quốc</h2>
+      <div class="cert-grid m-rail">
+        {[
+          { a: "/bang-chung/pk-men-bia-rung-toc-1.webp", so: "−73,2%", t: "Thử nghiệm lâm sàng", d: "P&K Skin Research Center", p: "Lượng tóc rụng giảm 73,2% sau 4 tuần sử dụng dầu gội men bia, đo trên 22 phụ nữ 20–59 tuổi." },
+          { a: "/bang-chung/sc-men-bia-1.webp", so: "6", t: "Bằng sáng chế", d: "Cục Sở hữu trí tuệ Hàn Quốc", p: "Chiết xuất men bia Calming Beer™, collagen Amicell, Astaxanthin và công nghệ nhuộm tóc đều được cấp bằng sáng chế." },
+          { a: "/bang-chung/cn-mfds-1.webp", so: "MFDS", t: "Mỹ phẩm chức năng", d: "Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc", p: "5 sản phẩm là mỹ phẩm chức năng giảm triệu chứng rụng tóc, đã báo cáo với MFDS." },
+          { a: "/bang-chung/cn-vegan-hinoki-1.webp", so: "Vegan", t: "Chứng nhận thuần chay", d: "Korea Agency of Vegan Certification", p: "Serum, tẩy tế bào chết, dầu hạt, Bubble Easy và dòng Pure Hinoki đạt chứng nhận thuần chay." },
+        ].map((c) => (
+          <a href="/ve-ninemila/kiem-nghiem/" class="cert-i reveal">
+            <div class="cert-img"><img src={c.a} alt="" loading="lazy" /></div>
+            <p class="cert-so">{c.so}</p>
+            <h3>{c.t}</h3>
+            <p class="cert-d">{c.d}</p>
+            <p class="cert-p">{c.p}</p>
+          </a>
+        ))}
+      </div>
+      <div class="cert-btn reveal"><a href="/ve-ninemila/kiem-nghiem/" class="btn btn-line">Xem tài liệu kiểm nghiệm</a></div>
+    </div>
+  </section>
+
+  <!-- THEO TÌNH TRẠNG TÓC -->
+  <section class="tt-sec cream-2">
+    <div class="tt-in">
+      <div class="tt-l">
+        <h2 class="tt reveal">Chăm sóc theo <b>tình trạng tóc</b></h2>
+        <div class="tt-tabs" role="tablist">
+          {DM.tinhTrang.map((t, i) => <button class={i === 0 ? "on" : ""} data-tab={t.id} role="tab">{t.ten}</button>)}
+        </div>
+        {DM.tinhTrang.map((t, i) => (
+          <div class="tt-pane" data-pane={t.id} hidden={i !== 0}>
+            <p>{tinhTrangLoi[t.id]}</p>
+            <div class="tt-sp">
+              {spTheoTinhTrang(t.id).slice(0, 3).map((sp) => <a href={urlSp(sp)}><img src={anhSp(sp)} alt="" loading="lazy" /><span>{sp.ten}</span></a>)}
+            </div>
+            <a href={`/san-pham/?tinh-trang=${t.id}`} class="link">Xem sản phẩm phù hợp</a>
+          </div>
+        ))}
+      </div>
+      <div class="tt-r">
+        {DM.tinhTrang.map((t, i) => <img src={tinhTrangAnh[t.id]} alt="" loading="lazy" data-img={t.id} class={`fp ${i === 0 ? "on" : ""}`} style={fp(tinhTrangAnh[t.id], 0.95, 1)} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="section">
+    <div class="wrap">
+      <div class="rv-head reveal">
+        <h2 class="tt">Khách hàng <b>nói gì về Ninemila</b></h2>
+        <a href="/review/" class="link">Xem tất cả review</a>
+      </div>
+      <div class="rail rv-rail" id="rail-rv">
+        {video.filter((v) => v.trangChu).map((v) => <VideoCard v={v} />)}
+      </div>
+      <div class="rail-nav rv-nav"><button data-rail="rail-rv" data-dir="-1" aria-label="Trước">←</button><button data-rail="rail-rv" data-dir="1" aria-label="Sau">→</button></div>
+    </div>
+  </section>
+
+  <!-- BÀI VIẾT -->
+  <section class="section cream-2">
+    <div class="wrap">
+      <div class="rv-head reveal">
+        <h2 class="tt inline">Bài viết <i>mới nhất</i></h2>
+        <a href="/tips/" class="btn btn-line">Tất cả bài viết</a>
+      </div>
+      <div class="grid g-3 m-rail">
+        {baiViet.map((b) => (
+          <a href={`/tips/${b.slug}/`} class="bv reveal">
+            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt="" loading="lazy" />
+            <p class="bv-d">Ninemila | {b.ngay}</p>
+            <h3>{b.ten}</h3>
+            <p class="bv-t">{b.tom}</p>
+            <span class="bv-m">Đọc thêm</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HỢP TÁC -->
+  <section class="coop glow">
+    <div class="wrap coop-in reveal">
+      <div>
+        <h2 class="tt">Trở thành <b>đối tác Ninemila</b></h2>
+        <p class="lead">Ninemila đang tìm kiếm đại lý, cộng tác viên và KOC trên toàn quốc. Hãy để lại thông tin, đội ngũ Ninemila sẽ liên hệ với bạn.</p>
+      </div>
+      <div class="coop-btn">
+        <a href="/hop-tac/#dai-ly" class="btn btn-buy">Đăng ký đại lý</a>
+        <a href="/hop-tac/#koc" class="btn btn-light">Đăng ký KOC affiliate</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const sl = [...document.querySelectorAll<HTMLElement>("#hero .slide")], dt = [...document.querySelectorAll<HTMLButtonElement>("#hero .dots button")];
+  let cur = 0, timer: any;
+  const go = (n: number) => { cur = (n + sl.length) % sl.length; sl.forEach((s, i) => s.classList.toggle("on", i === cur)); dt.forEach((d, i) => d.classList.toggle("on", i === cur)); };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); };
+  dt.forEach((d, i) => d.addEventListener("click", () => { go(i); auto(); }));
+  auto();
+  document.querySelectorAll<HTMLButtonElement>("[data-rail]").forEach((b) => b.addEventListener("click", () => {
+    const r = document.getElementById(b.dataset.rail!)!; r.scrollBy({ left: Number(b.dataset.dir) * r.clientWidth * 0.75 });
+  }));
+  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.tab!;
+    document.querySelectorAll<HTMLElement>("[data-tab]").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll<HTMLElement>("[data-pane]").forEach((x) => (x.hidden = x.dataset.pane !== id));
+    document.querySelectorAll<HTMLElement>("[data-img]").forEach((x) => x.classList.toggle("on", x.dataset.img === id));
+  }));
+</script>
+
+<style>
+  .hero { position: relative; background: var(--cream); }
+  .slide { display: none; grid-template-columns: minmax(0, 46%) 1fr; height: min(80vh, 740px); min-height: 600px; }
+  .slide.on { display: grid; animation: fade .7s ease; }
+  @keyframes fade { from { opacity: .3; } }
+  .slide-img { position: relative; overflow: hidden; }
+  .slide-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide-txt { align-self: center; padding: 60px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 80px 72px; max-width: 760px; }
+  .slide-txt h1 { font-size: clamp(40px, 4.6vw, 68px); color: var(--cocoa); margin: 8px 0 22px; }
+  .slide-p { color: var(--cocoa); font-size: 16px; max-width: 46ch; margin-bottom: 34px; }
+  .dots { position: absolute; left: calc(46% + 72px); bottom: 40px; display: flex; gap: 10px; }
+  .dots button { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .dots button.on { background: var(--orange); }
+  @media (max-width: 860px) {
+    .slide { grid-template-columns: 1fr; min-height: 0; height: auto; }
+    .slide-img { aspect-ratio: 4 / 5; }
+    .slide-txt { padding: 26px var(--gutter) 60px; }
+    .slide-txt h1 { font-size: 34px; margin: 4px 0 14px; }
+    .slide-p { font-size: 15px; margin-bottom: 24px; }
+    .slide-txt .btn { width: 100%; }
+    .dots { left: var(--gutter); bottom: 24px; }
+  }
+
+  .feat { padding: 100px 0 90px; overflow: hidden; }
+  .feat-in { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 48px; align-items: center; }
+  .feat-l h2 { font-size: clamp(40px, 4.4vw, 64px); margin: 6px 0 36px; }
+  .feat-num > span { display: block; font-size: 16px; color: rgba(254, 249, 245, .75); }
+  .feat-num b { display: block; font-family: var(--f-cond); font-weight: 700; font-size: clamp(44px, 5vw, 72px); text-transform: uppercase; line-height: 1.1; margin: 6px 0; }
+  .feat-num small { font-size: 14px; color: rgba(254, 249, 245, .6); }
+  .feat-img img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
+  .feat-r > p:first-child { font-size: 16px; color: rgba(254, 249, 245, .82); margin-bottom: 28px; }
+  .feat-r .note { margin-top: 22px; }
+  @media (max-width: 960px) { .feat { padding: 64px 0; } .feat-in { grid-template-columns: 1fr; gap: 28px; } .feat-l h2 { margin-bottom: 20px; } .feat-r .btn { width: 100%; } }
+
+  .marq { overflow: hidden; border-bottom: 1px solid var(--line); padding: 26px 0 20px; background: var(--cream); }
+  .marq-in { display: flex; width: max-content; animation: run 40s linear infinite; }
+  .marq span { font-family: var(--f-cond); font-weight: 700; font-size: clamp(44px, 6vw, 92px); text-transform: uppercase; line-height: 1; white-space: nowrap; color: var(--espresso); }
+  .marq i { font-style: normal; color: var(--orange); padding: 0 .3em; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marq-in { animation: none; } }
+
+  .bs-head { text-align: center; margin-bottom: 48px; }
+  .bs-head .lead { margin: 16px auto 0; }
+  .bs-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; gap: 16px; }
+  @media (max-width: 600px) { .bs-foot { flex-direction: column-reverse; } .bs-foot .btn { width: 100%; } }
+
+
+  .story { position: relative; text-align: center; }
+  .story-card { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 40px)); background: rgba(254, 249, 245, .95); padding: 28px 32px 26px; }
+  .story-card.reveal, .story-card.reveal.in { transform: translate(-50%, -50%); }
+  .story-card .tt { font-size: clamp(28px, 3vw, 40px); }
+  .story-card p { color: var(--muted); margin: 14px 0 22px; font-size: 15px; }
+  .story > img { display: block; width: 100%; height: auto; }
+  @media (min-width: 761px) { .story { overflow: hidden; aspect-ratio: 16 / 10; } .story > img { height: 100%; object-fit: cover; transform: scale(1.38); transform-origin: 52% 64%; } }
+  @media (max-width: 760px) { .story { display: flex; flex-direction: column; background: var(--cream); padding-bottom: 8px; } .story > img { order: 0; } .story-card { order: 1; position: relative; left: auto; top: auto; margin: -48px auto 0; } .story-card.reveal, .story-card.reveal.in { transform: none; } .story-card .btn { width: 100%; } }
+  .cert-t { font-family: var(--f-cond); font-weight: 700; font-size: 26px; text-transform: uppercase; text-align: center; margin-bottom: 56px; }
+  .cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .cert-i { display: flex; flex-direction: column; background: var(--cream-2); padding: 0 0 24px; transition: transform .3s; }
+  .cert-i:hover { transform: translateY(-4px); }
+  .cert-img { position: relative; height: 230px; overflow: hidden; background: linear-gradient(var(--espresso), var(--cocoa)); }
+  .cert-img img { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); height: calc(100% - 26px); width: auto; max-width: none; box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .6); }
+  .cert-so { margin: 22px 22px 0; font-family: var(--f-cond); font-weight: 700; font-size: 44px; line-height: 1; color: var(--orange); }
+  .cert-i h3 { margin: 8px 22px 0; font-family: var(--f-cond); font-weight: 700; font-size: 22px; text-transform: uppercase; }
+  .cert-d { margin: 2px 22px 10px; font-size: 13px; color: var(--copper); }
+  .cert-p { margin: 0 22px; color: var(--muted); font-size: 14px; }
+  .cert-btn { text-align: center; margin-top: 48px; }
+  @media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .cert-t { font-size: 22px; margin-bottom: 30px; } }
+
+  .tt-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); }
+  .tt-l { padding: var(--section) 0; }
+  .tt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 28px; }
+  .tt-tabs button { padding: 10px 18px 9px; border: 1px solid var(--line); font-size: 15px; transition: .2s; background: var(--cream); }
+  .tt-tabs button.on, .tt-tabs button:hover { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+  .tt-pane p { color: var(--cocoa); max-width: 52ch; }
+  .tt-sp { display: flex; gap: 14px; margin: 24px 0; }
+  .tt-sp a { width: 140px; font-size: 13px; line-height: 1.4; }
+  .tt-sp img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; }
+  .tt-r { position: relative; min-height: 640px; }
+  .tt-r img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+  .tt-r img.on { opacity: 1; }
+  @media (max-width: 900px) {
+    .tt-in { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--gutter); }
+    .tt-r { order: -1; min-height: 0; aspect-ratio: 1; margin: 0 calc(var(--gutter) * -1); }
+    .tt-l { padding: 40px 0 56px; }
+    .tt-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 24px calc(var(--gutter) * -1) 20px; padding: 0 var(--gutter); scrollbar-width: none; }
+    .tt-tabs button { white-space: nowrap; }
+    .tt-sp a { width: 31%; }
+  }
+
+  .rv-rail { grid-auto-columns: calc((100% - 28px * 4) / 5); }
+  @media (max-width: 960px) { .rv-rail { grid-auto-columns: 42%; } }
+  @media (max-width: 600px) { .rv-rail { grid-auto-columns: 62%; } }
+  .rv-nav { margin-top: 28px; }
+  .rv-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; }
+  .rv { display: grid; grid-template-columns: 1fr 2fr 1fr 1fr; gap: 16px; }
+  .rv-i { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; }
+  .rv-i.wide { aspect-ratio: auto; }
+  .rv-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .rv-i:hover img { transform: scale(1.04); }
+  .rv-play { position: absolute; left: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; background: rgba(254, 249, 245, .9); }
+  .rv-play::after { content: ""; position: absolute; left: 19px; top: 15px; border-left: 13px solid var(--espresso); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  @media (max-width: 860px) { .rv { grid-template-columns: 1fr 1fr; } .rv-i.wide { grid-column: 1 / -1; aspect-ratio: 3/2; order: 3; } .rv-head { flex-direction: column; align-items: start; } }
+
+  .tt i { font-style: italic; color: var(--cocoa); }
+  .bv img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px; }
+  .bv-d { font-size: 13px; color: var(--copper); }
+  .bv h3 { font-family: var(--f-body); font-weight: 500; font-size: 19px; line-height: 1.4; margin: 6px 0 8px; }
+  .bv:hover h3 { color: var(--orange); }
+  .bv-t { color: var(--muted); font-size: 15px; }
+  .bv-m { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+
+  .coop { padding: 80px 0; }
+  .coop-in { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .coop-in .lead { margin-top: 16px; }
+  .coop-btn { display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 860px) { .coop-in { flex-direction: column; align-items: stretch; } .coop-btn .btn { width: 100%; } }
+</style>

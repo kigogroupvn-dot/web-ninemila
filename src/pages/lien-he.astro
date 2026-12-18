@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE, fp } from "../lib/data";
+---
+<Base title="Liên hệ" description="Liên hệ Ninemila Việt Nam: hotline, Zalo, email và gian hàng chính hãng trên TikTok Shop, Shopee.">
+  <section class="lh">
+    <div class="lh-img"><img src="/img/nhu/ho-boi-2.webp" class="fp" style={fp("/img/nhu/ho-boi-2.webp", 0.9, 1)} alt="" /></div>
+    <div class="lh-txt">
+      <p class="crumb"><a href="/">Trang chủ</a> / Liên hệ</p>
+      <h1 class="tt">Liên hệ <b>Ninemila</b></h1>
+      <p class="lead">Bạn cần tư vấn chọn sản phẩm hoặc có câu hỏi về Ninemila? Hãy liên hệ với chúng tôi qua các kênh dưới đây.</p>
+      <div class="lh-info">
+        <div><h3>Hotline</h3><p><a href={`tel:${SITE.hotline}`}>{SITE.hotline}</a></p></div>
+        <div><h3>Zalo</h3><p><a href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">{SITE.zalo}</a></p></div>
+        <div><h3>Fanpage</h3><p><a href={SITE.mangXaHoi.facebook} target="_blank" rel="noopener">facebook.com/ninemila.vn</a></p></div>
+        <div><h3>Địa chỉ</h3><p>{SITE.diaChi}</p></div>
+      </div>
+      <h3 class="lh-t">Mua hàng chính hãng</h3>
+      <div class="lh-shop">
+        <a class="btn btn-tiktok" href={SITE.shop.tiktok || "#"} target="_blank" rel="noopener">TikTok Shop</a>
+        <a class="btn btn-buy" href={SITE.shop.shopee || "#"} target="_blank" rel="noopener">Shopee</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .lh { display: grid; grid-template-columns: 1fr 1fr; }
+  .lh-img { position: relative; min-height: 680px; }
+  .lh-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lh-txt { align-self: center; padding: 56px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 64px 64px; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+  .lh-txt .lead { margin-top: 14px; }
+  .lh-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 32px 0; }
+  .lh-info div { padding: 14px 0; border-top: 1px solid var(--line); }
+  .lh-info h3, .lh-t { font-family: var(--f-cond); font-weight: 700; font-size: 19px; text-transform: uppercase; }
+  .lh-info p { color: var(--cocoa); }
+  .lh-shop { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .fm-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
+  @media (max-width: 900px) {
+    .lh { grid-template-columns: 1fr; } .lh-img { min-height: 0; aspect-ratio: 1; } .lh-txt { padding: 32px var(--gutter) 48px; }
+    .lh-shop .btn { width: 100%; }
+    .fm-wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import Base from "../layouts/Base.astro";
+import { SP, anhSp, linkMua, DM } from "../lib/data";
+const spMin = Object.fromEntries(SP.map((s) => [s.id, { ten: `${s.ten}${s.dungTich ? " " + s.dungTich : ""}`, cd: s.congDung, anh: anhSp(s), tt: linkMua("tiktok", s), sh: linkMua("shopee", s) }]));
+const cau = [
+  { id: "vande", hoi: "Điều bạn lo lắng nhất về mái tóc là gì?", chon: DM.tinhTrang.map((t) => [t.id, t.ten]) },
+  { id: "dadau", hoi: "Da đầu của bạn thường như thế nào?", chon: [["dau", "Nhanh bết, nhiều dầu"], ["thuong", "Bình thường"], ["kho", "Khô, dễ căng ngứa"]] },
+  { id: "nhiet", hoi: "Bạn có thường sấy, uốn, duỗi hoặc nhuộm tóc không?", chon: [["co", "Có, khá thường xuyên"], ["khong", "Ít khi"]] },
+  { id: "buoc", hoi: "Bạn muốn chăm sóc tóc theo cách nào?", chon: [["gon", "Gọn nhẹ, 1–2 sản phẩm"], ["du", "Đầy đủ để hiệu quả nhất"]] },
+];
+---
+<Base title="Tìm sản phẩm phù hợp" description="Trả lời 4 câu hỏi để nhận gợi ý sản phẩm Ninemila phù hợp với tình trạng tóc và da đầu của bạn.">
+  <section class="qz">
+    <div class="qz-in">
+      <p class="crumb"><a href="/">Trang chủ</a> / Tìm sản phẩm phù hợp</p>
+      <div id="qz-q">
+        {cau.map((c, i) => (
+          <div class="qz-step" data-step={i} hidden={i !== 0}>
+            <p class="cap">Câu {i + 1} / {cau.length}</p>
+            <h1 class="qz-h">{c.hoi}</h1>
+            <div class="qz-opts">
+              {c.chon.map(([v, t]) => <button data-q={c.id} data-v={v}>{t}</button>)}
+            </div>
+            {i > 0 && <button class="qz-back" data-back>← Quay lại</button>}
+          </div>
+        ))}
+      </div>
+      <div class="qz-bar"><span id="qz-p"></span></div>
+
+      <div id="qz-kq" hidden>
+        <p class="cap">Gợi ý dành cho bạn</p>
+        <h1 class="tt" id="kq-t"></h1>
+        <p class="lead" id="kq-d"></p>
+        <div class="kq-ds" id="kq-ds"></div>
+        <div class="kq-btn">
+          <button class="btn btn-line" id="qz-lai">Làm lại</button>
+          <a href="/san-pham/" class="btn">Xem tất cả sản phẩm</a>
+        </div>
+        <p class="note" style="margin-top:20px">Gợi ý mang tính tham khảo. Nếu tóc rụng nhiều kéo dài hoặc da đầu có dấu hiệu bất thường, bạn nên gặp bác sĩ da liễu.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ SP: spMin }}>
+  const tl = {};
+  const steps = [...document.querySelectorAll(".qz-step")];
+  let cur = 0;
+  const bar = document.getElementById("qz-p");
+  const show = (i) => { cur = i; steps.forEach((s, k) => (s.hidden = k !== i)); bar.style.width = `${(i / steps.length) * 100}%`; window.scrollTo({ top: 0 }); };
+  document.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => {
+    tl[b.dataset.q] = b.dataset.v;
+    if (cur < steps.length - 1) show(cur + 1); else ketQua();
+  }));
+  document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(cur - 1)));
+  document.getElementById("qz-lai").addEventListener("click", () => { document.getElementById("qz-kq").hidden = true; document.getElementById("qz-q").hidden = false; document.querySelector(".qz-bar").hidden = false; show(0); });
+
+  function ketQua() {
+    const { vande, dadau, nhiet, buoc } = tl;
+    const goi = dadau === "kho" ? "dau-goi-collagen-do" : dadau === "dau" && vande !== "rung-toc" ? "dau-goi-tao-bac-ha" : "dau-goi-men-bia";
+    let ds = [], t = "", d = "";
+    if (vande === "rung-toc") {
+      t = "Routine <b>giảm rụng tóc</b>";
+      d = "Tập trung làm sạch da đầu và nuôi dưỡng nang tóc với bộ sản phẩm men bia. Dầu gội men bia giúp giảm 73,2% lượng tóc rụng sau 4 tuần, serum men bia giúp tăng 13,426% mật độ tóc.";
+      ds = [[dadau === "kho" ? "dau-goi-collagen-do" : "dau-goi-men-bia", "Gội mỗi ngày"], ["serum-men-bia", "Nuôi dưỡng nang tóc sau khi gội"], ["tay-te-bao-chet-men-bia", "Làm sạch sâu 1–2 lần mỗi tuần"], ["treatment-xa-men-bia", "Dưỡng thân và ngọn tóc"]];
+    } else if (vande === "gau-ngua") {
+      t = "Routine <b>sạch gàu, dịu da đầu</b>";
+      d = "Lớp sừng và bã nhờn tích tụ là nguyên nhân thường gặp của gàu và ngứa. Hãy làm sạch sâu định kỳ và gội bằng dầu gội dịu nhẹ.";
+      ds = [["tay-te-bao-chet-men-bia", "Làm sạch sâu 1–2 lần mỗi tuần"], [goi, "Gội mỗi ngày"], ["serum-men-bia", "Làm dịu và nuôi dưỡng da đầu"]];
+    } else if (vande === "dau-bet") {
+      t = "Routine <b>cho da đầu dầu</b>";
+      d = "Da đầu dầu cần làm sạch kỹ nhưng vẫn dịu nhẹ. Serum men bia giúp giảm 89,357% dầu trên da đầu ngay sau một lần dùng.";
+      ds = [["dau-goi-tao-bac-ha", "Gội mát lạnh, kiểm soát dầu"], ["serum-men-bia", "Giảm dầu, nuôi dưỡng nang tóc"], ["tay-te-bao-chet-men-bia", "Làm sạch sâu 1–2 lần mỗi tuần"]];
+    } else if (vande === "da-dau-kho") {
+      t = "Routine <b>cho da đầu khô</b>";
+      d = "Giữ ẩm cho da đầu và chọn sản phẩm dịu nhẹ là điều quan trọng nhất với da đầu khô.";
+      ds = [["dau-goi-collagen-do", "Gội giữ ẩm, giảm rụng tóc"], ["serum-men-bia", "Làm dịu và nuôi dưỡng da đầu"], ["dau-hat-duong-toc", "Dưỡng mềm ngọn tóc"]];
+    } else if (vande === "kho-xo") {
+      t = "Routine <b>phục hồi tóc khô xơ</b>";
+      d = "Bổ sung dưỡng chất cho thân tóc và bảo vệ tóc khỏi nhiệt giúp tóc mềm mượt, bớt chẻ ngọn.";
+      ds = [[goi, "Gội mỗi ngày"], ["treatment-xa-men-bia", "Phục hồi tóc hư tổn"], ["dau-hat-duong-toc", "Bảo vệ tóc khỏi nhiệt đến 230°C"]];
+    } else {
+      t = "Gợi ý <b>cho tóc bạc</b>";
+      d = "Bubble Easy giúp bạn tự phủ bạc tại nhà trong 10 phút, dạng bọt dễ dùng và không mùi.";
+      ds = [["phu-bac-bubble-easy", "Phủ bạc tại nhà"], [goi, "Gội mỗi ngày"], ["serum-men-bia", "Nuôi dưỡng da đầu và nang tóc"]];
+    }
+    if (nhiet === "co" && !ds.some((x) => x[0] === "dau-hat-duong-toc")) ds.push(["dau-hat-duong-toc", "Bảo vệ tóc khỏi nhiệt khi sấy, uốn"]);
+    if (buoc === "gon") ds = ds.slice(0, 2);
+    document.getElementById("kq-t").innerHTML = t;
+    document.getElementById("kq-d").textContent = d;
+    document.getElementById("kq-ds").innerHTML = ds.map(([id, vt], i) => {
+      const s = SP[id];
+      return `<div class="kq"><a href="/san-pham/${id}/"><img src="${s.anh}" alt=""></a><div><p class="kq-b">Bước ${i + 1}: ${vt}</p><a href="/san-pham/${id}/" class="kq-n">${s.ten}</a><p class="kq-c">${s.cd}</p><button class="kq-m" data-mua data-ten="${s.ten}" data-tt="${s.tt}" data-sh="${s.sh}">Mua ngay</button></div></div>`;
+    }).join("");
+    document.getElementById("qz-q").hidden = true;
+    document.querySelector(".qz-bar").hidden = true;
+    document.getElementById("qz-kq").hidden = false;
+    window.scrollTo({ top: 0 });
+  }
+  show(0);
+</script>
+
+<style>
+  .qz { background: var(--cream-2); min-height: 70vh; padding: 40px 0 96px; }
+  .qz-in { max-width: calc(860px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
+  .qz-h { font-size: clamp(30px, 4vw, 48px); margin: 10px 0 32px; }
+  .qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qz-opts button { text-align: left; padding: 20px 22px; background: var(--cream); border: 1px solid var(--line); font-size: 17px; transition: .2s; }
+  .qz-opts button:hover { border-color: var(--espresso); background: var(--espresso); color: var(--cream); }
+  .qz-back { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .qz-bar { height: 3px; background: var(--line); margin-top: 48px; }
+  .qz-bar span { display: block; height: 100%; background: var(--orange); transition: width .3s; }
+  #qz-kq .lead { margin: 16px 0 32px; }
+  #kq-t { margin-top: 8px; }
+  .kq-ds :global(.kq) { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+  .kq-ds :global(.kq img) { width: 140px; aspect-ratio: 1; object-fit: cover; }
+  .kq-ds :global(.kq-b) { font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; color: var(--copper); }
+  .kq-ds :global(.kq-n) { display: block; font-size: 19px; font-weight: 500; margin: 2px 0 4px; }
+  .kq-ds :global(.kq-c) { color: var(--muted); font-size: 14px; }
+  .kq-ds :global(.kq-m) { margin-top: 10px; font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; padding: 8px 16px 7px; background: var(--orange); color: #fff; }
+  .kq-btn { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+  @media (max-width: 600px) {
+    .qz-opts { grid-template-columns: 1fr; }
+    .kq-ds :global(.kq) { grid-template-columns: 96px 1fr; gap: 14px; }
+    .kq-ds :global(.kq img) { width: 96px; }
+    .kq-btn .btn { width: 100%; }
+  }
+</style>

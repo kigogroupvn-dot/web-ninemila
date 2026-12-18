@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import VideoCard from "../components/VideoCard.astro";
+import video from "../data/video.json";
+import { fp } from "../lib/data";
+// Video khách hàng và KOC: src/data/video.json (file nén ở public/video/)
+---
+<Base title="Review" description="Khách hàng nói gì về Ninemila: video trải nghiệm thực tế dầu gội men bia, serum dưỡng da đầu và tẩy tế bào chết da đầu.">
+  <section class="rv-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Trang chủ</a> / Review</p>
+      <h1 class="tt">Khách hàng <b>nói gì về Ninemila</b></h1>
+      <p class="lead">Cảm nhận thật từ khách hàng sau khi dùng bộ sản phẩm men bia giảm rụng tóc của Ninemila.</p>
+    </div>
+  </section>
+
+  <section class="stat glow">
+    <div class="wrap stat-in">
+      <div class="reveal"><b>9.000+</b><span>đánh giá 5 sao cho dầu gội men bia trên Naver SmartStore</span></div>
+      <div class="reveal"><b>94%</b><span>đánh giá 5 sao cho dầu gội men bia trên Olive Young</span></div>
+      <div class="reveal"><b>8.400+</b><span>đánh giá 5 sao cho serum men bia trên Naver SmartStore</span></div>
+      <div class="reveal"><b>4,8/5</b><span>mức hài lòng từ 2.728 đánh giá dòng Pure Hinoki</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="tt reveal" style="margin-bottom:40px">Video trải nghiệm thực tế <b>từ khách hàng</b></h2>
+      <div class="vd">
+        {video.map((v) => <div class="reveal"><VideoCard v={v} /></div>)}
+      </div>
+      <p class="note" style="margin-top:28px">Video do khách hàng tự quay và chia sẻ cảm nhận cá nhân. Kết quả có thể khác nhau tùy cơ địa mỗi người.</p>
+    </div>
+  </section>
+
+  <section class="moi cream-2">
+    <div class="moi-img"><img src="/img/nhu/2-sp.webp" style="object-position:50% 48%" alt="" loading="lazy" /></div>
+    <div class="moi-txt reveal">
+      <h2 class="tt">Bạn muốn <b>chia sẻ cảm nhận?</b></h2>
+      <p>Ninemila luôn trân trọng mọi chia sẻ từ khách hàng. Nếu bạn là nhà sáng tạo nội dung và muốn đồng hành cùng Ninemila, hãy đăng ký trở thành KOC affiliate.</p>
+      <a href="/hop-tac/#koc" class="btn btn-buy">Đăng ký trở thành KOC affiliate</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rv-hero { background: var(--cream-2); padding: 40px 0 52px; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .rv-hero .lead { margin-top: 14px; }
+  .stat { padding: 64px 0; }
+  .stat-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
+  .stat b { display: block; font-family: var(--f-cond); font-weight: 700; font-size: clamp(40px, 4vw, 60px); color: var(--amber); line-height: 1.1; }
+  .stat span { font-size: 14px; color: rgba(254, 249, 245, .78); }
+  @media (max-width: 760px) { .stat-in { grid-template-columns: 1fr 1fr; gap: 28px 12px; } }
+  .vd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; }
+  @media (max-width: 960px) { .vd { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; } }
+  .moi { display: grid; grid-template-columns: 5fr 7fr; }
+  .moi-img { position: relative; min-height: 720px; }
+  .moi-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .moi-txt { align-self: center; padding: 64px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 64px 64px; }
+  .moi-txt p { color: var(--cocoa); margin: 18px 0 28px; }
+  @media (max-width: 860px) { .moi { grid-template-columns: 1fr; } .moi-img { min-height: 0; aspect-ratio: 4 / 5; } .moi-txt { padding: 40px var(--gutter) 56px; } .moi-txt .btn { width: 100%; } }
+</style>

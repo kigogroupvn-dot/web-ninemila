@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { TIPS, md, fp, spTheoId, type SanPham } from "../../lib/data";
+export function getStaticPaths() {
+  return TIPS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: (typeof TIPS)[number] };
+const sp = t.sanPham.map((id) => spTheoId(id)).filter(Boolean) as SanPham[];
+const khac = TIPS.filter((x) => x.slug !== t.slug).slice(0, 3);
+---
+<Base title={t.tieuDe} description={t.tomTat} image={t.anh}>
+  <article class="bv">
+    <div class="wrap-n">
+      <p class="crumb"><a href="/">Trang chủ</a> / <a href="/tips/">Tips chăm sóc tóc</a></p>
+      <p class="bv-d">{t.chuDe} | Ninemila | {t.ngay}</p>
+      <h1>{t.tieuDe}</h1>
+      <p class="bv-lead">{t.tomTat}</p>
+    </div>
+    <div class="bv-img"><img src={t.anh} class="fp" style={fp(t.anh, 2, 1.2)} alt="" /></div>
+    <div class="wrap-n bv-body" set:html={md(t.noiDung)} />
+    <div class="wrap-n bv-note">
+      <p>Bài viết mang tính chất tham khảo, không thay thế cho chẩn đoán và tư vấn của bác sĩ.</p>
+    </div>
+  </article>
+
+  {sp.length > 0 && (
+    <section class="section cream-2">
+      <div class="wrap">
+        <h2 class="tt tt-c" style="margin-bottom:40px">Sản phẩm <b>gợi ý</b></h2>
+        <div class="grid g-4 rec">{sp.map((s) => <ProductCard sp={s} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="tt" style="margin-bottom:36px">Bài viết <b>khác</b></h2>
+      <div class="grid g-3">
+        {khac.map((b) => (
+          <a href={`/tips/${b.slug}/`} class="tp">
+            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt="" loading="lazy" />
+            <p class="bv-d">{b.chuDe} | {b.ngay}</p>
+            <h3>{b.tieuDe}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wrap-n { max-width: calc(760px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+  .bv { padding: 40px 0 72px; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .bv-d { font-size: 13px; color: var(--copper); }
+  .bv h1 { font-size: clamp(32px, 4vw, 52px); margin: 10px 0 16px; }
+  .bv-lead { font-size: 18px; color: var(--cocoa); }
+  .bv-img { max-width: 1200px; margin: 40px auto; padding: 0 var(--gutter); }
+  .bv-img img { width: 100%; aspect-ratio: 2/1; object-fit: cover; }
+  .bv-body :global(h2) { font-family: var(--f-cond); font-weight: 700; font-size: 28px; text-transform: uppercase; margin: 36px 0 12px; }
+  .bv-body :global(p) { font-size: 17px; line-height: 1.8; margin-bottom: 16px; }
+  .bv-body :global(ul) { padding-left: 20px; margin: 0 0 16px; }
+  .bv-body :global(li) { font-size: 17px; line-height: 1.7; margin-bottom: 6px; }
+  .bv-note p { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .tp img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 14px; }
+  .tp h3 { font-family: var(--f-body); font-weight: 500; font-size: 18px; line-height: 1.4; margin-top: 6px; }
+  .tp:hover h3 { color: var(--orange); }
+  @media (max-width: 760px) { .bv-img { padding: 0; margin: 28px 0; } .bv-img img { aspect-ratio: 1.2; } }
+</style>

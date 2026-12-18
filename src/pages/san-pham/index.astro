@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { SP, DM } from "../../lib/data";
+const dong = [
+  { id: "men-bia", ten: "Men bia", moTa: "Bộ sản phẩm giảm rụng tóc và nuôi dưỡng nang tóc với chiết xuất men bia Calming Beer™ đã được cấp bằng sáng chế." },
+  { id: "collagen", ten: "Collagen đỏ", moTa: "Giảm rụng tóc cho da đầu khô với công thức collagen kép." },
+  { id: "tao-bac-ha", ten: "Táo bạc hà", moTa: "Giảm rụng tóc, làm mát cho da đầu dầu." },
+  { id: "dau-hat", ten: "Dầu hạt", moTa: "Dưỡng tóc mềm mượt từ 9 loại dầu hạt." },
+  { id: "hinoki", ten: "Pure Hinoki chiết xuất gỗ Hinoki", moTa: "Dòng hương nước hoa thuần chay với nước gỗ bách Hinoki Jeju, cho tóc và cơ thể, chai lớn 1000ml." },
+  { id: "phu-bac", ten: "Phủ bạc Bubble Easy", moTa: "Phủ bạc dạng bọt tại nhà, lên màu trong 10 phút." },
+];
+---
+<Base title="Sản phẩm" description="Tất cả sản phẩm Ninemila: giảm rụng tóc, nuôi dưỡng nang tóc và chăm sóc tóc, da đầu, cơ thể từ Hàn Quốc.">
+  <section class="sp-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Trang chủ</a> / Sản phẩm</p>
+      <h1 id="sp-t" class="tt">Tất cả <b>sản phẩm</b></h1>
+      <p class="lead" id="sp-d">Chọn sản phẩm theo bước chăm sóc, theo tình trạng tóc hoặc theo dòng sản phẩm.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap sp-layout">
+      <aside class="sp-side">
+        <a href="/san-pham/" data-f="">Tất cả sản phẩm</a>
+        <p class="sp-st">Dòng sản phẩm</p>
+        {dong.map((d) => <a href={`?dong=${d.id}`} data-f={`dong=${d.id}`} data-t={d.ten} data-d={d.moTa}>{d.ten}</a>)}
+        <p class="sp-st">Theo bước chăm sóc</p>
+        {DM.buoc.map((b) => <a href={`?buoc=${b.id}`} data-f={`buoc=${b.id}`} data-t={b.ten} data-d={b.moTa}>{b.ten}</a>)}
+        <p class="sp-st">Theo tình trạng tóc</p>
+        {DM.tinhTrang.map((t) => <a href={`?tinh-trang=${t.id}`} data-f={`tinh-trang=${t.id}`} data-t={t.ten} data-d={t.moTa}>{t.ten}</a>)}
+        <p class="sp-st">Khác</p>
+        <a href="?nhom=co-the" data-f="nhom=co-the" data-t="Chăm sóc cơ thể" data-d="Sữa tắm và dưỡng thể Pure Hinoki.">Chăm sóc cơ thể</a>
+      </aside>
+      <div>
+        <p class="sp-count"><span id="sp-n">{SP.length}</span> sản phẩm</p>
+        <div class="grid g-3 sp-grid">
+          {SP.map((s) => (
+            <div class="sp-it" data-buoc={s.buoc} data-tt={s.tinhTrang.join(" ")} data-nhom={s.nhom} data-dong={s.dong}>
+              <ProductCard sp={s} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = { buoc: q.get("buoc"), tt: q.get("tinh-trang"), nhom: q.get("nhom"), dong: q.get("dong") };
+  const key = f.buoc ? `buoc=${f.buoc}` : f.tt ? `tinh-trang=${f.tt}` : f.nhom ? `nhom=${f.nhom}` : f.dong ? `dong=${f.dong}` : "";
+  let n = 0;
+  document.querySelectorAll<HTMLElement>(".sp-it").forEach((el) => {
+    const d = el.dataset;
+    const ok = (!f.buoc || d.buoc === f.buoc) && (!f.tt || d.tt!.split(" ").includes(f.tt)) && (!f.nhom || d.nhom === f.nhom) && (!f.dong || d.dong === f.dong);
+    el.style.display = ok ? "" : "none";
+    if (ok) n++;
+  });
+  document.getElementById("sp-n")!.textContent = String(n);
+  const a = document.querySelector<HTMLElement>(`.sp-side a[data-f="${key}"]`);
+  a?.classList.add("on");
+  if (a && key) { document.getElementById("sp-t")!.textContent = a.dataset.t!; document.getElementById("sp-d")!.textContent = a.dataset.d!; }
+</script>
+
+<style>
+  .sp-hero { background: var(--cream-2); padding: 40px 0 56px; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .sp-hero .lead { margin-top: 14px; }
+  .sp-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .sp-side { position: sticky; top: calc(var(--header-h) + 20px); display: flex; flex-direction: column; }
+  .sp-side a { padding: 6px 0; font-size: 15px; color: var(--cocoa); }
+  .sp-side a:hover, .sp-side a.on { color: var(--orange); }
+  .sp-side a.on { font-weight: 600; }
+  .sp-st { margin: 22px 0 4px; font-family: var(--f-cond); font-weight: 600; font-size: 17px; text-transform: uppercase; color: var(--copper); }
+  .sp-count { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  @media (max-width: 900px) {
+    .sp-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sp-side { position: static; flex-direction: row; overflow-x: auto; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+    .sp-side a { white-space: nowrap; border: 1px solid var(--line); padding: 8px 14px; font-size: 14px; }
+    .sp-side a.on { background: var(--espresso); color: var(--cream); }
+    .sp-st { display: none; }
+    .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  }
+</style>

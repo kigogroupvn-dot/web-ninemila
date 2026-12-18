@@ -1,0 +1,149 @@
+---
+import Base from "../../layouts/Base.astro";
+import { fp, anhSp, spTheoId } from "../../lib/data";
+const quocGia = ["Việt Nam", "Mỹ", "Trung Quốc", "Nhật Bản", "Hồng Kông", "Malaysia", "Thái Lan", "Indonesia", "Canada", "Singapore", "UAE", "Mexico", "Ấn Độ"];
+const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "treatment-xa-men-bia"].map((id) => spTheoId(id)!);
+---
+<Base title="Câu chuyện thương hiệu" description="Ninemila là thương hiệu chăm sóc tóc và cơ thể cao cấp từ Hàn Quốc, tập trung vào giảm rụng tóc và nuôi dưỡng nang tóc với chiết xuất men bia đã được cấp bằng sáng chế.">
+  <section class="vh">
+    <div class="vh-txt">
+      <p class="crumb"><a href="/">Trang chủ</a> / Về Ninemila</p>
+      <h1 class="tt tt-c">Câu chuyện <b>Ninemila</b></h1>
+      <p>Thương hiệu chăm sóc tóc và cơ thể cao cấp đến từ Hàn Quốc, tập trung vào thành phần chất lượng cao và liệu pháp chăm sóc chuẩn spa.</p>
+    </div>
+    <img src="/img/md/ban-ngang.webp" alt="Bộ sản phẩm men bia Ninemila" />
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="reveal">
+        <h2 class="tt">Chăm sóc tóc <b>như một liệu pháp spa</b></h2>
+      </div>
+      <div class="reveal txt">
+        <p>Ninemila tin rằng những thành phần có nguồn gốc từ thiên nhiên có thể tạo nên nhiều giá trị hơn khi được lựa chọn và kết hợp một cách phù hợp. Từ đó, thương hiệu phát triển những công thức chăm sóc chuyên biệt, chú trọng vào chất lượng và hiệu quả của từng thành phần.</p>
+        <p>Không chỉ đơn thuần làm sạch, Ninemila mang đến trải nghiệm chăm sóc như một liệu pháp spa tại nhà: nhẹ nhàng, chỉn chu và được thiết kế để bạn cảm nhận sự thay đổi của mái tóc, làn da qua từng lần sử dụng.</p>
+        <p>Sản phẩm Ninemila được nghiên cứu và sản xuất bởi Kirin Cosmetics tại Hàn Quốc.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nums glow">
+    <div class="wrap nums-in">
+      <div class="reveal"><b>Hạng 1</b><span>ngành hàng Hair Care trên Olive Young</span></div>
+      <div class="reveal"><b>5,1 triệu</b><span>sản phẩm đã bán trên toàn thương hiệu</span></div>
+      <div class="reveal"><b>13</b><span>quốc gia có mặt</span></div>
+      <div class="reveal"><b>6</b><span>bằng sáng chế công nghệ</span></div>
+    </div>
+  </section>
+
+  <section class="focus">
+    <div class="focus-img"><img src="/img/nhu/cam-chai.webp" class="fp" style={fp("/img/nhu/cam-chai.webp", 1.0, 1)} alt="" loading="lazy" /></div>
+    <div class="focus-txt reveal">
+      <p class="cap">Thế mạnh của Ninemila</p>
+      <h2 class="tt">Giảm rụng tóc, <b>nuôi dưỡng nang tóc</b></h2>
+      <p>Bộ sản phẩm men bia là dòng chủ lực giúp Ninemila trở thành thương hiệu hạng 1 Hair Care tại Olive Young. Với chiết xuất men bia Calming Beer™ đã được cấp bằng sáng chế, dòng sản phẩm này giúp tăng cường khả năng hấp thụ protein của da đầu, củng cố chân tóc và giảm các triệu chứng rụng tóc.</p>
+      <div class="focus-num">
+        <div><span class="hl-o">−73,2%</span><small>lượng tóc rụng sau 4 tuần với dầu gội men bia</small></div>
+        <div><span class="hl-o">+13,426%</span><small>mật độ tóc sau 4 tuần với serum men bia</small></div>
+      </div>
+      <div class="focus-sp">
+        {menBia.map((s) => <a href={`/san-pham/${s.id}/`}><img src={anhSp(s)} alt="" loading="lazy" /><span>{s.ten}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="tt tt-c reveal" style="margin-bottom:52px">Triết lý <b>phát triển sản phẩm</b></h2>
+      <div class="ph">
+        <div class="reveal"><img src={anhSp(spTheoId("dau-goi-men-bia")!, 7)} alt="" loading="lazy" /><h3>Tinh túy từ thiên nhiên</h3><p>Chăm sóc tóc và cơ thể cao cấp chuẩn spa với các thành phần có nguồn gốc từ thiên nhiên như men bia, dầu hạt, gỗ Hinoki.</p></div>
+        <div class="reveal"><img src="/img/md/4-sp-ban.webp" class="fp" style={fp("/img/md/4-sp-ban.webp", 1.2, 1.2)} alt="" loading="lazy" /><h3>Giải pháp cho từng nhu cầu</h3><p>Mỗi sản phẩm được phát triển cho một nhu cầu chăm sóc riêng: rụng tóc, da đầu dầu, da đầu khô, tóc hư tổn hay tóc bạc.</p></div>
+        <div class="reveal"><img src={anhSp(spTheoId("hinoki-dau-goi")!, 2)} alt="" loading="lazy" /><h3>Ưu tiên sự thuần chay</h3><p>Theo đuổi triết lý Clean Beauty: 0% silicone, 0% paraben trong dầu gội men bia, nhiều sản phẩm đạt chứng nhận thuần chay và đã vượt qua thử nghiệm kích ứng da.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream-2">
+    <div class="wrap two">
+      <div class="reveal">
+        <h2 class="tt">Kiểm chứng bằng <b>thử nghiệm lâm sàng</b></h2>
+      </div>
+      <div class="reveal txt">
+        <p>Ninemila chú trọng kiểm chứng hiệu quả sản phẩm thông qua các thử nghiệm lâm sàng trên người, với những chỉ số được đo lường cụ thể trước và sau khi sử dụng. Các thử nghiệm tập trung vào:</p>
+        <ul class="dash">
+          <li>Tình trạng rụng tóc</li>
+          <li>Mật độ và độ dày của tóc</li>
+          <li>Tình trạng tổng thể của tóc và da đầu</li>
+          <li>Mức độ kích ứng trên da</li>
+        </ul>
+        <a href="/ve-ninemila/kiem-nghiem/" class="btn">Xem tài liệu kiểm nghiệm</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="tt tt-c reveal">Có mặt tại <b>13 quốc gia</b></h2>
+      <p class="lead tt-c reveal" style="margin:16px auto 40px">Khởi nguồn từ Hàn Quốc, Ninemila đang từng bước đưa trải nghiệm chăm sóc chuẩn Hàn đến gần hơn với người tiêu dùng trên thế giới.</p>
+      <div class="qg reveal">{quocGia.map((q) => <span>{q}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="cta glow">
+    <div class="wrap cta-in reveal">
+      <h2 class="tt">Bắt đầu với <b>bộ sản phẩm men bia</b></h2>
+      <div class="cta-btn">
+        <a href="/san-pham/?dong=men-bia" class="btn btn-buy">Xem sản phẩm</a>
+        <a href="/tim-san-pham/" class="btn btn-light">Tìm sản phẩm phù hợp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vh { text-align: center; }
+  .vh-txt { max-width: 760px; margin: 0 auto; padding: 48px var(--gutter) 40px; }
+  .vh-txt p:last-child { margin-top: 16px; color: var(--cocoa); font-size: 17px; }
+  .vh > img { display: block; width: min(1280px, 100%); height: auto; margin: 0 auto; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  @media (max-width: 760px) { .vh > img { width: 100%; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start; }
+  .txt p { margin-bottom: 18px; color: var(--cocoa); font-size: 16px; }
+  .txt .btn { margin-top: 18px; }
+  .dash { list-style: none; padding: 0; margin: 0 0 8px; }
+  .dash li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 24px; } }
+
+  .nums { padding: 72px 0; }
+  .nums-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .nums b { display: block; font-family: var(--f-cond); font-weight: 700; font-size: clamp(40px, 4.4vw, 64px); text-transform: uppercase; color: var(--amber); line-height: 1.1; }
+  .nums span { font-size: 15px; color: rgba(254, 249, 245, .78); }
+  @media (max-width: 760px) { .nums-in { grid-template-columns: 1fr 1fr; gap: 32px 12px; } }
+
+  .focus { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream-2); }
+  .focus-img { position: relative; min-height: 640px; }
+  .focus-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .focus-txt { align-self: center; padding: 72px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 72px 72px; }
+  .focus-txt > p:not(.cap) { margin: 18px 0 24px; color: var(--cocoa); }
+  .focus-num { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .focus-num span { font-family: var(--f-cond); font-weight: 700; font-size: 40px; }
+  .focus-num small { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .focus-sp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .focus-sp img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; }
+  .focus-sp span { font-size: 13px; line-height: 1.35; display: block; }
+  @media (max-width: 900px) { .focus { grid-template-columns: 1fr; } .focus-img { min-height: 0; aspect-ratio: 1; } .focus-txt { padding: 40px var(--gutter) 56px; } .focus-sp { grid-template-columns: 1fr 1fr; } }
+
+  .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .ph img { width: 100%; aspect-ratio: 1.2; object-fit: cover; margin-bottom: 18px; }
+  .ph h3 { font-family: var(--f-cond); font-weight: 700; font-size: 26px; text-transform: uppercase; margin-bottom: 8px; }
+  .ph p { color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .ph { grid-template-columns: 1fr; } }
+
+  .qg { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }
+  .qg span { padding: 10px 18px; border: 1px solid var(--line); font-size: 15px; }
+  .cta { padding: 72px 0; }
+  .cta-in { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+  .cta-btn { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 760px) { .cta-in { flex-direction: column; align-items: stretch; } .cta-btn { flex-direction: column; } .cta-btn .btn { width: 100%; } }
+</style>

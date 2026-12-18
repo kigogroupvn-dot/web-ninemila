@@ -1,0 +1,164 @@
+---
+import { DM, anhSp, spTheoId } from "../lib/data";
+const path = Astro.url.pathname;
+const on = (p: string) => (path.startsWith(p) ? "on" : "");
+const menBia = spTheoId("dau-goi-men-bia")!;
+---
+<div class="ann">Ninemila - Thương hiệu bán chạy Top 1 ngành hàng Hair Care tại Olive Young.</div>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <button class="hd-burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+
+    <a href="/" class="hd-logo" aria-label="Ninemila, trang chủ"><img src="/logo/logo_word_brown.svg" alt="Ninemila" width="150" height="39" /></a>
+
+    <nav class="hd-nav" aria-label="Menu chính">
+      <div class={`hd-item has-mega ${on("/san-pham")}`}>
+        <a href="/san-pham/">Sản phẩm</a>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-col">
+              <p class="mega-t">Theo bước chăm sóc</p>
+              {DM.buoc.map((b) => <a href={`/san-pham/?buoc=${b.id}`}>{b.ten}</a>)}
+            </div>
+            <div class="mega-col">
+              <p class="mega-t">Theo tình trạng tóc</p>
+              {DM.tinhTrang.map((t) => <a href={`/san-pham/?tinh-trang=${t.id}`}>{t.ten}</a>)}
+            </div>
+            <div class="mega-col">
+              <p class="mega-t">Dòng sản phẩm</p>
+              <a href="/san-pham/dau-goi-men-bia/">Men bia</a>
+              <a href="/san-pham/dau-goi-collagen-do/">Collagen đỏ</a>
+              <a href="/san-pham/dau-goi-tao-bac-ha/">Táo bạc hà</a>
+              <a href="/san-pham/?dong=hinoki">Pure Hinoki chiết xuất gỗ Hinoki</a>
+              <a href="/san-pham/phu-bac-bubble-easy/">Phủ bạc Bubble Easy</a>
+              <a href="/san-pham/" class="mega-all">Tất cả sản phẩm</a>
+            </div>
+            <a href="/san-pham/dau-goi-men-bia/" class="mega-feat">
+              <img src={anhSp(menBia)} alt="Dầu gội men bia" loading="lazy" />
+              <span>Dầu gội men bia</span>
+              <small>Sản phẩm bán chạy nhất</small>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class={`hd-item has-drop ${on("/ve-ninemila")}`}>
+        <a href="/ve-ninemila/">Về Ninemila</a>
+        <div class="drop">
+          <a href="/ve-ninemila/">Câu chuyện thương hiệu</a>
+          <a href="/ve-ninemila/kiem-nghiem/">Kiểm nghiệm và sáng chế</a>
+        </div>
+      </div>
+      <div class={`hd-item ${on("/review")}`}><a href="/review/">Review</a></div>
+      <div class={`hd-item ${on("/tips")}`}><a href="/tips/">Tips chăm sóc tóc</a></div>
+      <div class={`hd-item ${on("/hop-tac")}`}><a href="/hop-tac/">Hợp tác</a></div>
+    </nav>
+
+    <div class="hd-r">
+      <a href="/tim-san-pham/" class="hd-quiz">Tìm sản phẩm phù hợp</a>
+      <button class="hd-buy" data-mua>Mua ngay</button>
+    </div>
+    <button class="hd-buy hd-buy-m" data-mua>Mua</button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-in">
+    <details>
+      <summary>Sản phẩm</summary>
+      <div class="dr-sub">
+        <p class="dr-t">Theo bước chăm sóc</p>
+        {DM.buoc.map((b) => <a href={`/san-pham/?buoc=${b.id}`}>{b.ten}</a>)}
+        <p class="dr-t">Theo tình trạng tóc</p>
+        {DM.tinhTrang.map((t) => <a href={`/san-pham/?tinh-trang=${t.id}`}>{t.ten}</a>)}
+        <a href="/san-pham/" class="dr-all">Tất cả sản phẩm</a>
+      </div>
+    </details>
+    <details>
+      <summary>Về Ninemila</summary>
+      <div class="dr-sub">
+        <a href="/ve-ninemila/">Câu chuyện thương hiệu</a>
+        <a href="/ve-ninemila/kiem-nghiem/">Kiểm nghiệm và sáng chế</a>
+      </div>
+    </details>
+    <a class="dr-l" href="/tim-san-pham/">Tìm sản phẩm phù hợp</a>
+    <a class="dr-l" href="/lien-he/">Liên hệ</a>
+    <a class="dr-l" href="/review/">Review</a>
+    <a class="dr-l" href="/tips/">Tips chăm sóc tóc</a>
+    <a class="dr-l" href="/hop-tac/">Hợp tác</a>
+  </div>
+</div>
+
+<style>
+  .ann { background: var(--choco); color: var(--cream); text-align: center; font-size: 13px; padding: 8px 16px; }
+  .hd { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--line); }
+  .hd-in { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); height: calc(var(--header-h) + 12px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 44px; }
+  .hd-logo img { height: 40px; width: auto; }
+  .hd-nav { display: flex; align-items: center; gap: 30px; height: 100%; font-size: 15px; }
+  .hd-r { display: flex; align-items: center; gap: 10px; }
+  .hd-item { height: 100%; display: flex; align-items: center; }
+  .hd-item > a { white-space: nowrap; transition: color .2s; }
+  .hd-item:hover > a, .hd-item.on > a { color: var(--orange); }
+  .hd-buy { font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; background: var(--orange); color: #fff; padding: 9px 16px 8px; white-space: nowrap; }
+  .hd-buy:hover { background: #d95600; }
+  .hd-quiz { font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; border: 1px solid var(--espresso); padding: 8px 14px 7px; white-space: nowrap; }
+  .hd-quiz:hover { background: var(--espresso); color: var(--cream); }
+  .hd-burger, .hd-buy-m { display: none; }
+
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .has-mega:hover .mega, .has-mega:focus-within .mega { opacity: 1; visibility: visible; }
+  .mega-in { max-width: 1280px; margin: 0 auto; padding: 36px var(--gutter) 40px; display: grid; grid-template-columns: 1fr 1fr 1fr 280px; gap: 40px; }
+  .mega-t { font-family: var(--f-cond); font-weight: 600; font-size: 17px; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
+  .mega-col a { display: block; padding: 5px 0; font-size: 15px; }
+  .mega-col a:hover { color: var(--orange); }
+  .mega-all { margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+  .mega-feat img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 10px; }
+  .mega-feat span { display: block; font-weight: 500; }
+  .mega-feat small { color: var(--muted); font-size: 13px; }
+
+  .has-drop { position: relative; }
+  .drop { position: absolute; top: 100%; left: -20px; min-width: 240px; background: var(--cream); border: 1px solid var(--line); padding: 10px 20px; opacity: 0; visibility: hidden; transition: .2s; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop { opacity: 1; visibility: visible; }
+  .drop a { display: block; padding: 8px 0; font-size: 15px; }
+  .drop a:hover { color: var(--orange); }
+
+  .drawer { position: fixed; inset: var(--header-h) 0 0; z-index: 49; background: var(--cream); overflow-y: auto; transform: translateX(-100%); transition: transform .3s ease; }
+  .drawer.open { transform: none; }
+  .drawer-in { padding: 8px var(--gutter) 120px; }
+  .drawer summary, .dr-l { display: flex; justify-content: space-between; list-style: none; cursor: pointer; font-size: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .drawer summary::-webkit-details-marker { display: none; }
+  .drawer summary::after { content: "+"; }
+  .drawer details[open] summary::after { content: "–"; }
+  .dr-sub { padding: 4px 0 14px; }
+  .dr-sub a { display: block; padding: 7px 0; font-size: 15px; color: var(--cocoa); }
+  .dr-t { margin: 12px 0 2px; font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; color: var(--copper); }
+  .dr-all { text-decoration: underline; }
+
+  @media (max-width: 1180px) { .hd-nav { gap: 18px; font-size: 14px; } }
+  @media (max-width: 960px) {
+    .ann { font-size: 11px; padding: 6px 12px; }
+    .hd-nav { display: none; }
+    .hd-in { grid-template-columns: 44px 1fr auto; gap: 12px; }
+    .hd-logo { order: 1; justify-self: center; }
+    .hd-burger { order: 0; }
+    .hd-r { display: none; }
+    .hd-buy-m { order: 2; }
+    .hd-logo img { height: 28px; }
+    .hd-burger { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; }
+    .hd-burger span { display: block; width: 22px; height: 1.5px; background: var(--espresso); transition: transform .3s; }
+    .hd-burger[aria-expanded="true"] span:first-child { transform: translateY(4.25px) rotate(45deg); }
+    .hd-burger[aria-expanded="true"] span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+    .hd-buy-m { display: block; font-size: 14px; padding: 8px 12px 7px; }
+  }
+</style>
+
+<script>
+  const b = document.getElementById("burger"), d = document.getElementById("drawer");
+  b?.addEventListener("click", () => {
+    const open = !d!.classList.contains("open");
+    d!.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+    d!.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+</script>
