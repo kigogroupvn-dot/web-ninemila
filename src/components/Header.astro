@@ -4,7 +4,7 @@ const path = Astro.url.pathname;
 const on = (p: string) => (path.startsWith(p) ? "on" : "");
 const menBia = spTheoId("dau-goi-men-bia")!;
 ---
-<div class="ann">Ninemila - Thương hiệu bán chạy Top 1 ngành hàng Hair Care tại Olive Young.</div>
+<div class="ann"><span class="ann-d">Ninemila - Thương hiệu bán chạy Top 1 ngành hàng Hair Care tại Olive Young.</span><span class="ann-m">Top 1 ngành hàng Hair Care tại Olive Young</span></div>
 <header class="hd" id="hd">
   <div class="hd-in">
     <button class="hd-burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
@@ -81,7 +81,6 @@ const menBia = spTheoId("dau-goi-men-bia")!;
       </div>
     </details>
     <a class="dr-l" href="/tim-san-pham/">Tìm sản phẩm phù hợp</a>
-    <a class="dr-l" href="/lien-he/">Liên hệ</a>
     <a class="dr-l" href="/review/">Review</a>
     <a class="dr-l" href="/tips/">Tips chăm sóc tóc</a>
     <a class="dr-l" href="/hop-tac/">Hợp tác</a>
@@ -89,7 +88,8 @@ const menBia = spTheoId("dau-goi-men-bia")!;
 </div>
 
 <style>
-  .ann { background: var(--choco); color: var(--cream); text-align: center; font-size: 13px; padding: 8px 16px; }
+  .ann { background: var(--choco); color: var(--cream); text-align: center; font-size: 13px; padding: 8px 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ann-m { display: none; }
   .hd { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--line); }
   .hd-in { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); height: calc(var(--header-h) + 12px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 44px; }
   .hd-logo img { height: 40px; width: auto; }
@@ -122,7 +122,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   .drop a { display: block; padding: 8px 0; font-size: 15px; }
   .drop a:hover { color: var(--orange); }
 
-  .drawer { position: fixed; inset: var(--header-h) 0 0; z-index: 49; background: var(--cream); overflow-y: auto; transform: translateX(-100%); transition: transform .3s ease; }
+  .drawer { position: fixed; inset: var(--dr-top, var(--header-h)) 0 0; z-index: 49; background: var(--cream); overflow-y: auto; transform: translateX(-100%); transition: transform .3s ease; }
   .drawer.open { transform: none; }
   .drawer-in { padding: 8px var(--gutter) 120px; }
   .drawer summary, .dr-l { display: flex; justify-content: space-between; list-style: none; cursor: pointer; font-size: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
@@ -136,7 +136,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
 
   @media (max-width: 1180px) { .hd-nav { gap: 18px; font-size: 14px; } }
   @media (max-width: 960px) {
-    .ann { font-size: 11px; padding: 6px 12px; }
+    .ann { font-size: 12px; padding: 7px 12px; } .ann-d { display: none; } .ann-m { display: inline; }
     .hd-nav { display: none; }
     .hd-in { grid-template-columns: 44px 1fr auto; gap: 12px; }
     .hd-logo { order: 1; justify-self: center; }
@@ -156,6 +156,8 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   const b = document.getElementById("burger"), d = document.getElementById("drawer");
   b?.addEventListener("click", () => {
     const open = !d!.classList.contains("open");
+    // menu bắt đầu ngay dưới thanh header (tính cả dòng thông báo nếu đang hiện)
+    if (open) d!.style.setProperty("--dr-top", `${Math.max(0, document.getElementById("hd")!.getBoundingClientRect().bottom)}px`);
     d!.classList.toggle("open", open);
     b.setAttribute("aria-expanded", String(open));
     d!.setAttribute("aria-hidden", String(!open));
