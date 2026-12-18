@@ -287,7 +287,7 @@
     if (t) return Promise.resolve(t);
     return new Promise((ok, huy) => {
       const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Máy không lưu lại: đóng tab là phải nhập lại.</p>
-        <label>Mật khẩu</label><input type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label>Mật khẩu</label><input type="text" class="sua-mk" name="ma-sua-web" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
         <label style="font-weight:400;cursor:pointer"><input type="checkbox" data-hien> Hiện mật khẩu</label>
         <p style="font-size:13px">Nếu gõ không ra chữ: tắt bộ gõ tiếng Việt (Unikey/EVKey chuyển sang E) rồi gõ lại.</p>
         <p class="loi" hidden></p><div class="nut"><button data-d>Hủy</button><button class="chinh" data-ok>Mở khóa</button></div>`);
@@ -300,7 +300,7 @@
           md.remove(); ok(t);
         } catch (e) { loi.textContent = e.message; loi.hidden = false; $("[data-ok]", md).disabled = false; }
       };
-      $("[data-hien]", md).onchange = (e) => { i.type = e.target.checked ? "text" : "password"; i.focus(); };
+      $("[data-hien]", md).onchange = (e) => { i.classList.toggle("sua-mk", !e.target.checked); i.focus(); };
       $("[data-ok]", md).onclick = thu; i.onkeydown = (e) => e.key === "Enter" && thu();
       $("[data-d]", md).onclick = () => { md.remove(); huy(new Error("huy")); };
       $(".x", md).onclick = $("[data-d]", md).onclick;
