@@ -121,8 +121,8 @@ const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "
   .nums span { font-size: 15px; color: rgba(254, 249, 245, .78); }
   @media (max-width: 760px) { .nums-in { grid-template-columns: 1fr 1fr; gap: 32px 12px; } }
 
-  .focus { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream-2); }
-  .focus-img { position: relative; min-height: 640px; }
+  .focus { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--cream-2); }
+  .focus-img { position: relative; aspect-ratio: 7 / 8; }
   .focus-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .focus-txt { align-self: center; padding: 72px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 72px 72px; }
   .focus-txt > p:not(.cap) { margin: 18px 0 24px; color: var(--cocoa); }
@@ -132,7 +132,7 @@ const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "
   .focus-sp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .focus-sp img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; }
   .focus-sp span { font-size: 13px; line-height: 1.35; display: block; }
-  @media (max-width: 900px) { .focus { grid-template-columns: 1fr; } .focus-img { min-height: 0; aspect-ratio: 1; } .focus-txt { padding: 40px var(--gutter) 56px; } .focus-sp { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .focus { grid-template-columns: 1fr; } .focus-img { aspect-ratio: 7 / 8; } .focus-txt { padding: 40px var(--gutter) 56px; } .focus-sp { grid-template-columns: 1fr 1fr; } }
 
   .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .ph img { width: 100%; aspect-ratio: 1.2; object-fit: cover; margin-bottom: 18px; }

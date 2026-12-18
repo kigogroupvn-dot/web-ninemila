@@ -54,10 +54,10 @@ import { fp } from "../lib/data";
   @media (max-width: 760px) { .stat-in { grid-template-columns: 1fr 1fr; gap: 28px 12px; } }
   .vd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; }
   @media (max-width: 960px) { .vd { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; } }
-  .moi { display: grid; grid-template-columns: 5fr 7fr; }
-  .moi-img { position: relative; min-height: 720px; }
+  .moi { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
+  .moi-img { position: relative; aspect-ratio: 4 / 5; }
   .moi-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .moi-txt { align-self: center; padding: 64px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 64px 64px; }
   .moi-txt p { color: var(--cocoa); margin: 18px 0 28px; }
-  @media (max-width: 860px) { .moi { grid-template-columns: 1fr; } .moi-img { min-height: 0; aspect-ratio: 4 / 5; } .moi-txt { padding: 40px var(--gutter) 56px; } .moi-txt .btn { width: 100%; } }
+  @media (max-width: 860px) { .moi { grid-template-columns: 1fr; } .moi-img { aspect-ratio: 4 / 5; } .moi-txt { padding: 40px var(--gutter) 56px; } .moi-txt .btn { width: 100%; } }
 </style>
