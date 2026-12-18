@@ -289,7 +289,6 @@
       const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Máy không lưu lại: đóng tab là phải nhập lại.</p>
         <label>Mật khẩu</label><input type="text" class="sua-mk" name="ma-sua-web" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
         <label style="font-weight:400;cursor:pointer"><input type="checkbox" data-hien> Hiện mật khẩu</label>
-        <p style="font-size:13px">Nếu gõ không ra chữ: tắt bộ gõ tiếng Việt (Unikey/EVKey chuyển sang E) rồi gõ lại.</p>
         <p class="loi" hidden></p><div class="nut"><button data-d>Hủy</button><button class="chinh" data-ok>Mở khóa</button></div>`);
       const i = $(".hop > input", md), loi = $(".loi", md);
       const thu = async () => {
