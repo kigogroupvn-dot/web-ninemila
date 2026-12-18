@@ -97,7 +97,7 @@
       bao("k1", "Đang lưu…", true);
       await ghiKhoa(tk, await maHoa(tk, $("m1").value), "Cài đặt chìa khóa sửa web");
       ["tk", "m1", "m2"].forEach((i) => ($(i).value = ""));
-      bao("k1", "Đã cài xong ✓ Team mở web với ?sua ở cuối link, nhập mật khẩu chung là sửa được.", true);
+      bao("k1", "Đã cài xong ✓ Team vào link web thêm /admin ở cuối, nhập mật khẩu chung là sửa được.", true);
     } catch (e) { bao("k1", e.message); }
     $("b1").disabled = false;
   };

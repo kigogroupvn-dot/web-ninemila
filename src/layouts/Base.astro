@@ -34,12 +34,12 @@ const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Na
     <meta name="sua-ver" content={String(SUA.ver)} />
     <meta name="sua-base" content={BASE} />
     <script is:inline>
-      // ?sua: mở chế độ sửa nội dung (public/sua/sua.js)
+      // ?admin (vào từ /admin): mở chế độ sửa nội dung (public/sua/sua.js)
       (function () {
         var q = new URLSearchParams(location.search);
-        if (!q.has("sua")) return;
+        if (!q.has("admin")) return;
         var d = document.documentElement, b = document.querySelector('meta[name="sua-base"]').content;
-        d.dataset.sua = q.get("sua") || "1";
+        d.dataset.sua = q.get("admin") || "1";
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = b + "/sua/sua.css?v=" + Date.now(); document.head.appendChild(l);
         var s = document.createElement("script"); s.src = b + "/sua/sua.js?v=" + Date.now(); s.defer = true; document.head.appendChild(s);
       })();

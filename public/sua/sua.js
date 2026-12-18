@@ -1,4 +1,4 @@
-/* Chế độ sửa nội dung web Ninemila — mở web với ?sua
+/* Chế độ sửa nội dung web Ninemila — vào từ /admin (trang thêm ?admin)
  * - Bấm vào chữ để sửa tại chỗ, bấm "Đổi ảnh" để thay và cắt ảnh đúng khung.
  * - Bản nháp giữ trong trình duyệt (đi qua trang khác vẫn còn); "Lưu lên web" ghi src/data/sua.json + ảnh lên GitHub,
  *   GitHub Actions dựng lại web trong 1–2 phút.
@@ -113,7 +113,7 @@
     const href = a.getAttribute("href"); if (!href || href.startsWith("#")) return;
     const u = new URL(href, location.href);
     const noiBo = u.origin === location.origin;
-    if (noiBo) u.searchParams.set("sua", "1");
+    if (noiBo) u.searchParams.set("admin", "");
     bub.innerHTML = `${noiBo ? "Sang trang này" : "Link ngoài"}<a href="${u.href}" ${noiBo ? "" : 'target="_blank" rel="noopener"'}>Mở →</a>`;
     Object.assign(bub.style, { display: "block", left: Math.min(ev.clientX, innerWidth - 220) + "px", top: ev.clientY + 14 + "px", transform: "none" });
   }
@@ -218,7 +218,7 @@
   });
   function thoat() {
     if (dem() && !confirm("Bản nháp chưa lưu lên web vẫn được giữ trong trình duyệt này. Thoát chế độ sửa?")) return;
-    const u = new URL(location.href); u.searchParams.delete("sua"); location.href = u.href;
+    const u = new URL(location.href); u.searchParams.delete("admin"); location.href = u.href;
   }
   function hopDaSua() {
     const ks = [...Object.keys(nhap.chu), ...Object.keys(nhap.anh), ...Object.keys(nhap.sp).map((id) => "sp:" + id)];
@@ -262,7 +262,7 @@
   }
   function hopDienThoai() {
     ghi(K_NHAP, nhap);
-    const u = new URL(location.href); u.searchParams.set("sua", "xem");
+    const u = new URL(location.href); u.searchParams.set("admin", "xem");
     hop(`<h3>Xem trên điện thoại</h3><p>Bản nháp hiện tại trên màn hình điện thoại (chỉ xem).</p><iframe class="sua-dt" src="${u.href}"></iframe>`, true);
   }
 
@@ -270,7 +270,7 @@
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function moKhoa(mk) {
     const r = await fetch(API + "/contents/public/sua/khoa.json?ref=main", { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (r.status === 404) throw new Error("Chưa cài đặt mật khẩu. Mở trang cài đặt: " + location.origin + BASE + "/sua/cai-dat.html");
+    if (r.status === 404) throw new Error("Chưa cài đặt mật khẩu. Người quản lý mở trang: " + location.origin + BASE + "/admin/cai-dat");
     if (!r.ok) throw new Error("Không đọc được khóa (" + r.status + ")");
     const k = await r.json();
     const goc = await crypto.subtle.importKey("raw", new TextEncoder().encode(mk), "PBKDF2", false, ["deriveKey"]);
