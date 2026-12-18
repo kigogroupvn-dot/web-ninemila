@@ -52,6 +52,8 @@
   }
   capNhat();
   if (daLuu && daLuu.ver > VER) thongBao("Web đang cập nhật bản bạn vừa lưu (1–2 phút). Bạn vẫn sửa tiếp được.");
+  // hỏi mật khẩu ngay khi vào; bấm Hủy thì về web thường
+  setTimeout(() => layToken().catch(() => { const u = new URL(location.href); u.searchParams.delete("admin"); location.replace(u.href); }), 0);
 
   function thongBao(t, ms = 5000) {
     const b = el("div", { class: "sua-bub" }, t);
@@ -282,7 +284,7 @@
     const t = sessionStorage.getItem(K_TOKEN) || localStorage.getItem(K_TOKEN);
     if (t) return Promise.resolve(t);
     return new Promise((ok, huy) => {
-      const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Chỉ cần nhập một lần trên máy này.</p>
+      const md = hop(`<h3>Nhập mật khẩu sửa web</h3><p>Mật khẩu chung của team. Máy này sẽ nhớ cho những lần sau.</p>
         <label>Mật khẩu</label><input type="password" autocomplete="current-password">
         <label style="font-weight:400"><input type="checkbox" checked> Nhớ trên máy này</label>
         <p class="loi" hidden></p><div class="nut"><button data-d>Hủy</button><button class="chinh" data-ok>Mở khóa</button></div>`);
