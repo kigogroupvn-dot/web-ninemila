@@ -301,7 +301,7 @@
         } catch (e) { loi.textContent = e.message; loi.hidden = false; $("[data-ok]", md).disabled = false; }
       };
       $("[data-hien]", md).onchange = (e) => { i.classList.toggle("sua-mk", !e.target.checked); i.focus(); };
-      $("[data-ok]", md).onclick = thu; i.onkeydown = (e) => e.key === "Enter" && thu();
+      $("[data-ok]", md).onclick = thu; i.onkeydown = (e) => { if (e.key === "Enter") thu(); };
       $("[data-d]", md).onclick = () => { md.remove(); huy(new Error("huy")); };
       $(".x", md).onclick = $("[data-d]", md).onclick;
       setTimeout(() => i.focus(), 50);
