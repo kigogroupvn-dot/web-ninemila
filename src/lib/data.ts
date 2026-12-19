@@ -16,6 +16,9 @@ export const BC = bangChung;
 export const anhSp = (sp: SanPham, n = 1) => `/img/san/${sp.id}-${n}.webp`;
 export const galSp = (sp: SanPham) => Array.from({ length: sp.soAnh }, (_, i) => anhSp(sp, i + 1));
 
+/** 560000 -> "560.000đ" */
+export const vnd = (n?: number) => (n ? n.toLocaleString("vi-VN") + "đ" : "");
+
 export const spTheoId = (id: string) => SP.find((s) => s.id === id);
 export const spTheoBuoc = (buoc: string) => SP.filter((s) => s.buoc === buoc);
 /** Sản phẩm theo tình trạng: các sản phẩm xếp sẵn trong danh-muc.json (tinhTrang[].sp) đứng trước, theo đúng thứ tự đó. */

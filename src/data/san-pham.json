@@ -154,6 +154,10 @@
           "dap": "Bạn có thể tẩy tế bào chết da đầu 1–2 lần mỗi tuần, gội bằng dầu gội men bia, sau đó dùng serum da đầu để nuôi dưỡng nang tóc và kem xả ủ tóc cho thân tóc."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -305,6 +309,10 @@
           "dap": "Theo Ninemila Hàn Quốc, phụ nữ mang thai có thể sử dụng. Sản phẩm có mặt tại nhiều trung tâm chăm sóc sau sinh ở Hàn Quốc."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 499000,
+      "moBan": 419000
     }
   },
   {
@@ -420,6 +428,10 @@
           "dap": "Sản phẩm đã thử nghiệm kích ứng da trên 32 người tại Skinmed Clinical Trial Center với chỉ số phản ứng da trung bình 0,00."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 379000,
+      "moBan": 319000
     }
   },
   {
@@ -520,6 +532,10 @@
           "dap": "Được. Công thức mỏng nhẹ, thấm nhanh nên không làm tóc nặng hay xẹp."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 349000,
+      "moBan": 319000
     }
   },
   {
@@ -635,6 +651,10 @@
           "dap": "Dùng được cả hai. Thoa trên tóc ẩm trước khi sấy để bảo vệ tóc khỏi nhiệt, hoặc thoa trên tóc khô để tăng độ bóng."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 479000,
+      "moBan": 419000
     }
   },
   {
@@ -717,6 +737,10 @@
         "tay-te-bao-chet-men-bia"
       ],
       "hoiDap": []
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -800,6 +824,10 @@
         "dau-hat-duong-toc"
       ],
       "hoiDap": []
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -898,6 +926,10 @@
           "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -994,6 +1026,10 @@
           "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -1074,6 +1110,10 @@
       ],
       "routine": [],
       "hoiDap": []
+    },
+    "gia": {
+      "niemYet": 329000,
+      "moBan": 319000
     }
   },
   {
@@ -1168,6 +1208,10 @@
           "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   },
   {
@@ -1262,6 +1306,10 @@
           "dap": "Các sản phẩm Pure Hinoki đã thử nghiệm kích ứng da trên người tại Skinmed Clinical Trial Center và được chứng nhận thuần chay, phù hợp dùng cho cả gia đình. Nếu có kích ứng, hãy ngưng sử dụng."
         }
       ]
+    },
+    "gia": {
+      "niemYet": 589000,
+      "moBan": 560000
     }
   }
 ]

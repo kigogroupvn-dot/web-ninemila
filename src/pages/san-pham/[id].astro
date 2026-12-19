@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import ProofCard from "../../components/ProofCard.astro";
 import DocViewer from "../../components/DocViewer.astro";
-import { SP, spTheoId, bcTheoSp, linkMua, galSp, anhSp, fp, type SanPham } from "../../lib/data";
+import { SP, spTheoId, bcTheoSp, linkMua, galSp, anhSp, fp, vnd, type SanPham } from "../../lib/data";
 
 export function getStaticPaths() {
   return SP.map((sp) => ({ params: { id: sp.id }, props: { sp } }));
@@ -33,6 +33,13 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
         <p class="pd-en">{sp.tenEn}</p>
         <p class="pd-desc">{sp.moTa}</p>
         {sp.chuThich && <p class="pd-fn">{sp.chuThich}</p>}
+        {sp.gia && (
+          <div class="pd-gia">
+            <p class="pd-gia-l">Ưu đãi mở bán</p>
+            <div class="pd-gia-r"><b>{vnd(sp.gia.moBan)}</b><span>Giá niêm yết <s>{vnd(sp.gia.niemYet)}</s></span></div>
+          </div>
+        )}
+        {sp.gia && <p class="pd-gia-n">Giá ưu đãi trên TikTok Shop và Shopee có thể thay đổi theo chương trình.</p>}
         <div class="pd-khong">{sp.khong.map((k) => <span>{k}</span>)}</div>
         {sp.mau && <div class="pd-row"><h4>Màu</h4><p>{sp.mau.join(", ")}</p></div>}
         <div class="pd-row"><h4>Thích hợp với</h4><p>{sp.thichHop}</p></div>
@@ -152,7 +159,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
 
   <div class="stick" id="stick">
     <img src={anh[0]} alt="" />
-    <span><b>{sp.ten}</b><small>{sp.dungTich}</small></span>
+    <span><b>{sp.ten}</b><small>{sp.gia ? vnd(sp.gia.moBan) : sp.dungTich}</small></span>
     <button class="btn btn-buy" data-mua data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
   </div>
   <DocViewer />
@@ -191,6 +198,14 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
   .pd-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .pd-row h4 { font-family: var(--f-body); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
   .pd-row p { font-size: 15px; color: var(--cocoa); }
+  .pd-gia { margin-top: 22px; background: var(--choco); color: var(--cream); padding: 16px 20px; }
+  .pd-gia-l { font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: #F0C79C; }
+  .pd-gia-r { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; }
+  .pd-gia-r b { font-size: 32px; font-weight: 600; line-height: 1.25; }
+  .pd-gia-r span { font-size: 14px; color: rgba(254, 249, 245, .75); }
+  .pd-gia-r s { color: rgba(254, 249, 245, .6); }
+  .pd-gia-n { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .pd-gia-n + .pd-khong { margin-top: 20px; }
   .pd-buy { display: grid; gap: 10px; margin-top: 28px; }
   .pd-buy .btn { width: 100%; padding-top: 17px; padding-bottom: 16px; }
   @media (max-width: 900px) {
@@ -261,7 +276,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
     .stick img { width: 44px; height: 44px; object-fit: cover; }
     .stick span { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
     .stick b { font-weight: 500; font-size: 14px; }
-    .stick small { font-size: 12px; color: var(--muted); }
+    .stick small { font-size: 14px; font-weight: 600; color: var(--espresso); }
     .stick .btn { min-width: 0; gap: 12px; padding: 12px 14px 11px; font-size: 16px; }
   }
 </style>
