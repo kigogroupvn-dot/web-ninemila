@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SP, anhSp, linkMua, DM } from "../lib/data";
-const spMin = Object.fromEntries(SP.map((s) => [s.id, { ten: `${s.ten}${s.dungTich ? " " + s.dungTich : ""}`, cd: s.congDung, anh: anhSp(s), tt: linkMua("tiktok", s), sh: linkMua("shopee", s) }]));
+import { SP, anhSp, linkMua, DM, datQuaTinNhan } from "../lib/data";
+const spMin = Object.fromEntries(SP.map((s) => [s.id, { ten: `${s.ten}${s.dungTich ? " " + s.dungTich : ""}`, cd: s.congDung, anh: anhSp(s), tt: linkMua("tiktok", s), sh: linkMua("shopee", s), lh: datQuaTinNhan(s) }]));
 const cau = [
   { id: "vande", hoi: "Điều bạn lo lắng nhất về mái tóc là gì?", chon: DM.tinhTrang.map((t) => [t.id, t.ten]) },
   { id: "dadau", hoi: "Da đầu của bạn thường như thế nào?", chon: [["dau", "Nhanh bết, nhiều dầu"], ["thuong", "Bình thường"], ["kho", "Khô, dễ căng ngứa"]] },
@@ -90,7 +90,7 @@ const cau = [
     document.getElementById("kq-d").textContent = d;
     document.getElementById("kq-ds").innerHTML = ds.map(([id, vt], i) => {
       const s = SP[id];
-      return `<div class="kq"><a href="/san-pham/${id}/"><img src="${s.anh}" alt=""></a><div><p class="kq-b">Bước ${i + 1}: ${vt}</p><a href="/san-pham/${id}/" class="kq-n">${s.ten}</a><p class="kq-c">${s.cd}</p><button class="kq-m" data-mua data-ten="${s.ten}" data-tt="${s.tt}" data-sh="${s.sh}">Mua ngay</button></div></div>`;
+      return `<div class="kq"><a href="/san-pham/${id}/"><img src="${s.anh}" alt=""></a><div><p class="kq-b">Bước ${i + 1}: ${vt}</p><a href="/san-pham/${id}/" class="kq-n">${s.ten}</a><p class="kq-c">${s.cd}</p><button class="kq-m" data-mua ${s.lh ? 'data-lh="1"' : ""} data-ten="${s.ten}" data-tt="${s.tt}" data-sh="${s.sh}">Mua ngay</button></div></div>`;
     }).join("");
     document.getElementById("qz-q").hidden = true;
     document.querySelector(".qz-bar").hidden = true;

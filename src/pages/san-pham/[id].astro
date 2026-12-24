@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import ProofCard from "../../components/ProofCard.astro";
 import DocViewer from "../../components/DocViewer.astro";
-import { SP, spTheoId, bcTheoSp, linkMua, galSp, anhSp, fp, vnd, type SanPham } from "../../lib/data";
+import { SP, spTheoId, bcTheoSp, linkMua, galSp, anhSp, fp, vnd, datQuaTinNhan, linkZalo, linkFanpage, type SanPham } from "../../lib/data";
 
 export function getStaticPaths() {
   return SP.map((sp) => ({ params: { id: sp.id }, props: { sp } }));
@@ -45,10 +45,17 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
         <div class="pd-row"><h4>Thích hợp với</h4><p>{sp.thichHop}</p></div>
         <div class="pd-row"><h4>Thành phần chính</h4><p>{sp.thanhPhanNgan}</p></div>
         {sp.huong && <div class="pd-row"><h4>Mùi hương</h4><p>{sp.huong}</p></div>}
+        {datQuaTinNhan(sp) ? (
+        <div class="pd-buy">
+          <a class="btn btn-tiktok" href={linkZalo()} target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a>
+          <a class="btn btn-buy" href={linkFanpage()} target="_blank" rel="noopener">Nhắn Fanpage đặt hàng</a>
+        </div>
+        ) : (
         <div class="pd-buy">
           <a class="btn btn-tiktok" href={tt || "#"} target="_blank" rel="noopener" data-mua={tt ? undefined : ""} data-ten={sp.ten}>Mua trên TikTok Shop</a>
           <a class="btn btn-buy" href={sh || "#"} target="_blank" rel="noopener" data-mua={sh ? undefined : ""} data-ten={sp.ten}>Mua trên Shopee</a>
         </div>
+        )}
       </div>
     </div>
   </section>
@@ -160,7 +167,7 @@ const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
   <div class="stick" id="stick">
     <img src={anh[0]} alt="" />
     <span><b>{sp.ten}</b><small>{sp.gia ? vnd(sp.gia.moBan) : sp.dungTich}</small></span>
-    <button class="btn btn-buy" data-mua data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
+    <button class="btn btn-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
   </div>
   <DocViewer />
 </Base>

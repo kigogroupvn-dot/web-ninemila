@@ -1,5 +1,5 @@
 ---
-import { anhSp, urlSp, linkMua, vnd, type SanPham } from "../lib/data";
+import { anhSp, urlSp, linkMua, vnd, datQuaTinNhan, type SanPham } from "../lib/data";
 interface Props { sp: SanPham; }
 const { sp } = Astro.props;
 ---
@@ -12,7 +12,7 @@ const { sp } = Astro.props;
   <a href={urlSp(sp)} class="pc2-n">{sp.ten}{sp.dungTich && ` ${sp.dungTich}`}</a>
   <p class="pc2-b">{sp.congDung}</p>
   {sp.gia && <p class="pc2-gia"><b>{vnd(sp.gia.moBan)}</b> <s>{vnd(sp.gia.niemYet)}</s></p>}
-  <button class="pc2-buy" data-mua data-ten={sp.ten} data-tt={linkMua("tiktok", sp)} data-sh={linkMua("shopee", sp)}>Mua ngay</button>
+  <button class="pc2-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={linkMua("tiktok", sp)} data-sh={linkMua("shopee", sp)}>Mua ngay</button>
 </article>
 
 <style>

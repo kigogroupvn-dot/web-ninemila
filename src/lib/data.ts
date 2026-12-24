@@ -31,6 +31,11 @@ export const spTheoTinhTrang = (tt: string) => {
 export const buocTheoId = (id: string) => DM.buoc.find((b) => b.id === id);
 export const bcTheoSp = (id: string) => BC["tai-lieu"].filter((t) => t.sanPham.includes(id));
 
+/** Sản phẩm chưa có VAT: chưa lên sàn, nút Mua dẫn về Zalo / fanpage (san-pham.json: "kenhMua": "lien-he"). */
+export const datQuaTinNhan = (sp?: SanPham) => (sp as any)?.kenhMua === "lien-he";
+export const linkZalo = () => (SITE.zalo ? `https://zalo.me/${SITE.zalo}` : "");
+export const linkFanpage = () => SITE.mangXaHoi.facebook || "";
+
 /** Link mua: link riêng của sản phẩm, không có thì về gian hàng chung, chưa có thì rỗng. */
 export function linkMua(kenh: "tiktok" | "shopee", sp?: SanPham) {
   return ((sp && SUA.sp[sp.id]?.[kenh]) || sp?.link?.[kenh] || SITE.shop[kenh] || "") as string;

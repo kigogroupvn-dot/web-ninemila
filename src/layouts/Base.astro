@@ -71,7 +71,15 @@ const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Na
         <button class="buy-x" data-dong aria-label="Đóng">×</button>
         <h3 id="buy-t">Mua hàng chính hãng</h3>
         <p class="small muted" id="buy-sp"></p>
-        <div class="buy-btns">
+        <div class="buy-btns" id="buy-lh" hidden>
+          <a class="buy-opt" href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">
+            <b>Zalo</b><span>Nhắn tin đặt hàng</span>
+          </a>
+          <a class="buy-opt" href={SITE.mangXaHoi.facebook} target="_blank" rel="noopener">
+            <b>Fanpage</b><span>Ninemila Việt Nam</span>
+          </a>
+        </div>
+        <div class="buy-btns" id="buy-san">
           <a class="buy-opt" id="buy-tt" target="_blank" rel="noopener">
             <b>TikTok Shop</b><span>@ninemila.vietnam</span>
           </a>
@@ -92,10 +100,13 @@ const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Na
         const b = e.target.closest("[data-mua]");
         if (b) {
           e.preventDefault();
+          // sản phẩm chưa lên sàn (data-lh): chỉ đặt qua Zalo / fanpage
+          const lh = !!b.dataset.lh;
+          document.getElementById("buy-lh").hidden = !lh; document.getElementById("buy-san").hidden = lh;
           const a = b.dataset.tt || shop.tiktok, c = b.dataset.sh || shop.shopee;
           tt.href = a || "#"; sh.href = c || "#";
           ten.textContent = b.dataset.ten || "";
-          miss.hidden = !!(a && c);
+          miss.hidden = lh || !!(a && c);
           box.hidden = false;
           document.body.style.overflow = "hidden";
           return;

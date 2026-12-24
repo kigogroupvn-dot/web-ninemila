@@ -930,7 +930,8 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
-    }
+    },
+    "kenhMua": "lien-he"
   },
   {
     "id": "hinoki-dau-xa",
@@ -1030,7 +1031,8 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
-    }
+    },
+    "kenhMua": "lien-he"
   },
   {
     "id": "phu-bac-bubble-easy",
@@ -1114,7 +1116,8 @@
     "gia": {
       "niemYet": 329000,
       "moBan": 319000
-    }
+    },
+    "kenhMua": "lien-he"
   },
   {
     "id": "hinoki-sua-tam",
@@ -1212,7 +1215,8 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
-    }
+    },
+    "kenhMua": "lien-he"
   },
   {
     "id": "hinoki-duong-the",
@@ -1310,6 +1314,7 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
-    }
+    },
+    "kenhMua": "lien-he"
   }
 ]
