@@ -8,8 +8,11 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: (typeof TIPS)[number] };
 const sp = t.sanPham.map((id) => spTheoId(id)).filter(Boolean) as SanPham[];
 const khac = TIPS.filter((x) => x.slug !== t.slug).slice(0, 3);
+const GOC = (import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn") + (import.meta.env.PUBLIC_BASE || "");
+const ngayIso = (() => { const m = String(t.ngay).match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/); if (!m) return undefined; const y = m[3].length === 2 ? "20" + m[3] : m[3]; return `${y}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; })();
+const ldBai = { "@type": "Article", headline: t.tieuDe, description: t.tomTat, image: GOC + t.anh, ...(ngayIso ? { datePublished: ngayIso } : {}), author: { "@type": "Organization", name: "Ninemila Việt Nam" }, publisher: { "@type": "Organization", name: "Ninemila Việt Nam" }, mainEntityOfPage: `${GOC}/tips/${t.slug}/` };
 ---
-<Base title={t.tieuDe} description={t.tomTat} image={t.anh}>
+<Base title={t.tieuDe} description={t.tomTat} image={t.anh} ld={[ldBai]}>
   <article class="bv">
     <div class="wrap-n">
       <p class="crumb"><a href="/">Trang chủ</a> / <a href="/tips/">Tips chăm sóc tóc</a></p>

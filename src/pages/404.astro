@@ -1,0 +1,57 @@
+---
+// Trang "Không tìm thấy": khách gõ sai link. Gợi ý trang gần đúng nhất theo đường dẫn khách gõ.
+import Base from "../layouts/Base.astro";
+import { SP, TIPS } from "../lib/data";
+const ds = [
+  ["/", "Trang chủ"], ["/san-pham/", "Tất cả sản phẩm"], ["/ve-ninemila/", "Về Ninemila"], ["/ve-ninemila/kiem-nghiem/", "Kiểm nghiệm và sáng chế"],
+  ["/review/", "Review"], ["/tips/", "Tips chăm sóc tóc"], ["/hop-tac/", "Hợp tác"], ["/tim-san-pham/", "Tìm sản phẩm phù hợp"], ["/lien-he/", "Liên hệ"],
+  ["/chinh-sach-bao-mat/", "Chính sách bảo mật"], ["/dieu-khoan-su-dung/", "Điều khoản sử dụng"],
+  ...SP.map((s) => [`/san-pham/${s.id}/`, s.ten]),
+  ...TIPS.map((t) => [`/tips/${t.slug}/`, t.tieuDe]),
+];
+const BASE = import.meta.env.PUBLIC_BASE || "";
+---
+<Base title="Không tìm thấy trang">
+  <section class="nf">
+    <div class="wrap nf-in">
+      <p class="nf-so">404</p>
+      <h1 class="tt tt-c">Không tìm thấy <b>trang bạn cần</b></h1>
+      <p class="lead">Đường dẫn có thể bị gõ thiếu hoặc trang đã được đổi địa chỉ.</p>
+      <p class="nf-goi" id="nf-goi" hidden>Có phải bạn muốn xem: <a id="nf-a" href="/"></a></p>
+      <div class="nf-btn">
+        <a href="/" class="btn btn-buy">Về trang chủ</a>
+        <a href="/san-pham/" class="btn btn-line">Xem sản phẩm</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ ds, BASE }}>
+  // so đường dẫn khách gõ với các trang có thật (khoảng cách chỉnh sửa), gợi ý trang gần nhất
+  const kc = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  let p = decodeURIComponent(location.pathname);
+  if (BASE && p.startsWith(BASE)) p = p.slice(BASE.length);
+  p = ("/" + p.replace(/^\/+|\/+$/g, "") + "/").replace("//", "/");
+  let tot = null;
+  for (const [u, t] of ds) { const d = kc(p, u); if (!tot || d < tot.d) tot = { u, t, d }; }
+  if (tot && tot.u !== "/" && tot.d <= Math.max(3, Math.round(p.length * 0.3))) {
+    const a = document.getElementById("nf-a"); a.href = BASE + tot.u; a.textContent = tot.t;
+    document.getElementById("nf-goi").hidden = false;
+  }
+</script>
+
+<style>
+  .nf { padding: 90px 0 110px; background: var(--cream-2); text-align: center; }
+  .nf-in { max-width: calc(720px + var(--gutter) * 2); }
+  .nf-so { font-family: var(--f-cond); font-weight: 700; font-size: clamp(80px, 12vw, 140px); line-height: 1; color: var(--orange); margin-bottom: 10px; }
+  .nf .lead { margin: 16px auto 0; }
+  .nf-goi { margin-top: 22px; font-size: 17px; }
+  .nf-goi a { color: var(--orange); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .nf-btn { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+</style>

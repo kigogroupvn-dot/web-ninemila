@@ -41,6 +41,7 @@ import { DM, SITE } from "../lib/data";
     </div>
     <div class="ft-bot">
       <span>© {new Date().getFullYear()} Ninemila Việt Nam. Nhà phân phối chính thức: Kigo Group.</span>
+      <span class="ft-pl"><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></span>
     </div>
   </div>
 </footer>
@@ -56,6 +57,8 @@ import { DM, SITE } from "../lib/data";
   .ft-ct { font-size: 14px; }
   .ft-t { font-family: var(--f-cond); font-weight: 600; font-size: 18px; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
   .ft-bot { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; font-size: 12px; color: rgba(254, 249, 245, .5); }
+  .ft-pl { display: flex; gap: 20px; }
+  .ft-pl a:hover { color: var(--amber); }
   @media (max-width: 900px) {
     .ft { padding: 56px 0 100px; }
     .ft-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }

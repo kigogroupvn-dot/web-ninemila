@@ -4,8 +4,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, SUA } from "../lib/data";
 
-interface Props { title?: string; description?: string; image?: string; }
-const { title, description = SITE.moTa, image = "/img/og.jpg" } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; ld?: object[]; }
+const { title, description = SITE.moTa, image = "/img/og.jpg", ld = [] } = Astro.props;
 // Bản xem thử (GitHub Pages): BASE = thư mục con, NOINDEX = ẩn khỏi Google. Khi gắn tên miền thật: bỏ 2 biến này.
 const ORIGIN = import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn";
 const BASE = import.meta.env.PUBLIC_BASE || "";
@@ -25,6 +25,9 @@ const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Na
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImg} />
     <meta property="og:url" content={ogUrl} />
+    <link rel="canonical" href={ogUrl} />
+    {/* dữ liệu cấu trúc cho Google: thương hiệu (mọi trang) + sản phẩm / bài viết (trang tương ứng) */}
+    <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: "Ninemila Việt Nam", url: ORIGIN + BASE + "/", logo: ORIGIN + BASE + "/apple-touch-icon.png", email: SITE.email, telephone: "+84" + SITE.hotline.replace(/^0/, ""), sameAs: [SITE.mangXaHoi.facebook, SITE.mangXaHoi.tiktok].filter(Boolean), parentOrganization: { "@type": "Organization", name: SITE.congTy, taxID: SITE.mst, address: SITE.diaChi } }, ...ld.map((x) => ({ "@context": "https://schema.org", ...x }))])} />
     <meta property="og:site_name" content="Ninemila Việt Nam" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />

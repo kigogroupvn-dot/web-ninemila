@@ -1,0 +1,49 @@
+---
+// Khung chung cho trang pháp lý (chính sách bảo mật, điều khoản). Nội dung: src/data/phap-ly/*.json
+// Mỗi mục: { "h": "tiêu đề", "noiDung": ["đoạn văn", "- gạch đầu dòng", ...] }
+import Base from "../layouts/Base.astro";
+interface Props { tieuDe: string; moTa: string; capNhat: string; moDau: string[]; muc: { h: string; noiDung: string[] }[]; }
+const { tieuDe, moTa, capNhat, moDau, muc } = Astro.props;
+const khoi = (ds: string[]) => {
+  const out: { ul?: string[]; p?: string }[] = [];
+  for (const d of ds) {
+    if (d.startsWith("- ")) { const last = out[out.length - 1]; if (last?.ul) last.ul.push(d.slice(2)); else out.push({ ul: [d.slice(2)] }); }
+    else out.push({ p: d });
+  }
+  return out;
+};
+---
+<Base title={tieuDe} description={moTa}>
+  <section class="pl-hero">
+    <div class="wrap pl-in">
+      <p class="crumb"><a href="/">Trang chủ</a> / {tieuDe}</p>
+      <h1 class="pl-t">{tieuDe}</h1>
+      <p class="pl-d">Ngày cập nhật gần nhất: {capNhat}</p>
+    </div>
+  </section>
+  <section class="pl-sec">
+    <div class="wrap pl-in pl-body">
+      {moDau.map((p) => <p>{p}</p>)}
+      {muc.map((m, i) => (
+        <>
+          <h2>{i + 1}. {m.h}</h2>
+          {khoi(m.noiDung).map((k) => (k.ul ? <ul>{k.ul.map((li) => <li>{li}</li>)}</ul> : <p>{k.p}</p>))}
+        </>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pl-sec { padding: 40px 0 90px; }
+  .pl-hero { background: var(--cream-2); padding: 40px 0 44px; }
+  .pl-in { max-width: calc(820px + var(--gutter) * 2); }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+  .pl-t { font-family: var(--f-title); font-size: clamp(30px, 4vw, 46px); line-height: 1.15; }
+  .pl-d { margin-top: 10px; color: var(--muted); font-size: 14px; }
+  .pl-body { color: var(--cocoa); font-size: 16px; line-height: 1.75; }
+  .pl-body h2 { font-family: var(--f-body); font-weight: 600; font-size: 19px; color: var(--espresso); margin: 34px 0 10px; }
+  .pl-body p { margin: 0 0 12px; }
+  .pl-body ul { margin: 0 0 14px; padding-left: 22px; }
+  .pl-body li { margin-bottom: 4px; }
+</style>
