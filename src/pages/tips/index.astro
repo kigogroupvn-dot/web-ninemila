@@ -20,7 +20,7 @@ const chuDe = [...new Set(TIPS.map((t) => t.chuDe))];
   <section class="section">
     <div class="wrap">
       <a href={`/tips/${dau.slug}/`} class="tp-big" data-chude={dau.chuDe}>
-        <img src={dau.anh} class="fp" style={fp(dau.anh, 1.5, 1.33)} alt="" />
+        <img src={dau.anh} class="fp" style={fp(dau.anh, 1.5, 1.33)} alt={dau.tieuDe} />
         <div>
           <p class="tp-d">{dau.chuDe} | {dau.ngay}</p>
           <h2>{dau.tieuDe}</h2>
@@ -31,7 +31,7 @@ const chuDe = [...new Set(TIPS.map((t) => t.chuDe))];
       <div class="grid g-3 tp-grid">
         {con.map((b) => (
           <a href={`/tips/${b.slug}/`} class="tp" data-chude={b.chuDe}>
-            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt="" loading="lazy" />
+            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt={b.tieuDe} loading="lazy" />
             <p class="tp-d">{b.chuDe} | {b.ngay}</p>
             <h3>{b.tieuDe}</h3>
             <p class="tp-t">{b.tomTat}</p>

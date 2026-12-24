@@ -74,9 +74,10 @@ export const fp = (src: string, Bd: number, Bm: number, txd = 0.5) => `--pd:${op
 
 import tips from "../data/tips.json";
 export const TIPS = tips;
-/** Markdown rất gọn cho bài viết: "## tiêu đề", "- gạch đầu dòng", "**đậm**", đoạn cách nhau 1 dòng trống. */
+/** Markdown rất gọn cho bài viết: "## tiêu đề", "- gạch đầu dòng", "**đậm**", "[chữ](/link/)", đoạn cách nhau 1 dòng trống. */
 export function md(s: string) {
-  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // [chữ](/duong-dan/) -> link nội bộ (dẫn sang sản phẩm, bài liên quan: tốt cho SEO)
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
   return s.split("\n\n").map((b) => {
     const lines = b.split("\n");
     let html = "";

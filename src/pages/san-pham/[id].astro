@@ -28,7 +28,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
       <div class="pd-gal">
         <div class="pd-main"><img src={anh[0]} alt={sp.ten} id="pd-big" fetchpriority="high" /></div>
         <div class="pd-thumbs">
-          {anh.map((a, i) => <button class={`pd-th ${i === 0 ? "on" : ""}`} data-src={a} aria-label={`Ảnh ${i + 1}`}><img src={a} alt="" loading="lazy" /></button>)}
+          {anh.map((a, i) => <button class={`pd-th ${i === 0 ? "on" : ""}`} data-src={a} aria-label={`Ảnh ${i + 1}`}><img src={a} alt={`${tenDay} - ảnh ${i + 1}`} loading="lazy" /></button>)}
         </div>
       </div>
 
@@ -68,7 +68,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
   {ct && (
     <>
       <section class="story2">
-        <div class="story2-img"><img src={ct.anhCauChuyen} class="fp" style={fp(ct.anhCauChuyen, 1.2, 1)} alt="" loading="lazy" /></div>
+        <div class="story2-img"><img src={ct.anhCauChuyen} class="fp" style={fp(ct.anhCauChuyen, 1.2, 1)} alt={tenDay} loading="lazy" /></div>
         <div class="story2-txt reveal">
           <h2 class="tt" set:html={ct.tieuDeCauChuyen} />
           {ct.cauChuyen.split("\n\n").map((p: string) => <p>{p}</p>)}
@@ -110,7 +110,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
 
       <section class="section">
         <div class="wrap ing">
-          <div class="ing-img reveal"><img src={anhSp(sp, Math.min(ct.anhThanhPhan || 2, sp.soAnh))} alt="" loading="lazy" /></div>
+          <div class="ing-img reveal"><img src={anhSp(sp, Math.min(ct.anhThanhPhan || 2, sp.soAnh))} alt={`Thành phần ${sp.ten}`} loading="lazy" /></div>
           <div>
             <h2 class="tt reveal">Thành phần <b>chủ đạo</b></h2>
             <div class="ing-ds">
@@ -125,7 +125,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
           <div class="reveal">
             <h2 class="tt">{ct.cachDung ? <>Hướng dẫn <b>sử dụng</b></> : <>Thông tin <b>sản phẩm</b></>}</h2>
             {ct.cachDung && <p class="use-p">{ct.cachDung}</p>}
-            <img src={anhSp(sp, Math.min(ct.anhCachDung || 2, sp.soAnh))} alt="" loading="lazy" class="use-img" />
+            <img src={anhSp(sp, Math.min(ct.anhCachDung || 2, sp.soAnh))} alt={`Cách dùng ${sp.ten}`} loading="lazy" class="use-img" />
           </div>
           <div class="info reveal">
             {ct.thongTin.map((r: string[]) => <div class="info-r"><h4>{r[0]}</h4><p>{r[1]}</p></div>)}
@@ -170,7 +170,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
   )}
 
   <div class="stick" id="stick">
-    <img src={anh[0]} alt="" />
+    <img src={anh[0]} alt={tenDay} />
     <span><b>{sp.ten}</b><small>{sp.gia ? vnd(sp.gia.moBan) : sp.dungTich}</small></span>
     <button class="btn btn-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
   </div>

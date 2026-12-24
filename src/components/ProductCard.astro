@@ -6,7 +6,7 @@ const { sp } = Astro.props;
 <article class="pc2" data-pham="chung">
   <a href={urlSp(sp)} class="pc2-img">
     <img src={anhSp(sp)} alt={sp.ten} loading="lazy" />
-    {sp.soAnh > 1 && <img src={anhSp(sp, 2)} alt="" loading="lazy" class="pc2-alt" />}
+    {sp.soAnh > 1 && <img src={anhSp(sp, 2)} alt={`${sp.ten} Ninemila`} loading="lazy" class="pc2-alt" />}
     {sp.gia && <span class="pc2-rib">Ưu đãi mở bán</span>}
   </a>
   <a href={urlSp(sp)} class="pc2-n">{sp.ten}{sp.dungTich && ` ${sp.dungTich}`}</a>

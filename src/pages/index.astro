@@ -38,10 +38,10 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
   <section class="hero" id="hero">
     {slides.map((s, i) => (
       <div class={`slide ${i === 0 ? "on" : ""}`}>
-        <div class="slide-img"><img src={s.anh} style={`object-position:${s.pos}`} alt="" fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} /></div>
+        <div class="slide-img"><img src={s.anh} style={`object-position:${s.pos}`} alt={`${s.ten} Ninemila`} fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} /></div>
         <div class="slide-txt">
           <p class="cap">{s.nhan}</p>
-          <h1>{s.ten}</h1>
+          {i === 0 ? <h1 class="slide-h">{s.ten}</h1> : <h2 class="slide-h">{s.ten}</h2>}
           <p class="slide-p">{s.noiDung}</p>
           <a href={s.link} class="btn btn-buy">Xem ngay</a>
         </div>
@@ -117,7 +117,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
           { a: "/bang-chung/cn-vegan-hinoki-1.webp", so: "Vegan", t: "Chứng nhận thuần chay", d: "Korea Agency of Vegan Certification", p: "Serum, tẩy tế bào chết, dầu hạt, Bubble Easy và dòng Pure Hinoki đạt chứng nhận thuần chay." },
         ].map((c) => (
           <a href="/ve-ninemila/kiem-nghiem/" class="cert-i reveal">
-            <div class="cert-img"><img src={c.a} alt="" loading="lazy" /></div>
+            <div class="cert-img"><img src={c.a} alt={`${c.t}: ${c.d}`} loading="lazy" /></div>
             <p class="cert-so">{c.so}</p>
             <h3>{c.t}</h3>
             <p class="cert-d">{c.d}</p>
@@ -141,14 +141,14 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
           <div class="tt-pane" data-pane={t.id} hidden={i !== 0}>
             <p>{tinhTrangLoi[t.id]}</p>
             <div class="tt-sp">
-              {spTheoTinhTrang(t.id).slice(0, 3).map((sp) => <a href={urlSp(sp)}><img src={anhSp(sp)} alt="" loading="lazy" /><span>{sp.ten}</span></a>)}
+              {spTheoTinhTrang(t.id).slice(0, 3).map((sp) => <a href={urlSp(sp)}><img src={anhSp(sp)} alt={sp.ten} loading="lazy" /><span>{sp.ten}</span></a>)}
             </div>
             <a href={`/san-pham/?tinh-trang=${t.id}`} class="link">Xem sản phẩm phù hợp</a>
           </div>
         ))}
       </div>
       <div class="tt-r">
-        {DM.tinhTrang.map((t, i) => <img src={tinhTrangAnh[t.id]} alt="" loading="lazy" data-img={t.id} class={`fp ${i === 0 ? "on" : ""}`} style={fp(tinhTrangAnh[t.id], 0.95, 1)} />)}
+        {DM.tinhTrang.map((t, i) => <img src={tinhTrangAnh[t.id]} alt={`Chăm sóc ${t.ten.toLowerCase()} với Ninemila`} loading="lazy" data-img={t.id} class={`fp ${i === 0 ? "on" : ""}`} style={fp(tinhTrangAnh[t.id], 0.95, 1)} />)}
       </div>
     </div>
   </section>
@@ -177,7 +177,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
       <div class="grid g-3 m-rail">
         {baiViet.map((b) => (
           <a href={`/tips/${b.slug}/`} class="bv reveal">
-            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt="" loading="lazy" />
+            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt={b.ten} loading="lazy" />
             <p class="bv-d">Ninemila | {b.ngay}</p>
             <h3>{b.ten}</h3>
             <p class="bv-t">{b.tom}</p>
@@ -229,7 +229,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
   .slide-img { position: relative; overflow: hidden; aspect-ratio: 9 / 10; }
   .slide-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .slide-txt { align-self: center; padding: 60px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 80px 72px; max-width: 760px; }
-  .slide-txt h1 { font-size: clamp(40px, 4.6vw, 68px); color: var(--cocoa); margin: 8px 0 22px; }
+  .slide-txt .slide-h { font-size: clamp(40px, 4.6vw, 68px); color: var(--cocoa); margin: 8px 0 22px; }
   .slide-p { color: var(--cocoa); font-size: 16px; max-width: 46ch; margin-bottom: 34px; }
   .dots { position: absolute; left: calc(46% + 72px); bottom: 40px; display: flex; gap: 10px; }
   .dots button { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
@@ -238,7 +238,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
     .slide { grid-template-columns: 1fr; min-height: 0; height: auto; }
     .slide-img { aspect-ratio: 4 / 5; }
     .slide-txt { padding: 26px var(--gutter) 60px; }
-    .slide-txt h1 { font-size: 34px; margin: 4px 0 14px; }
+    .slide-txt .slide-h { font-size: 34px; margin: 4px 0 14px; }
     .slide-p { font-size: 15px; margin-bottom: 24px; }
     .slide-txt .btn { width: 100%; }
     .dots { left: var(--gutter); bottom: 24px; }

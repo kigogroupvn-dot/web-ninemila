@@ -17,7 +17,7 @@ const cau = [
         {cau.map((c, i) => (
           <div class="qz-step" data-step={i} hidden={i !== 0}>
             <p class="cap">Câu {i + 1} / {cau.length}</p>
-            <h1 class="qz-h">{c.hoi}</h1>
+            {i === 0 ? <h1 class="qz-h">{c.hoi}</h1> : <h2 class="qz-h">{c.hoi}</h2>}
             <div class="qz-opts">
               {c.chon.map(([v, t]) => <button data-q={c.id} data-v={v}>{t}</button>)}
             </div>
@@ -29,7 +29,7 @@ const cau = [
 
       <div id="qz-kq" hidden>
         <p class="cap">Gợi ý dành cho bạn</p>
-        <h1 class="tt" id="kq-t"></h1>
+        <h2 class="tt" id="kq-t"></h2>
         <p class="lead" id="kq-d"></p>
         <div class="kq-ds" id="kq-ds"></div>
         <div class="kq-btn">

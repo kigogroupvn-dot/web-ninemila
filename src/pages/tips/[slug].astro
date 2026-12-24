@@ -7,7 +7,8 @@ export function getStaticPaths() {
 }
 const { t } = Astro.props as { t: (typeof TIPS)[number] };
 const sp = t.sanPham.map((id) => spTheoId(id)).filter(Boolean) as SanPham[];
-const khac = TIPS.filter((x) => x.slug !== t.slug).slice(0, 3);
+// bài liên quan: cùng chủ đề trước, rồi đến bài mới nhất
+const khac = [...TIPS.filter((x) => x.slug !== t.slug && x.chuDe === t.chuDe), ...TIPS.filter((x) => x.slug !== t.slug && x.chuDe !== t.chuDe)].slice(0, 3);
 const GOC = (import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn") + (import.meta.env.PUBLIC_BASE || "");
 const ngayIso = (() => { const m = String(t.ngay).match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/); if (!m) return undefined; const y = m[3].length === 2 ? "20" + m[3] : m[3]; return `${y}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; })();
 const ldBai = { "@type": "Article", headline: t.tieuDe, description: t.tomTat, image: GOC + t.anh, ...(ngayIso ? { datePublished: ngayIso } : {}), author: { "@type": "Organization", name: "Ninemila Việt Nam" }, publisher: { "@type": "Organization", name: "Ninemila Việt Nam" }, mainEntityOfPage: `${GOC}/tips/${t.slug}/` };
@@ -20,7 +21,7 @@ const ldBai = { "@type": "Article", headline: t.tieuDe, description: t.tomTat, i
       <h1>{t.tieuDe}</h1>
       <p class="bv-lead">{t.tomTat}</p>
     </div>
-    <div class="bv-img"><img src={t.anh} class="fp" style={fp(t.anh, 2, 1.2)} alt="" /></div>
+    <div class="bv-img"><img src={t.anh} class="fp" style={fp(t.anh, 2, 1.2)} alt={t.tieuDe} /></div>
     <div class="wrap-n bv-body" set:html={md(t.noiDung)} />
     <div class="wrap-n bv-note">
       <p>Bài viết mang tính chất tham khảo, không thay thế cho chẩn đoán và tư vấn của bác sĩ.</p>
@@ -42,7 +43,7 @@ const ldBai = { "@type": "Article", headline: t.tieuDe, description: t.tomTat, i
       <div class="grid g-3">
         {khac.map((b) => (
           <a href={`/tips/${b.slug}/`} class="tp">
-            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt="" loading="lazy" />
+            <img src={b.anh} class="fp" style={fp(b.anh, 1.33, 1.33)} alt={b.tieuDe} loading="lazy" />
             <p class="bv-d">{b.chuDe} | {b.ngay}</p>
             <h3>{b.tieuDe}</h3>
           </a>
@@ -53,6 +54,8 @@ const ldBai = { "@type": "Article", headline: t.tieuDe, description: t.tomTat, i
 </Base>
 
 <style>
+  .bv-body :global(a) { color: var(--orange); text-decoration: underline; text-underline-offset: 3px; }
+  .bv-body :global(a:hover) { color: var(--espresso); }
   .wrap-n { max-width: calc(760px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
   .bv { padding: 40px 0 72px; }
   .crumb { font-size: 13px; color: var(--muted); margin-bottom: 28px; }

@@ -111,6 +111,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   .hd-tim svg { width: 20px; height: 20px; fill: none; stroke: var(--espresso); stroke-width: 1.6; stroke-linecap: round; }
   .hd-tim:hover { background: var(--espresso); }
   .hd-tim:hover svg { stroke: var(--cream); }
+  .hd-tim.hd-tim-m { display: none; }
 
   .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
@@ -151,7 +152,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
     .hd-burger { order: 0; }
     .hd-r { display: none; }
     .hd-buy-m { order: 3; }
-    .hd-tim-m { display: grid; order: 2; width: 38px; height: 38px; border: 0; }
+    .hd-tim.hd-tim-m { display: grid; order: 2; width: 38px; height: 38px; border: 0; }
     .hd-tim-m svg { width: 22px; height: 22px; }
     .hd-logo img { height: 28px; }
     .hd-burger { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; }

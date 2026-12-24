@@ -37,7 +37,7 @@ const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "
   </section>
 
   <section class="focus">
-    <div class="focus-img"><img src="/img/nhu/cam-chai.webp" class="fp" style={fp("/img/nhu/cam-chai.webp", 1.0, 1)} alt="" loading="lazy" /></div>
+    <div class="focus-img"><img src="/img/nhu/cam-chai.webp" class="fp" style={fp("/img/nhu/cam-chai.webp", 1.0, 1)} alt="Dầu gội men bia Ninemila giảm rụng tóc" loading="lazy" /></div>
     <div class="focus-txt reveal">
       <p class="cap">Thế mạnh của Ninemila</p>
       <h2 class="tt">Giảm rụng tóc, <b>nuôi dưỡng nang tóc</b></h2>
@@ -47,7 +47,7 @@ const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "
         <div><span class="hl-o">+13,426%</span><small>mật độ tóc sau 4 tuần với serum men bia</small></div>
       </div>
       <div class="focus-sp">
-        {menBia.map((s) => <a href={`/san-pham/${s.id}/`}><img src={anhSp(s)} alt="" loading="lazy" /><span>{s.ten}</span></a>)}
+        {menBia.map((s) => <a href={`/san-pham/${s.id}/`}><img src={anhSp(s)} alt={s.ten} loading="lazy" /><span>{s.ten}</span></a>)}
       </div>
     </div>
   </section>
@@ -56,9 +56,9 @@ const menBia = ["tay-te-bao-chet-men-bia", "dau-goi-men-bia", "serum-men-bia", "
     <div class="wrap">
       <h2 class="tt tt-c reveal" style="margin-bottom:52px">Triết lý <b>phát triển sản phẩm</b></h2>
       <div class="ph">
-        <div class="reveal"><img src={anhSp(spTheoId("dau-goi-men-bia")!, 7)} alt="" loading="lazy" /><h3>Tinh túy từ thiên nhiên</h3><p>Chăm sóc tóc và cơ thể cao cấp chuẩn spa với các thành phần có nguồn gốc từ thiên nhiên như men bia, dầu hạt, gỗ Hinoki.</p></div>
-        <div class="reveal"><img src="/img/md/4-sp-ban.webp" class="fp" style={fp("/img/md/4-sp-ban.webp", 1.2, 1.2)} alt="" loading="lazy" /><h3>Giải pháp cho từng nhu cầu</h3><p>Mỗi sản phẩm được phát triển cho một nhu cầu chăm sóc riêng: rụng tóc, da đầu dầu, da đầu khô, tóc hư tổn hay tóc bạc.</p></div>
-        <div class="reveal"><img src={anhSp(spTheoId("hinoki-dau-goi")!, 2)} alt="" loading="lazy" /><h3>Ưu tiên sự thuần chay</h3><p>Theo đuổi triết lý Clean Beauty: 0% silicone, 0% paraben trong dầu gội men bia, nhiều sản phẩm đạt chứng nhận thuần chay và đã vượt qua thử nghiệm kích ứng da.</p></div>
+        <div class="reveal"><img src={anhSp(spTheoId("dau-goi-men-bia")!, 7)} alt="Chiết xuất men bia trong dầu gội Ninemila" loading="lazy" /><h3>Tinh túy từ thiên nhiên</h3><p>Chăm sóc tóc và cơ thể cao cấp chuẩn spa với các thành phần có nguồn gốc từ thiên nhiên như men bia, dầu hạt, gỗ Hinoki.</p></div>
+        <div class="reveal"><img src="/img/md/4-sp-ban.webp" class="fp" style={fp("/img/md/4-sp-ban.webp", 1.2, 1.2)} alt="Bộ sản phẩm men bia Ninemila" loading="lazy" /><h3>Giải pháp cho từng nhu cầu</h3><p>Mỗi sản phẩm được phát triển cho một nhu cầu chăm sóc riêng: rụng tóc, da đầu dầu, da đầu khô, tóc hư tổn hay tóc bạc.</p></div>
+        <div class="reveal"><img src={anhSp(spTheoId("hinoki-dau-goi")!, 2)} alt="Dầu gội thuần chay Pure Hinoki Ninemila" loading="lazy" /><h3>Ưu tiên sự thuần chay</h3><p>Theo đuổi triết lý Clean Beauty: 0% silicone, 0% paraben trong dầu gội men bia, nhiều sản phẩm đạt chứng nhận thuần chay và đã vượt qua thử nghiệm kích ứng da.</p></div>
       </div>
     </div>
   </section>

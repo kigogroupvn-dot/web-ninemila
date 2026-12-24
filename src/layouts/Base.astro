@@ -12,7 +12,8 @@ const BASE = import.meta.env.PUBLIC_BASE || "";
 const NOINDEX = !!import.meta.env.PUBLIC_NOINDEX;
 const ogImg = ORIGIN + BASE + image;
 const ogUrl = ORIGIN + BASE + Astro.url.pathname;
-const fullTitle = title ? `${title} | Ninemila Việt Nam` : "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia";
+// tiêu đề trên Google nên ≤ ~65 ký tự: tiêu đề dài thì rút gọn đuôi thương hiệu
+const fullTitle = !title ? "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia" : title.length <= 45 ? `${title} | Ninemila Việt Nam` : title.length <= 58 ? `${title} | Ninemila` : title;
 ---
 <!doctype html>
 <html lang="vi">
