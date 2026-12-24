@@ -1,5 +1,6 @@
 ---
 import { DM, anhSp, spTheoId } from "../lib/data";
+import TimKiem from "./TimKiem.astro";
 const path = Astro.url.pathname;
 const on = (p: string) => (path.startsWith(p) ? "on" : "");
 const menBia = spTheoId("dau-goi-men-bia")!;
@@ -54,12 +55,15 @@ const menBia = spTheoId("dau-goi-men-bia")!;
     </nav>
 
     <div class="hd-r">
+      <button class="hd-tim" data-tim aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg></button>
       <a href="/tim-san-pham/" class="hd-quiz">Tìm sản phẩm phù hợp</a>
       <button class="hd-buy" data-mua>Mua ngay</button>
     </div>
+    <button class="hd-tim hd-tim-m" data-tim aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg></button>
     <button class="hd-buy hd-buy-m" data-mua>Mua</button>
   </div>
 </header>
+<TimKiem />
 
 <div class="drawer" id="drawer" aria-hidden="true" data-pham="chung">
   <div class="drawer-in">
@@ -102,7 +106,11 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   .hd-buy:hover { background: #d95600; }
   .hd-quiz { font-family: var(--f-cond); font-weight: 600; font-size: 16px; text-transform: uppercase; border: 1px solid var(--espresso); padding: 8px 14px 7px; white-space: nowrap; }
   .hd-quiz:hover { background: var(--espresso); color: var(--cream); }
-  .hd-burger, .hd-buy-m { display: none; }
+  .hd-burger, .hd-buy-m, .hd-tim-m { display: none; }
+  .hd-tim { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--espresso); transition: background .2s; }
+  .hd-tim svg { width: 20px; height: 20px; fill: none; stroke: var(--espresso); stroke-width: 1.6; stroke-linecap: round; }
+  .hd-tim:hover { background: var(--espresso); }
+  .hd-tim:hover svg { stroke: var(--cream); }
 
   .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
@@ -138,11 +146,13 @@ const menBia = spTheoId("dau-goi-men-bia")!;
   @media (max-width: 960px) {
     .ann { font-size: 12px; padding: 7px 12px; } .ann-d { display: none; } .ann-m { display: inline; }
     .hd-nav { display: none; }
-    .hd-in { grid-template-columns: 44px 1fr auto; gap: 12px; }
+    .hd-in { grid-template-columns: 44px 1fr auto auto; gap: 8px; }
     .hd-logo { order: 1; justify-self: center; }
     .hd-burger { order: 0; }
     .hd-r { display: none; }
-    .hd-buy-m { order: 2; }
+    .hd-buy-m { order: 3; }
+    .hd-tim-m { display: grid; order: 2; width: 38px; height: 38px; border: 0; }
+    .hd-tim-m svg { width: 22px; height: 22px; }
     .hd-logo img { height: 28px; }
     .hd-burger { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; }
     .hd-burger span { display: block; width: 22px; height: 1.5px; background: var(--espresso); transition: transform .3s; }

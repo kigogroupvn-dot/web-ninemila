@@ -1,0 +1,134 @@
+---
+// Ô tìm kiếm (kiểu B: màn tìm kiếm toàn trang). Mở bằng nút kính lúp [data-tim] trên menu, đóng bằng × hoặc Esc.
+// Dữ liệu tìm: sản phẩm + bài Tips, nhúng sẵn vào trang (nhỏ, không cần máy chủ). Tìm không dấu: "rung toc" vẫn ra "rụng tóc".
+import { SP, DM, TIPS, anhSp, vnd } from "../lib/data";
+// từ khách hay gõ cho từng tình trạng (để "mọc tóc", "tóc thưa", "hói"… vẫn ra đúng sản phẩm)
+const TU_PHU: Record<string, string> = {
+  "rung-toc": "mọc tóc tóc mọc tóc thưa tóc mỏng hói gãy rụng nang tóc mật độ tóc chân tóc yếu",
+  "gau-ngua": "gàu ngứa bong tróc vảy da đầu nấm",
+  "dau-bet": "bết dầu nhờn da đầu dầu",
+  "da-dau-kho": "da đầu khô căng bong tróc",
+  "kho-xo": "khô xơ chẻ ngọn hư tổn uốn nhuộm duỗi gãy",
+  "toc-bac": "tóc bạc tóc trắng nhuộm phủ bạc",
+};
+const sp = SP.map((s) => ({
+  t: `${s.ten}${s.dungTich ? " " + s.dungTich : ""}`,
+  d: s.congDung,
+  k: [s.tenEn, s.loai, s.dong, s.thanhPhanNgan, s.thichHop, ...s.tinhTrang.map((id) => `${DM.tinhTrang.find((x) => x.id === id)?.ten || ""} ${TU_PHU[id] || ""}`)].join(" "),
+  u: `/san-pham/${s.id}/`,
+  img: anhSp(s),
+  g: s.gia ? vnd(s.gia.moBan) : "",
+}));
+const bai = TIPS.map((t) => ({ t: t.tieuDe, d: t.tomTat, k: `${t.chuDe} ${t.noiDung.slice(0, 1500)}`, u: `/tips/${t.slug}/`, img: t.anh }));
+const goiY = ["Rụng tóc", "Mọc tóc", "Men bia", "Gàu, ngứa", "Da đầu dầu", "Tóc khô xơ", "Phủ bạc"];
+---
+<div class="tk" id="tk" role="dialog" aria-modal="true" aria-label="Tìm kiếm" hidden data-khoa data-pham="chung">
+  <div class="tk-in">
+    <button class="tk-x" data-tk-dong aria-label="Đóng">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+    </button>
+    <label class="tk-o">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+      <input id="tk-i" type="search" placeholder="Bạn đang tìm gì?" autocomplete="off" spellcheck="false" />
+    </label>
+    <div class="tk-goi">
+      <span>Tìm nhanh</span>
+      {goiY.map((g) => <button data-tk-goi={g}>{g}</button>)}
+    </div>
+    <p class="tk-n" id="tk-n"></p>
+    <div class="tk-sp" id="tk-sp"></div>
+    <div class="tk-bai" id="tk-bai"></div>
+  </div>
+</div>
+
+<script type="application/json" id="tk-du-lieu" set:html={JSON.stringify({ sp, bai })} />
+
+<script>
+  const BASE = document.querySelector<HTMLMetaElement>('meta[name="sua-base"]')?.content || "";
+  const D = JSON.parse(document.getElementById("tk-du-lieu")!.textContent || "{}");
+  const tk = document.getElementById("tk")!, ip = document.getElementById("tk-i") as HTMLInputElement;
+  const boDau = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  const tu = (s: string) => boDau(s).split(/[^a-z0-9]+/).filter(Boolean);
+  // điểm: khớp tên > khớp mô tả/công dụng > khớp từ khóa phụ; mọi từ khách gõ phải xuất hiện ở đâu đó
+  const diem = (x: any, q: string[]) => {
+    const t = boDau(x.t), d = boDau(x.d || ""), k = boDau(x.k || "");
+    let s = 0;
+    for (const w of q) {
+      const o = t.includes(w) ? 6 : d.includes(w) ? 3 : k.includes(w) ? 1 : 0;
+      if (!o) return 0;
+      s += o;
+    }
+    return s;
+  };
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function tim() {
+    const q = tu(ip.value);
+    const spEl = document.getElementById("tk-sp")!, baiEl = document.getElementById("tk-bai")!, n = document.getElementById("tk-n")!;
+    if (!q.length) { spEl.innerHTML = ""; baiEl.innerHTML = ""; n.textContent = ""; tk.classList.remove("co"); return; }
+    const sp = D.sp.map((x: any) => [diem(x, q), x]).filter((a: any) => a[0]).sort((a: any, b: any) => b[0] - a[0]).map((a: any) => a[1]);
+    const bai = D.bai.map((x: any) => [diem(x, q), x]).filter((a: any) => a[0]).sort((a: any, b: any) => b[0] - a[0]).map((a: any) => a[1]).slice(0, 4);
+    tk.classList.add("co");
+    n.textContent = sp.length || bai.length ? `${sp.length} sản phẩm${bai.length ? ` · ${bai.length} bài viết` : ""}` : `Không tìm thấy kết quả cho “${ip.value.trim()}”. Thử từ khác, ví dụ “rụng tóc” hoặc “men bia”.`;
+    spEl.innerHTML = sp.map((x: any, i: number) => `<a class="tk-c" style="--i:${i}" href="${BASE}${x.u}"><span class="tk-im"><img src="${BASE}${x.img}" alt="" loading="lazy"></span><b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.g ? `<em>${x.g}</em>` : ""}</a>`).join("");
+    baiEl.innerHTML = bai.length ? `<p class="tk-h">Bài viết</p>` + bai.map((x: any, i: number) => `<a class="tk-b" style="--i:${i}" href="${BASE}${x.u}"><img src="${BASE}${x.img}" alt="" loading="lazy"><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></a>`).join("") : "";
+  }
+  const mo = () => { tk.hidden = false; requestAnimationFrame(() => tk.classList.add("mo")); document.body.style.overflow = "hidden"; setTimeout(() => ip.focus(), 60); };
+  const dong = () => { tk.classList.remove("mo"); document.body.style.overflow = ""; setTimeout(() => (tk.hidden = true), 250); };
+  document.querySelectorAll("[data-tim]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); mo(); }));
+  tk.querySelectorAll("[data-tk-dong]").forEach((b) => b.addEventListener("click", dong));
+  tk.querySelectorAll<HTMLButtonElement>("[data-tk-goi]").forEach((b) => b.addEventListener("click", () => { ip.value = b.dataset.tkGoi!; tim(); ip.focus(); }));
+  ip.addEventListener("input", tim);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !tk.hidden) dong();
+    if (e.key === "/" && tk.hidden && !(e.target as HTMLElement).closest("input, textarea, [contenteditable]")) { e.preventDefault(); mo(); }
+  });
+</script>
+
+<style>
+  .tk { position: fixed; inset: 0; z-index: 120; overflow-y: auto; overflow-x: hidden; background: rgba(254, 249, 245, .72); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    opacity: 0; transition: opacity .25s ease; }
+  .tk.mo { opacity: 1; }
+  .tk[hidden] { display: none; }
+  .tk::before { content: ""; position: fixed; inset: auto -10% -30% auto; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(241, 97, 0, .16), transparent 65%); pointer-events: none; }
+  .tk-in { position: relative; max-width: 1100px; margin: 0 auto; padding: 72px var(--gutter) 80px; transform: translateY(-14px); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .tk.mo .tk-in { transform: none; }
+  .tk-x { position: absolute; top: 22px; right: var(--gutter); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--espresso); transition: transform .3s; }
+  .tk-x:hover { transform: rotate(90deg); }
+  .tk-x svg { width: 20px; height: 20px; stroke: var(--cream); stroke-width: 1.6; fill: none; }
+  .tk-o { display: flex; align-items: center; gap: 18px; border-bottom: 2px solid var(--espresso); padding-bottom: 14px; }
+  .tk-o svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--espresso); stroke-width: 1.4; stroke-linecap: round; }
+  .tk-o input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: var(--f-title); font-size: clamp(30px, 4.4vw, 52px); color: var(--choco); padding: 0; }
+  .tk-o input::placeholder { color: rgba(56, 14, 0, .28); }
+  .tk-o input::-webkit-search-cancel-button { display: none; }
+  .tk-goi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+  .tk-goi span { font-family: var(--f-cond); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 6px; }
+  .tk-goi button { border: 1px solid rgba(56, 14, 0, .22); border-radius: 99px; padding: 7px 16px; font-size: 14px; background: rgba(254, 249, 245, .6); transition: .2s; }
+  .tk-goi button:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+  .tk-n { margin: 30px 0 14px; font-size: 14px; color: var(--muted); min-height: 1em; }
+  .tk-sp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+  :global(.tk-c), :global(.tk-b) { opacity: 0; transform: translateY(10px); animation: tk-len .45s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes tk-len { to { opacity: 1; transform: none; } }
+  :global(.tk-im) { display: block; aspect-ratio: 1; overflow: hidden; background: var(--cream-2); }
+  :global(.tk-im img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  :global(.tk-c:hover .tk-im img) { transform: scale(1.05); }
+  :global(.tk-c b) { display: block; margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
+  :global(.tk-c small) { display: block; margin-top: 2px; font-family: var(--f-cond); font-weight: 600; font-size: 13px; text-transform: uppercase; color: var(--muted); }
+  :global(.tk-c em) { display: block; margin-top: 4px; font-style: normal; font-weight: 600; color: var(--orange); }
+  :global(.tk-h) { margin: 36px 0 8px; font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--copper); }
+  :global(.tk-b) { display: flex; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(56, 14, 0, .12); }
+  :global(.tk-b img) { width: 88px; aspect-ratio: 4 / 3; object-fit: cover; flex: none; }
+  :global(.tk-b b) { display: block; font-weight: 600; }
+  :global(.tk-b small) { display: block; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  :global(.tk-b:hover b) { color: var(--orange); }
+  @media (max-width: 760px) {
+    .tk { background: rgba(254, 249, 245, .94); }
+    .tk-goi span { display: none; }
+    .tk-in { padding: 64px var(--gutter) 100px; }
+    .tk-x { top: 14px; width: 40px; height: 40px; }
+    .tk-o svg { width: 24px; height: 24px; }
+    .tk-sp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+    .tk-goi { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: none; }
+    .tk-goi button { flex: none; }
+    :global(.tk-b img) { width: 72px; }
+  }
+</style>
