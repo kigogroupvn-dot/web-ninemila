@@ -39,7 +39,7 @@
     <span class="t">✎ Đang sửa web<i class="an-dt">${tenTrang}</i></span>
     <span class="sp"></span>
     <button data-l="ds" class="an-dt">Chỗ đã sửa <span class="dem">0</span></button>
-    <button data-l="sp">Link sản phẩm</button>
+    <button data-l="sp">Giá &amp; link sản phẩm</button>
     <button data-l="dt" class="an-dt">Xem trên điện thoại</button>
     <button data-l="luu" class="chinh">Lưu lên web</button>
     <button data-l="thoat">Thoát</button>`);
@@ -240,24 +240,33 @@
     });
   }
   async function hopLinkSp() {
-    const md = hop(`<h3>Link mua từng sản phẩm</h3><p>Dán link sản phẩm trên TikTok Shop và Shopee. Để trống thì nút Mua dẫn về gian hàng chung.</p><div class="sua-ds">Đang tải…</div>
+    const md = hop(`<h3>Giá &amp; link từng sản phẩm</h3><p>Giá sửa ở đây sẽ đổi đồng bộ ở mọi nơi (thẻ sản phẩm, trang chi tiết, thanh mua điện thoại) sau khi lưu 1–2 phút. Link để trống thì nút Mua dẫn về gian hàng chung. Sản phẩm chưa có VAT đặt qua Zalo/Fanpage, không cần link.</p>
+      <div class="dong dau"><b>Sản phẩm</b><span>Giá mở bán</span><span>Giá niêm yết</span><span>Link TikTok Shop</span><span>Link Shopee</span></div><div class="sua-ds">Đang tải…</div>
       <div class="nut"><button class="chinh" data-xong>Xong</button></div>`, true);
     let ds = [];
     try { ds = await (await fetch(BASE + "/sua/sp.json", { cache: "no-store" })).json(); } catch { $(".sua-ds", md).textContent = "Không tải được danh sách sản phẩm."; return; }
     $(".sua-ds", md).innerHTML = ds.map((s) => {
       const n = nhap.sp[s.id] || {};
+      const so = (x) => (x ? Number(x).toLocaleString("vi-VN") : "");
       return `<div class="dong" data-id="${s.id}"><b>${s.ten}</b>
+        <input type="text" inputmode="numeric" data-kenh="moBan" placeholder="560.000" value="${so(n.moBan ?? s.moBan)}">
+        <input type="text" inputmode="numeric" data-kenh="niemYet" placeholder="589.000" value="${so(n.niemYet ?? s.niemYet)}">
         <input type="url" data-kenh="tiktok" placeholder="Link TikTok Shop" value="${(n.tiktok ?? s.tiktok).replace(/"/g, "&quot;")}">
         <input type="url" data-kenh="shopee" placeholder="Link Shopee" value="${(n.shopee ?? s.shopee).replace(/"/g, "&quot;")}"></div>`;
     }).join("");
     md.addEventListener("change", (e) => {
       const i = e.target.closest("input"); if (!i) return;
       const d = i.closest(".dong"), s = ds.find((x) => x.id === d.dataset.id);
-      const v = i.value.trim();
-      if (v && !/^https:\/\//.test(v)) { alert("Link phải bắt đầu bằng https://"); i.value = s[i.dataset.kenh]; return; }
+      const kenh = i.dataset.kenh, laGia = kenh === "moBan" || kenh === "niemYet";
+      let v = i.value.trim();
+      if (laGia) {
+        const so = Number(v.replace(/[^\d]/g, ""));
+        if (!so || so < 1000) { alert("Giá phải là số tiền, ví dụ 560.000"); i.value = s[kenh] ? Number(s[kenh]).toLocaleString("vi-VN") : ""; return; }
+        v = so; i.value = so.toLocaleString("vi-VN");
+      } else if (v && !/^https:\/\//.test(v)) { alert("Link phải bắt đầu bằng https://"); i.value = s[kenh]; return; }
       const n = (nhap.sp[s.id] ||= { ten: s.ten });
-      n[i.dataset.kenh] = v;
-      if ((n.tiktok ?? s.tiktok) === s.tiktok && (n.shopee ?? s.shopee) === s.shopee) delete nhap.sp[s.id];
+      n[kenh] = v;
+      if (["tiktok", "shopee", "moBan", "niemYet"].every((x) => (n[x] ?? s[x]) === s[x])) delete nhap.sp[s.id];
       capNhat();
     });
     $("[data-xong]", md).onclick = () => md.remove();
@@ -343,7 +352,7 @@
         }
         const ver = Date.now();
         const moi = { ver, chu: { ...hienTai.chu, ...nhap.chu }, anh: { ...hienTai.anh, ...anhMoi }, sp: { ...(hienTai.sp || {}) } };
-        for (const [id, v] of Object.entries(nhap.sp)) moi.sp[id] = { tiktok: v.tiktok ?? moi.sp[id]?.tiktok ?? "", shopee: v.shopee ?? moi.sp[id]?.shopee ?? "" };
+        for (const [id, v] of Object.entries(nhap.sp)) { const { ten, ...truong } = v; moi.sp[id] = { ...(moi.sp[id] || {}), ...truong }; }
         const bl = await gh(token, "/git/blobs", { method: "POST", body: JSON.stringify({ content: JSON.stringify(moi, null, 2) + "\n", encoding: "utf-8" }) });
         tree.push({ path: "src/data/sua.json", mode: "100644", type: "blob", sha: bl.sha });
         buoc("Ghi lên GitHub");

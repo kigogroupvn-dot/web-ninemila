@@ -4,10 +4,15 @@ import site from "../data/site.json";
 import bangChung from "../data/bang-chung.json";
 import sua from "../data/sua.json";
 /** Chỗ team sửa trên web (chế độ ?sua): chữ, ảnh, link mua. Áp vào lúc build (tools/sua_build.mjs) */
-export const SUA = sua as { ver: number; chu: Record<string, string>; anh: Record<string, string>; sp: Record<string, { tiktok?: string; shopee?: string }> };
+export const SUA = sua as { ver: number; chu: Record<string, string>; anh: Record<string, string>; sp: Record<string, { tiktok?: string; shopee?: string; moBan?: number; niemYet?: number }> };
 
 export type SanPham = (typeof sanPham)[number] & { chiTiet?: any; banChay?: boolean; mau?: string[]; chuThich?: string };
 export const SP = sanPham as SanPham[];
+// giá team sửa ở bảng "Giá & link sản phẩm" (sua.json → sp.<id>.moBan / niemYet) áp cho mọi nơi
+for (const s of SP as any[]) {
+  const g = (SUA.sp as any)[s.id];
+  if (g && (g.moBan || g.niemYet)) s.gia = { ...(s.gia || {}), ...(g.moBan ? { moBan: g.moBan } : {}), ...(g.niemYet ? { niemYet: g.niemYet } : {}) };
+}
 export const DM = danhMuc;
 export const SITE = site;
 export const BC = bangChung;

@@ -24,12 +24,22 @@ function laKhoiChu(el) {
   return el.querySelectorAll("*").every((c) => INLINE.has(c.rawTagName?.toLowerCase()));
 }
 
-function duyet(el, pham, trang) {
+// KHÔNG cho sửa trên web (để mọi trang đồng bộ, vd trang này "Hướng dẫn sử dụng", trang kia "Cách dùng"):
+// đề mục (h1–h6), menu, chân trang, nút bấm, nhãn nhỏ, tên sản phẩm, giá (giá sửa ở bảng "Sản phẩm: giá & link").
+const VUNG_KHOA = new Set(["header", "footer", "nav", "button", "dt", "label"]);
+const LOP_VUNG_KHOA = ["drawer", "mbar", "buy", "stick", "btn", "pc2-gia", "pd-gia", "pc2-rib", "tt-tabs", "dots", "rail-nav", "crumb"];
+const LOP_CHU_KHOA = ["cap", "pc2-n", "pc2-b", "pd-cat", "pd-en", "cert-so", "pc-so", "pc-g", "bv-m", "link", "lead-cap", "kq-b"];
+const coLop = (el, ds) => { const l = (el.getAttribute("class") || "").split(/\s+/); return ds.some((x) => l.includes(x)); };
+const khoaChu = (el, tag) => /^h[1-6]$/.test(tag) || coLop(el, LOP_CHU_KHOA) || el.getAttribute("data-khoa") != null;
+const ROI_KHOA = []; // chỗ đã sửa nằm trên phần nay bị khóa: phải gộp vào nguồn
+
+function duyet(el, pham, trang, khoa = false) {
   for (const c of el.childNodes) {
     if (c.nodeType !== 1) continue;
     const tag = c.rawTagName.toLowerCase();
     if (SKIP.has(tag)) continue;
     const ph = c.getAttribute("data-pham") === "chung" || tag === "header" || tag === "footer" ? "chung" : pham;
+    const kh = khoa || VUNG_KHOA.has(tag) || coLop(c, LOP_VUNG_KHOA) || c.getAttribute("data-khoa") != null;
     if (tag === "img") {
       const src = c.getAttribute("src") || "";
       if (!src.startsWith("/") || src.startsWith("/logo/")) continue;
@@ -51,13 +61,14 @@ function duyet(el, pham, trang) {
       if (tag !== "br" && laKhoiChu(c)) {
         const goc = sach(c.innerHTML);
         const k = "c" + fnv((ph === "chung" ? "chung" : trang) + "|" + goc);
+        if (kh || khoaChu(c, tag)) { if (SUA.chu[k] != null) ROI_KHOA.push({ k, trang, goc, moi: SUA.chu[k] }); continue; }
         c.setAttribute("data-k", k); nChu++;
         if (BAN_DO) (BAN_DO[k] ||= { trang: [], goc }).trang.push(trang);
         if (SUA.chu[k] != null) { c.set_content(themCid(SUA.chu[k], cidCua(c))); apChu++; }
         continue;
       }
     }
-    duyet(c, ph, trang);
+    duyet(c, ph, trang, kh);
   }
 }
 
@@ -69,6 +80,11 @@ for (const f of walk("dist").filter((f) => f.endsWith(".html") && !f.includes(pa
   if (!body) continue;
   duyet(body, trang, trang.replace(/\/$/, "") + "/");
   fs.writeFileSync(f, root.toString());
+}
+if (ROI_KHOA.length) {
+  const ds = [...new Map(ROI_KHOA.map((x) => [x.k, x])).values()];
+  console.log(`CẢNH BÁO: ${ds.length} chỗ đã sửa nằm ở phần bị khóa (không còn áp dụng), cần gộp vào nguồn:`);
+  for (const x of ds) console.log(`  ${x.k} ${x.trang} | ${x.goc} => ${x.moi}`);
 }
 if (BAN_DO) fs.writeFileSync(process.env.SUA_MAP, JSON.stringify(BAN_DO, null, 1));
 console.log(`Chữ sửa được: ${nChu}, ảnh: ${nAnh}. Đã áp ${apChu} chữ, ${apAnh} ảnh từ sua.json.`);

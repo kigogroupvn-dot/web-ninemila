@@ -54,10 +54,11 @@ html[data-sua="1"] [data-k].sua-da { box-shadow: inset 0 -2px 0 rgba(241, 97, 0,
 
 /* danh sách link sản phẩm */
 .sua-ds { display: grid; gap: 10px; margin-top: 8px; }
-.sua-ds .dong { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid #ead8cc; }
+.sua-md .dong.dau { display: grid; grid-template-columns: 1.3fr .6fr .6fr 1fr 1fr; gap: 8px; font-size: 12px; font-weight: 600; color: #7a4a38; padding: 6px 0; }
+.sua-ds .dong { display: grid; grid-template-columns: 1.3fr .6fr .6fr 1fr 1fr; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid #ead8cc; }
 .sua-ds .dong b { font-size: 14px; font-weight: 600; }
 .sua-ds input { font-size: 13px !important; padding: 8px 10px !important; }
-@media (max-width: 700px) { .sua-ds .dong { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .sua-ds .dong { grid-template-columns: 1fr 1fr; } .sua-ds .dong b { grid-column: 1 / -1; } .sua-md .dong.dau { display: none; } }
 
 /* danh sách chỗ đã sửa */
 .sua-ls { list-style: none; padding: 0; margin: 10px 0 0; }

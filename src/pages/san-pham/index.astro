@@ -7,7 +7,7 @@ const dong = [
   { id: "collagen", ten: "Collagen đỏ", moTa: "Giảm rụng tóc cho da đầu khô với công thức collagen kép." },
   { id: "tao-bac-ha", ten: "Táo bạc hà", moTa: "Giảm rụng tóc, làm mát cho da đầu dầu." },
   { id: "dau-hat", ten: "Dầu hạt", moTa: "Dưỡng tóc mềm mượt từ 9 loại dầu hạt." },
-  { id: "hinoki", ten: "Pure Hinoki chiết xuất gỗ Hinoki", moTa: "Dòng hương nước hoa thuần chay với nước gỗ bách Hinoki Jeju, cho tóc và cơ thể, chai lớn 1000ml." },
+  { id: "hinoki", ten: "Chiết xuất gỗ Hinoki", moTa: "Dòng hương nước hoa thuần chay với nước gỗ bách Hinoki Jeju, cho tóc và cơ thể, chai lớn 1000ml." },
   { id: "phu-bac", ten: "Phủ bạc Bubble Easy", moTa: "Phủ bạc dạng bọt tại nhà, lên màu trong 10 phút." },
 ];
 ---
@@ -22,7 +22,7 @@ const dong = [
 
   <section class="section">
     <div class="wrap sp-layout">
-      <aside class="sp-side">
+      <aside class="sp-side" data-khoa>
         <a href="/san-pham/" data-f="">Tất cả sản phẩm</a>
         <p class="sp-st">Dòng sản phẩm</p>
         {dong.map((d) => <a href={`?dong=${d.id}`} data-f={`dong=${d.id}`} data-t={d.ten} data-d={d.moTa}>{d.ten}</a>)}
