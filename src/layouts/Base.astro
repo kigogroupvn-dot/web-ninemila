@@ -22,6 +22,12 @@ const BASE = import.meta.env.PUBLIC_BASE || "";
 const NOINDEX = !!import.meta.env.PUBLIC_NOINDEX;
 const ogImg = ORIGIN + BASE + image;
 const ogUrl = ORIGIN + BASE + Astro.url.pathname;
+// các kênh chính chủ của Ninemila Việt Nam (Google dùng để nhận ra web này là nhà chính thức của thương hiệu)
+const SAME_AS = [
+  SITE.mangXaHoi.facebook && SITE.mangXaHoi.facebook.replace("://web.facebook.com", "://www.facebook.com"),
+  SITE.mangXaHoi.tiktok, SITE.mangXaHoi.instagram, SITE.mangXaHoi.youtube,
+  SITE.zalo && `https://zalo.me/${SITE.zalo}`,
+].filter(Boolean);
 // tiêu đề trên Google nên ≤ ~65 ký tự: tiêu đề dài thì rút gọn đuôi thương hiệu
 // titleFull: tiêu đề Google viết riêng (vd trang sản phẩm, san-pham.json seo.tieuDe), dùng nguyên văn
 const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia" : title.length <= 45 ? `${title} | Ninemila Việt Nam` : title.length <= 54 ? `${title} | Ninemila` : title;
@@ -40,7 +46,7 @@ const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm 
     <meta property="og:url" content={ogUrl} />
     <link rel="canonical" href={ogUrl} />
     {/* dữ liệu cấu trúc cho Google: thương hiệu (mọi trang) + sản phẩm / bài viết (trang tương ứng) */}
-    <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: "Ninemila Việt Nam", url: ORIGIN + BASE + "/", logo: ORIGIN + BASE + "/apple-touch-icon.png", email: SITE.email, telephone: "+84" + SITE.hotline.replace(/^0/, ""), sameAs: [SITE.mangXaHoi.facebook, SITE.mangXaHoi.tiktok].filter(Boolean), parentOrganization: { "@type": "Organization", name: SITE.congTy, taxID: SITE.mst, address: SITE.diaChi } }, ...ld.map((x) => ({ "@context": "https://schema.org", ...x }))])} />
+    <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: "Ninemila Việt Nam", url: ORIGIN + BASE + "/", logo: ORIGIN + BASE + "/apple-touch-icon.png", email: SITE.email, telephone: "+84" + SITE.hotline.replace(/^0/, ""), sameAs: SAME_AS, parentOrganization: { "@type": "Organization", name: SITE.congTy, taxID: SITE.mst, address: SITE.diaChi, url: "https://kigora.vn/", sameAs: [SITE.shop.shopee].filter(Boolean) } }, ...(Astro.url.pathname === BASE + "/" || Astro.url.pathname === "/" ? [{ "@context": "https://schema.org", "@type": "WebSite", name: "Ninemila Việt Nam", alternateName: ["Ninemila", "Ninemila VN", "ninemila.vn"], url: ORIGIN + BASE + "/", inLanguage: "vi-VN" }] : []), ...ld.map((x) => ({ "@context": "https://schema.org", ...x }))])} />
     <meta property="og:site_name" content="Ninemila Việt Nam" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
