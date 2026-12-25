@@ -158,6 +158,10 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
+    },
+    "seo": {
+      "tieuDe": "Dầu gội men bia giảm rụng tóc 500ml | Ninemila",
+      "moTa": "Dầu gội men bia Ninemila chính hãng: mỹ phẩm chức năng giảm triệu chứng rụng tóc (MFDS Hàn Quốc), giảm 73,2% tóc rụng sau 4 tuần. Hạng 1 Olive Young."
     }
   },
   {
@@ -313,6 +317,10 @@
     "gia": {
       "niemYet": 499000,
       "moBan": 419000
+    },
+    "seo": {
+      "tieuDe": "Serum dưỡng da đầu men bia, nuôi dưỡng nang tóc | Ninemila",
+      "moTa": "Serum dưỡng da đầu men bia Ninemila thuần chay: nuôi dưỡng nang tóc, giảm 47,109% tóc rụng, tăng 13,426% mật độ tóc sau 4 tuần. Không cần xả lại."
     }
   },
   {
@@ -432,6 +440,10 @@
     "gia": {
       "niemYet": 379000,
       "moBan": 319000
+    },
+    "seo": {
+      "tieuDe": "Tẩy tế bào chết da đầu men bia thuần chay | Ninemila",
+      "moTa": "Tẩy tế bào chết da đầu men bia Ninemila: 40% muối biển, AHA, BHA làm sạch sâu bã nhờn, gàu, thông thoáng nang tóc. Thuần chay, chỉ số kích ứng 0,00."
     }
   },
   {
@@ -536,6 +548,10 @@
     "gia": {
       "niemYet": 349000,
       "moBan": 319000
+    },
+    "seo": {
+      "tieuDe": "Kem xả ủ tóc men bia, phục hồi tóc hư tổn | Ninemila",
+      "moTa": "Kem xả ủ tóc men bia Ninemila với collagen Amicell, keratin, tơ tằm thủy phân giúp phục hồi tóc khô xơ, hư tổn do nhiệt và hóa chất. Tóc mềm mượt, bồng bềnh."
     }
   },
   {
@@ -655,6 +671,10 @@
     "gia": {
       "niemYet": 479000,
       "moBan": 419000
+    },
+    "seo": {
+      "tieuDe": "Dầu hạt dưỡng tóc thuần chay từ 9 loại dầu hạt | Ninemila",
+      "moTa": "Dầu hạt dưỡng tóc Ninemila từ 9 loại dầu hạt: bảo vệ tóc khỏi nhiệt đến 230°C, giảm khô xơ, chẻ ngọn, tóc bóng mượt không bết. Đạt chứng nhận thuần chay."
     }
   },
   {
@@ -741,6 +761,10 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
+    },
+    "seo": {
+      "tieuDe": "Dầu gội collagen đỏ giảm rụng tóc cho da đầu khô | Ninemila",
+      "moTa": "Dầu gội collagen đỏ Ninemila: collagen kép với Astaxanthin giữ ẩm cho da đầu khô, giảm triệu chứng rụng tóc, tóc mềm mượt mà không cần dùng dầu xả."
     }
   },
   {
@@ -828,6 +852,10 @@
     "gia": {
       "niemYet": 589000,
       "moBan": 560000
+    },
+    "seo": {
+      "tieuDe": "Dầu gội táo bạc hà cho da đầu dầu, giảm rụng tóc | Ninemila",
+      "moTa": "Dầu gội táo bạc hà Ninemila cho da đầu dầu, nhanh bết: mát lạnh từ táo bạc hà, tràm trà, bạc hà; AHA, BHA kiểm soát dầu, giảm rụng tóc. 99,03% EWG xanh."
     }
   },
   {
@@ -931,7 +959,11 @@
       "niemYet": 589000,
       "moBan": 560000
     },
-    "kenhMua": "lien-he"
+    "kenhMua": "lien-he",
+    "seo": {
+      "tieuDe": "Dầu gội nước hoa Pure Hinoki thuần chay 1000ml | Ninemila",
+      "moTa": "Dầu gội hương nước hoa Pure Hinoki Ninemila 1000ml: 50.000 ppm nước gỗ bách Hinoki Jeju, Piroctone Olamine điều tiết dầu, tóc mềm, lưu hương. Thuần chay."
+    }
   },
   {
     "id": "hinoki-dau-xa",
@@ -1032,7 +1064,11 @@
       "niemYet": 589000,
       "moBan": 560000
     },
-    "kenhMua": "lien-he"
+    "kenhMua": "lien-he",
+    "seo": {
+      "tieuDe": "Dầu xả nước hoa Pure Hinoki thuần chay 1000ml | Ninemila",
+      "moTa": "Dầu xả hương nước hoa Pure Hinoki Ninemila 1000ml: keratin, collagen và nước gỗ bách Hinoki Jeju dưỡng tóc khô xơ mềm mượt, lưu hương nước hoa. Thuần chay."
+    }
   },
   {
     "id": "phu-bac-bubble-easy",
@@ -1117,7 +1153,11 @@
       "niemYet": 329000,
       "moBan": 319000
     },
-    "kenhMua": "lien-he"
+    "kenhMua": "lien-he",
+    "seo": {
+      "tieuDe": "Gội phủ bạc tại nhà Bubble Easy thuần chay | Ninemila",
+      "moTa": "Gội phủ bạc Bubble Easy Ninemila: dạng bọt tự nhuộm tại nhà, lên màu sau 10 phút nhờ công nghệ đã cấp bằng sáng chế. Không mùi, thuần chay, 2 màu đen, nâu."
+    }
   },
   {
     "id": "hinoki-sua-tam",
@@ -1216,7 +1256,11 @@
       "niemYet": 589000,
       "moBan": 560000
     },
-    "kenhMua": "lien-he"
+    "kenhMua": "lien-he",
+    "seo": {
+      "tieuDe": "Sữa tắm nước hoa Pure Hinoki thuần chay 1000ml | Ninemila",
+      "moTa": "Sữa tắm hương nước hoa Pure Hinoki Ninemila 1000ml: ceramide từ dầu hạt củng cố hàng rào da, nước gỗ bách Hinoki Jeju cân bằng ẩm, lưu hương. Thuần chay."
+    }
   },
   {
     "id": "hinoki-duong-the",
@@ -1315,6 +1359,10 @@
       "niemYet": 589000,
       "moBan": 560000
     },
-    "kenhMua": "lien-he"
+    "kenhMua": "lien-he",
+    "seo": {
+      "tieuDe": "Dưỡng thể nước hoa Pure Hinoki thuần chay 1000ml | Ninemila",
+      "moTa": "Sữa dưỡng thể hương nước hoa Pure Hinoki Ninemila 1000ml: bơ hạt mỡ, glycerin dưỡng ẩm sâu cho da khô, mềm mịn không bết dính, lưu hương. Thuần chay."
+    }
   }
 ]

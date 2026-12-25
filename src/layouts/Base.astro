@@ -14,8 +14,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, SUA } from "../lib/data";
 
-interface Props { title?: string; description?: string; image?: string; ld?: object[]; }
-const { title, description = SITE.moTa, image = "/img/og.jpg", ld = [] } = Astro.props;
+interface Props { title?: string; titleFull?: string; description?: string; image?: string; ld?: object[]; }
+const { title, titleFull, description = SITE.moTa, image = "/img/og.jpg", ld = [] } = Astro.props;
 // Bản xem thử (GitHub Pages): BASE = thư mục con, NOINDEX = ẩn khỏi Google. Khi gắn tên miền thật: bỏ 2 biến này.
 const ORIGIN = import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn";
 const BASE = import.meta.env.PUBLIC_BASE || "";
@@ -23,7 +23,8 @@ const NOINDEX = !!import.meta.env.PUBLIC_NOINDEX;
 const ogImg = ORIGIN + BASE + image;
 const ogUrl = ORIGIN + BASE + Astro.url.pathname;
 // tiêu đề trên Google nên ≤ ~65 ký tự: tiêu đề dài thì rút gọn đuôi thương hiệu
-const fullTitle = !title ? "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia" : title.length <= 45 ? `${title} | Ninemila Việt Nam` : title.length <= 54 ? `${title} | Ninemila` : title;
+// titleFull: tiêu đề Google viết riêng (vd trang sản phẩm, san-pham.json seo.tieuDe), dùng nguyên văn
+const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm sóc tóc và da đầu từ men bia" : title.length <= 45 ? `${title} | Ninemila Việt Nam` : title.length <= 54 ? `${title} | Ninemila` : title;
 ---
 <!doctype html>
 <html lang="vi">

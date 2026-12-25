@@ -22,7 +22,7 @@ const ldSp = { "@type": "Product", name: tenDay, image: anh.slice(0, 4).map((a) 
   ...(sp.gia ? { offers: { "@type": "Offer", price: sp.gia.moBan, priceCurrency: "VND", availability: "https://schema.org/InStock", url: `${GOC}/san-pham/${sp.id}/`, seller: { "@type": "Organization", name: "Ninemila Việt Nam" } } } : {}) };
 const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "/"], ["Sản phẩm", "/san-pham/"], [tenDay, `/san-pham/${sp.id}/`]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: GOC + u })) };
 ---
-<Base title={tenDay} description={sp.moTa.slice(0, 155)} image={anh[0]} ld={[ldSp, ldDuong]}>
+<Base title={tenDay} titleFull={sp.seo?.tieuDe} description={sp.seo?.moTa || sp.moTa.slice(0, 155)} image={anh[0]} ld={[ldSp, ldDuong]}>
   <section class="pd">
     <div class="wrap pd-in">
       <div class="pd-gal">
