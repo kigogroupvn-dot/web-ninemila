@@ -53,7 +53,7 @@ Kích thước ảnh chuẩn cho từng vị trí: xem `docs/quy-chuan-anh.png`.
    - 1 bản ghi **CNAME** cho `www`: `kigogroupvn-dot.github.io`
 3. Kho GitHub → Settings → Pages → Custom domain = `ninemila.vn`, đã bật **Enforce HTTPS** (chứng chỉ miễn phí, tự gia hạn).
 4. File `.github/workflows/xem-thu.yml`: `PUBLIC_ORIGIN: https://ninemila.vn` (không còn chế độ ẩn Google).
-5. Việc tiếp theo: khai báo web với Google Search Console và gửi `https://ninemila.vn/sitemap.xml`.
+5. Google Search Console: đã xác minh bằng bản ghi **TXT** `google-site-verification=…` ở Nhân Hòa (**không được xóa**) và đã gửi `https://ninemila.vn/sitemap.xml` (25/12/2026). Đăng nhập search.google.com/search-console bằng tài khoản Google của công ty để xem từ khóa, lượt hiển thị.
 
 ## 5. Dành cho lập trình viên (khi cần đổi giao diện)
 
