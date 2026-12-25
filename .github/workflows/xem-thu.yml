@@ -1,5 +1,5 @@
-# Đưa bản xem thử lên GitHub Pages mỗi khi đẩy code lên nhánh main.
-name: Bản xem thử
+# Dựng và đưa web ninemila.vn lên GitHub Pages mỗi khi đẩy code lên nhánh main.
+name: Dựng web ninemila.vn
 on:
   push:
     branches: [main]
@@ -15,9 +15,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PUBLIC_ORIGIN: https://kigogroupvn-dot.github.io
-      PUBLIC_BASE: /web-ninemila
-      PUBLIC_NOINDEX: "1"
+      # Web chính thức ninemila.vn (25/12/2026). Bản xem thử cũ dùng PUBLIC_BASE=/web-ninemila + PUBLIC_NOINDEX=1.
+      PUBLIC_ORIGIN: https://ninemila.vn
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
