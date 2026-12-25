@@ -11,7 +11,8 @@ for (const f of walk("dist").filter((f) => f.endsWith(".html"))) {
   const s = fs.readFileSync(f, "utf8");
   const t = s
     .replace(/\b(href|src|poster|data-src|action)="\/(?!\/)/g, `$1="${BASE}/`)
-    .replace(/"anh":"\/(?!\/)/g, `"anh":"${BASE}/`);
+    .replace(/"anh":"\/(?!\/)/g, `"anh":"${BASE}/`)
+    .replace(/\bsrcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`);
   if (t !== s) { fs.writeFileSync(f, t); n++; }
 }
 console.log(`Đã thêm ${BASE} vào ${n} trang.`);

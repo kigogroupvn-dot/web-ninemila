@@ -22,7 +22,7 @@
 
   // ---------- áp nội dung ----------
   function datChu(k, html) { $$(`[data-k="${k}"]`).forEach((e) => { if (e.getAttribute("contenteditable") !== "true") e.innerHTML = html; e.classList.add("sua-da"); }); }
-  function datAnh(k, src) { $$(`img[data-ka="${k}"]`).forEach((e) => { e.src = src; e.classList.remove("fp"); e.style.objectPosition = "50% 50%"; }); }
+  function datAnh(k, src) { $$(`img[data-ka="${k}"]`).forEach((e) => { e.removeAttribute("srcset"); e.src = src; e.classList.remove("fp"); e.style.objectPosition = "50% 50%"; }); }
   function apDung(b) { for (const [k, v] of Object.entries(b.chu || {})) datChu(k, v); for (const [k, v] of Object.entries(b.anh || {})) datAnh(k, v.startsWith("data:") ? v : BASE + v); }
 
   $$("[data-k]").forEach((e) => (goc.chu[e.dataset.k] ??= e.innerHTML));

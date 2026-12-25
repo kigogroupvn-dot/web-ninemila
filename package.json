@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "astro": "^5.18.2",
-    "node-html-parser": "^6.1.13"
+    "node-html-parser": "^6.1.13",
+    "sharp": "^0.34.5"
   }
 }

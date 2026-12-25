@@ -10,12 +10,12 @@ import { SITE, fp } from "../lib/data";
       <h1 class="tt">Liên hệ <b>Ninemila</b></h1>
       <p class="lead">Bạn cần tư vấn chọn sản phẩm hoặc có câu hỏi về Ninemila? Hãy liên hệ với chúng tôi qua các kênh dưới đây.</p>
       <div class="lh-info">
-        <div><h3>Hotline</h3><p><a href={`tel:${SITE.hotline}`}>{SITE.hotline}</a></p></div>
-        <div><h3>Zalo</h3><p><a href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">{SITE.zalo}</a></p></div>
-        <div><h3>Fanpage</h3><p><a href={SITE.mangXaHoi.facebook} target="_blank" rel="noopener">facebook.com/ninemila.vn</a></p></div>
-        <div><h3>Địa chỉ</h3><p>{SITE.diaChi}</p></div>
+        <div><h2 class="lh-h">Hotline</h2><p><a href={`tel:${SITE.hotline}`}>{SITE.hotline}</a></p></div>
+        <div><h2 class="lh-h">Zalo</h2><p><a href={`https://zalo.me/${SITE.zalo}`} target="_blank" rel="noopener">{SITE.zalo}</a></p></div>
+        <div><h2 class="lh-h">Fanpage</h2><p><a href={SITE.mangXaHoi.facebook} target="_blank" rel="noopener">facebook.com/ninemila.vn</a></p></div>
+        <div><h2 class="lh-h">Địa chỉ</h2><p>{SITE.diaChi}</p></div>
       </div>
-      <h3 class="lh-t">Mua hàng chính hãng</h3>
+      <h2 class="lh-t">Mua hàng chính hãng</h2>
       <div class="lh-shop">
         <a class="btn btn-tiktok" href={SITE.shop.tiktok || "#"} target="_blank" rel="noopener">TikTok Shop</a>
         <a class="btn btn-buy" href={SITE.shop.shopee || "#"} target="_blank" rel="noopener">Shopee</a>
@@ -34,7 +34,7 @@ import { SITE, fp } from "../lib/data";
   .lh-txt .lead { margin-top: 14px; }
   .lh-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 32px 0; }
   .lh-info div { padding: 14px 0; border-top: 1px solid var(--line); }
-  .lh-info h3, .lh-t { font-family: var(--f-cond); font-weight: 700; font-size: 19px; text-transform: uppercase; }
+  .lh-info .lh-h, .lh-t { font-family: var(--f-cond); font-weight: 700; font-size: 19px; text-transform: uppercase; }
   .lh-info p { color: var(--cocoa); }
   .lh-shop { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .fm-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }

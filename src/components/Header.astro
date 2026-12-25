@@ -65,7 +65,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
 </header>
 <TimKiem />
 
-<div class="drawer" id="drawer" aria-hidden="true" data-pham="chung">
+<div class="drawer" id="drawer" aria-hidden="true" inert data-pham="chung">
   <div class="drawer-in">
     <details>
       <summary>Sản phẩm</summary>
@@ -172,6 +172,7 @@ const menBia = spTheoId("dau-goi-men-bia")!;
     d!.classList.toggle("open", open);
     b.setAttribute("aria-expanded", String(open));
     d!.setAttribute("aria-hidden", String(!open));
+    d!.toggleAttribute("inert", !open);
     document.body.style.overflow = open ? "hidden" : "";
   });
 </script>

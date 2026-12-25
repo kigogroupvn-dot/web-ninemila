@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx astro build
       - run: node tools/sua_build.mjs
+      - run: node tools/anh_nho.mjs
       - run: node tools/base_path.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

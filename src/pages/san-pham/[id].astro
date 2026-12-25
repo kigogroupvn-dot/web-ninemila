@@ -46,10 +46,10 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
         )}
         {sp.gia && <p class="pd-gia-n">Giá ưu đãi trên TikTok Shop và Shopee có thể thay đổi theo chương trình.</p>}
         <div class="pd-khong">{sp.khong.map((k) => <span>{k}</span>)}</div>
-        {sp.mau && <div class="pd-row"><h4>Màu</h4><p>{sp.mau.join(", ")}</p></div>}
-        <div class="pd-row"><h4>Thích hợp với</h4><p>{sp.thichHop}</p></div>
-        <div class="pd-row"><h4>Thành phần chính</h4><p>{sp.thanhPhanNgan}</p></div>
-        {sp.huong && <div class="pd-row"><h4>Mùi hương</h4><p>{sp.huong}</p></div>}
+        {sp.mau && <div class="pd-row"><h2 class="pd-rh">Màu</h2><p>{sp.mau.join(", ")}</p></div>}
+        <div class="pd-row"><h2 class="pd-rh">Thích hợp với</h2><p>{sp.thichHop}</p></div>
+        <div class="pd-row"><h2 class="pd-rh">Thành phần chính</h2><p>{sp.thanhPhanNgan}</p></div>
+        {sp.huong && <div class="pd-row"><h2 class="pd-rh">Mùi hương</h2><p>{sp.huong}</p></div>}
         {datQuaTinNhan(sp) ? (
         <div class="pd-buy">
           <a class="btn btn-tiktok" href={linkZalo()} target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a>
@@ -128,7 +128,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
             <img src={anhSp(sp, Math.min(ct.anhCachDung || 2, sp.soAnh))} alt={`Cách dùng ${sp.ten}`} loading="lazy" class="use-img" />
           </div>
           <div class="info reveal">
-            {ct.thongTin.map((r: string[]) => <div class="info-r"><h4>{r[0]}</h4><p>{r[1]}</p></div>)}
+            {ct.thongTin.map((r: string[]) => <div class="info-r"><h3 class="info-h">{r[0]}</h3><p>{r[1]}</p></div>)}
           </div>
         </div>
       </section>
@@ -180,6 +180,8 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
 <script>
   const big = document.getElementById("pd-big") as HTMLImageElement;
   document.querySelectorAll<HTMLButtonElement>(".pd-th").forEach((b) => b.addEventListener("click", () => {
+    // ảnh lớn có srcset (bản nhỏ cho điện thoại, thêm lúc build): đổi theo ảnh thu nhỏ được bấm
+    big.srcset = b.querySelector("img")?.getAttribute("srcset") || "";
     big.src = b.dataset.src!;
     document.querySelectorAll(".pd-th").forEach((x) => x.classList.toggle("on", x === b));
   }));
@@ -208,7 +210,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
   .pd-khong span { flex: 1 1 auto; text-align: center; font-size: 13px; padding: 10px 10px; border-left: 1px solid var(--line); }
   .pd-khong span:first-child { border-left: 0; }
   .pd-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .pd-row h4 { font-family: var(--f-body); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
+  .pd-row .pd-rh { font-family: var(--f-body); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
   .pd-row p { font-size: 15px; color: var(--cocoa); }
   .pd-gia { margin-top: 22px; background: var(--choco); color: var(--cream); padding: 16px 20px; }
   .pd-gia-l { font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: #F0C79C; }
@@ -263,7 +265,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
   .use-img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; }
   .info-r { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .info-r:first-child { border-top: 1px solid var(--espresso); }
-  .info-r h4 { font-family: var(--f-cond); font-weight: 700; font-size: 20px; text-transform: uppercase; margin: 0 0 4px; }
+  .info-r .info-h { font-family: var(--f-cond); font-weight: 700; font-size: 20px; text-transform: uppercase; margin: 0 0 4px; }
   .info-r p { font-size: 15px; color: var(--cocoa); }
   @media (max-width: 900px) { .use { grid-template-columns: 1fr; gap: 32px; } }
 
