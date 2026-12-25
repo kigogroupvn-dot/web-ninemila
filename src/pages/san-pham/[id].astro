@@ -14,7 +14,7 @@ const anh = galSp(sp);
 const nhomTen = sp.nhom === "co-the" ? "Chăm sóc cơ thể" : sp.nhom === "phu-bac" ? "Phủ bạc" : "Chăm sóc tóc";
 const lienQuan = (ct?.routine?.length ? ct.routine.map((id: string) => spTheoId(id)) : SP.filter((s) => s.id !== sp.id && s.nhom === sp.nhom)).filter(Boolean).slice(0, 4) as SanPham[];
 const bc = bcTheoSp(sp.id);
-const tt = linkMua("tiktok", sp), sh = linkMua("shopee", sp);
+const tt = linkMua("tiktok", sp), sh = linkMua("shopee", sp), kg = linkMua("kigora", sp);
 const tenDay = `${sp.ten}${sp.dungTich ? " " + sp.dungTich : ""}`;
 const GOC = (import.meta.env.PUBLIC_ORIGIN || "https://ninemila.vn") + (import.meta.env.PUBLIC_BASE || "");
 // dữ liệu sản phẩm cho Google (tên, ảnh, giá) để kết quả tìm kiếm hiện kèm giá và ảnh
@@ -59,6 +59,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
         <div class="pd-buy">
           <a class="btn btn-tiktok" href={tt || "#"} target="_blank" rel="noopener" data-mua={tt ? undefined : ""} data-ten={sp.ten}>Mua trên TikTok Shop</a>
           <a class="btn btn-buy" href={sh || "#"} target="_blank" rel="noopener" data-mua={sh ? undefined : ""} data-ten={sp.ten}>Mua trên Shopee</a>
+          {kg && <a class="btn btn-kigora" href={kg} target="_blank" rel="noopener">Mua trên Kigora.vn</a>}
         </div>
         )}
       </div>
@@ -172,7 +173,7 @@ const ldDuong = { "@type": "BreadcrumbList", itemListElement: [["Trang chủ", "
   <div class="stick" id="stick">
     <img src={anh[0]} alt={tenDay} />
     <span><b>{sp.ten}</b><small>{sp.gia ? vnd(sp.gia.moBan) : sp.dungTich}</small></span>
-    <button class="btn btn-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={tt} data-sh={sh}>Mua ngay</button>
+    <button class="btn btn-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={tt} data-sh={sh} data-kg={kg || undefined}>Mua ngay</button>
   </div>
   <DocViewer />
 </Base>

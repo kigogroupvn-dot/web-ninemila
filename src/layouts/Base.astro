@@ -99,6 +99,9 @@ const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm 
           <a class="buy-opt" id="buy-sh" target="_blank" rel="noopener">
             <b>Shopee</b><span>Gian hàng chính hãng Kigo</span>
           </a>
+          <a class="buy-opt bo-kg" id="buy-kg" target="_blank" rel="noopener" hidden>
+            <b>Kigora</b><span>Website chính hãng Kigo Group</span>
+          </a>
         </div>
         <p class="note" id="buy-miss" hidden>Link gian hàng đang được cập nhật.</p>
       </div>
@@ -118,6 +121,8 @@ const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm 
           document.getElementById("buy-lh").hidden = !lh; document.getElementById("buy-san").hidden = lh;
           const a = b.dataset.tt || shop.tiktok, c = b.dataset.sh || shop.shopee;
           tt.href = a || "#"; sh.href = c || "#";
+          // Kigora: chỉ hiện khi sản phẩm có link (data-kg)
+          const kg = document.getElementById("buy-kg"); kg.hidden = lh || !b.dataset.kg; if (b.dataset.kg) kg.href = b.dataset.kg;
           ten.textContent = b.dataset.ten || "";
           miss.hidden = lh || !!(a && c);
           box.hidden = false;
@@ -153,8 +158,10 @@ const fullTitle = titleFull ? titleFull : !title ? "Ninemila Việt Nam | Chăm 
       .buy-opt { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border: 1px solid var(--line); transition: .2s; }
       .buy-opt b { font-family: var(--f-cond); font-weight: 600; text-transform: uppercase; font-size: 22px; }
       .buy-opt span { font-size: 13px; color: var(--muted); }
+      .buy-opt[hidden] { display: none; }
       .buy-opt:first-child { background: #111; border-color: #111; color: #fff; }
-      .buy-opt:last-child { background: var(--orange); border-color: var(--orange); color: #fff; }
+      .buy-opt:nth-child(2) { background: var(--orange); border-color: var(--orange); color: #fff; }
+      .buy-opt.bo-kg { background: #971B25; border-color: #971B25; color: #fff; }
       .buy-opt span { color: rgba(255, 255, 255, .8) !important; }
       .buy-opt:hover { border-color: var(--espresso); }
     </style>

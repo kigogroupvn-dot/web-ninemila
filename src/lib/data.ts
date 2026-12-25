@@ -4,7 +4,7 @@ import site from "../data/site.json";
 import bangChung from "../data/bang-chung.json";
 import sua from "../data/sua.json";
 /** Chỗ team sửa trên web (chế độ ?sua): chữ, ảnh, link mua. Áp vào lúc build (tools/sua_build.mjs) */
-export const SUA = sua as { ver: number; chu: Record<string, string>; anh: Record<string, string>; sp: Record<string, { tiktok?: string; shopee?: string; moBan?: number; niemYet?: number }> };
+export const SUA = sua as { ver: number; chu: Record<string, string>; anh: Record<string, string>; sp: Record<string, { tiktok?: string; shopee?: string; kigora?: string; moBan?: number; niemYet?: number }> };
 
 export type SanPham = (typeof sanPham)[number] & { chiTiet?: any; banChay?: boolean; mau?: string[]; chuThich?: string };
 export const SP = sanPham as SanPham[];
@@ -42,7 +42,9 @@ export const linkZalo = () => (SITE.zalo ? `https://zalo.me/${SITE.zalo}` : "");
 export const linkFanpage = () => SITE.mangXaHoi.facebook || "";
 
 /** Link mua: link riêng của sản phẩm, không có thì về gian hàng chung, chưa có thì rỗng. */
-export function linkMua(kenh: "tiktok" | "shopee", sp?: SanPham) {
+export function linkMua(kenh: "tiktok" | "shopee" | "kigora", sp?: SanPham) {
+  // Kigora: chỉ sản phẩm có link riêng (7 sản phẩm có VAT), không có link chung
+  if (kenh === "kigora") return (((sp && (SUA.sp as any)[sp.id]?.kigora) || (sp?.link as any)?.kigora || "") as string);
   return ((sp && SUA.sp[sp.id]?.[kenh]) || sp?.link?.[kenh] || SITE.shop[kenh] || "") as string;
 }
 

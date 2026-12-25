@@ -241,7 +241,7 @@
   }
   async function hopLinkSp() {
     const md = hop(`<h3>Giá &amp; link từng sản phẩm</h3><p>Giá sửa ở đây sẽ đổi đồng bộ ở mọi nơi (thẻ sản phẩm, trang chi tiết, thanh mua điện thoại) sau khi lưu 1–2 phút. Link để trống thì nút Mua dẫn về gian hàng chung. Sản phẩm chưa có VAT đặt qua Zalo/Fanpage, không cần link.</p>
-      <div class="dong dau"><b>Sản phẩm</b><span>Giá mở bán</span><span>Giá niêm yết</span><span>Link TikTok Shop</span><span>Link Shopee</span></div><div class="sua-ds">Đang tải…</div>
+      <div class="dong dau"><b>Sản phẩm</b><span>Giá mở bán</span><span>Giá niêm yết</span><span>Link TikTok Shop</span><span>Link Shopee</span><span>Link Kigora</span></div><div class="sua-ds">Đang tải…</div>
       <div class="nut"><button class="chinh" data-xong>Xong</button></div>`, true);
     let ds = [];
     try { ds = await (await fetch(BASE + "/sua/sp.json", { cache: "no-store" })).json(); } catch { $(".sua-ds", md).textContent = "Không tải được danh sách sản phẩm."; return; }
@@ -252,7 +252,8 @@
         <input type="text" inputmode="numeric" data-kenh="moBan" placeholder="560.000" value="${so(n.moBan ?? s.moBan)}">
         <input type="text" inputmode="numeric" data-kenh="niemYet" placeholder="589.000" value="${so(n.niemYet ?? s.niemYet)}">
         <input type="url" data-kenh="tiktok" placeholder="Link TikTok Shop" value="${(n.tiktok ?? s.tiktok).replace(/"/g, "&quot;")}">
-        <input type="url" data-kenh="shopee" placeholder="Link Shopee" value="${(n.shopee ?? s.shopee).replace(/"/g, "&quot;")}"></div>`;
+        <input type="url" data-kenh="shopee" placeholder="Link Shopee" value="${(n.shopee ?? s.shopee).replace(/"/g, "&quot;")}">
+        <input type="url" data-kenh="kigora" placeholder="Link Kigora" value="${(n.kigora ?? s.kigora ?? "").replace(/"/g, "&quot;")}"></div>`;
     }).join("");
     md.addEventListener("change", (e) => {
       const i = e.target.closest("input"); if (!i) return;
@@ -266,7 +267,7 @@
       } else if (v && !/^https:\/\//.test(v)) { alert("Link phải bắt đầu bằng https://"); i.value = s[kenh]; return; }
       const n = (nhap.sp[s.id] ||= { ten: s.ten });
       n[kenh] = v;
-      if (["tiktok", "shopee", "moBan", "niemYet"].every((x) => (n[x] ?? s[x]) === s[x])) delete nhap.sp[s.id];
+      if (["tiktok", "shopee", "kigora", "moBan", "niemYet"].every((x) => (n[x] ?? s[x]) === s[x])) delete nhap.sp[s.id];
       capNhat();
     });
     $("[data-xong]", md).onclick = () => md.remove();

@@ -78,6 +78,8 @@ strong { font-weight: 600; }
 .btn-buy:hover { background: #d95600; border-color: #d95600; }
 .btn-tiktok { background: #111; border-color: #111; color: #fff; }
 .btn-tiktok:hover { background: #333; border-color: #333; }
+.btn-kigora { background: #971B25; border-color: #971B25; color: #fff; }
+.btn-kigora:hover { background: #7a141d; border-color: #7a141d; }
 .btn-tiktok-light { background: #fff; border-color: #fff; color: #111; }
 .btn-tiktok-light:hover { background: #e9e9e9; border-color: #e9e9e9; }
 .btn-line { background: transparent; color: var(--espresso); }

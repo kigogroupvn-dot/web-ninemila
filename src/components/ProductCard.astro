@@ -12,7 +12,7 @@ const { sp } = Astro.props;
   <a href={urlSp(sp)} class="pc2-n">{sp.ten}{sp.dungTich && ` ${sp.dungTich}`}</a>
   <p class="pc2-b">{sp.congDung}</p>
   {sp.gia && <p class="pc2-gia"><b>{vnd(sp.gia.moBan)}</b> <s>{vnd(sp.gia.niemYet)}</s></p>}
-  <button class="pc2-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={linkMua("tiktok", sp)} data-sh={linkMua("shopee", sp)}>Mua ngay</button>
+  <button class="pc2-buy" data-mua data-lh={datQuaTinNhan(sp) ? "1" : undefined} data-ten={sp.ten} data-tt={linkMua("tiktok", sp)} data-sh={linkMua("shopee", sp)} data-kg={linkMua("kigora", sp) || undefined}>Mua ngay</button>
 </article>
 
 <style>
