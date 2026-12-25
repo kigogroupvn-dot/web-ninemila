@@ -5,6 +5,7 @@ const anh = tl.trang.map((_: number, i: number) => `/bang-chung/${tl.id}-${i + 1
 const nhanNhom: Record<string, string> = { "lam-sang": "Thử nghiệm hiệu quả", "an-toan": "An toàn cho da", "sang-che": "Bằng sáng chế", "chung-nhan": "Chứng nhận" };
 ---
 <article class="pc" data-pham="chung" data-nhom={tl.nhom} data-sp={tl.sanPham.join(" ")}>
+  <div class="pc-in">
   <button class="pc-doc" data-xem={JSON.stringify(anh)} data-tieu-de={`${tl.ten} · ${tl.sanPhamTen}`} aria-label={`Xem tài liệu: ${tl.ten}`}>
     <img src={anh[0]} alt={`Trang bìa: ${tl.ten}`} loading="lazy" />
     <span class="pc-n">Xem ngay</span>
@@ -22,10 +23,12 @@ const nhanNhom: Record<string, string> = { "lam-sang": "Thử nghiệm hiệu qu
       {tl.ngay && <div><dt>Thời gian</dt><dd>{tl.ngay}</dd></div>}
     </dl>
   </div>
+  </div>
 </article>
 
 <style>
-  .pc { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 22px; background: var(--cream); border: 1px solid var(--line); }
+  .pc { container-type: inline-size; padding: 22px; background: var(--cream); border: 1px solid var(--line); min-width: 0; }
+  .pc-in { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; }
   .pc-doc { position: relative; align-self: start; background: #fff; box-shadow: 0 10px 22px -12px rgba(56, 14, 0, .35); transition: transform .3s; }
   .pc-doc:hover { transform: translateY(-3px); }
   .pc-doc img { width: 100%; aspect-ratio: 0.707; object-fit: cover; object-position: top; }
@@ -40,5 +43,6 @@ const nhanNhom: Record<string, string> = { "lam-sang": "Thử nghiệm hiệu qu
   .pc dl div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
   .pc dt { color: var(--muted); }
   .pc dd { margin: 0; }
-  @media (max-width: 600px) { .pc { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; } .pc-so { font-size: 28px; } }
+  @media (max-width: 600px) { .pc { padding: 16px; } .pc-so { font-size: 30px; } }
+  @container (max-width: 520px) { .pc-in { grid-template-columns: 1fr; gap: 14px; } .pc-doc { width: 110px; } }
 </style>

@@ -105,6 +105,8 @@ strong { font-weight: 600; }
 
 .grid { display: grid; gap: 28px; }
 .grid > * { min-width: 0; }
+/* lưới an toàn: không trang nào cuộn ngang (ảnh xoay, lề âm...) */
+html, body { overflow-x: clip; }
 .g-2 { grid-template-columns: repeat(2, 1fr); }
 .g-3 { grid-template-columns: repeat(3, 1fr); }
 .g-4 { grid-template-columns: repeat(4, 1fr); }
