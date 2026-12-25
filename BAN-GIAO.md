@@ -1,6 +1,6 @@
 # Bàn giao website Ninemila Việt Nam
 
-Cập nhật: 24/12/2026. File này nằm trong kho GitHub `kigogroupvn-dot/web-ninemila` và có bản PDF ở `docs/ban-giao/ban-giao-web-ninemila.pdf`.
+Cập nhật: 25/12/2026. File này nằm trong kho GitHub `kigogroupvn-dot/web-ninemila` và có bản PDF ở `docs/ban-giao/ban-giao-web-ninemila.pdf`.
 
 Đọc file này khi: mất tài khoản Claude, đổi người phụ trách, thuê lập trình viên mới, hoặc web gặp sự cố.
 
@@ -11,12 +11,12 @@ Cập nhật: 24/12/2026. File này nằm trong kho GitHub `kigogroupvn-dot/web-
 | Toàn bộ code, chữ, ảnh, lịch sử mọi lần sửa | Kho GitHub `kigogroupvn-dot/web-ninemila` | Công ty |
 | Dựng lại web sau mỗi lần lưu | GitHub Actions (tab Actions của kho) | Công ty |
 | Chạy web cho khách xem | GitHub Pages (miễn phí, không hết hạn) | Công ty |
-| Tên miền (khi mua) | Nhà đăng ký tên miền (PA Vietnam, Mắt Bão…) | Công ty |
+| Tên miền ninemila.vn (hết hạn 25/12/2027) | Nhân Hòa (nhanhoa.com), DNS của Nhân Hòa | Công ty |
 | Trang sửa nội dung | `<địa chỉ web>/admin` | Công ty |
 
-- Link hiện tại (bản xem thử, đang ẩn khỏi Google): https://kigogroupvn-dot.github.io/web-ninemila/
-- Trang sửa: https://kigogroupvn-dot.github.io/web-ninemila/admin
-- Trang cài đặt mật khẩu sửa: https://kigogroupvn-dot.github.io/web-ninemila/admin/cai-dat
+- Website: https://ninemila.vn (link cũ kigogroupvn-dot.github.io/web-ninemila tự chuyển về)
+- Trang sửa: https://ninemila.vn/admin
+- Trang cài đặt mật khẩu sửa: https://ninemila.vn/admin/cai-dat
 - Chi phí hằng tháng: 0đ. Chỉ trả tiền tên miền mỗi năm.
 
 Web **không phụ thuộc vào Claude**. Claude chỉ là người dựng và sửa code. Mọi thứ nằm trong GitHub của công ty, web vẫn chạy bình thường dù không ai đụng vào.
@@ -26,7 +26,7 @@ Web **không phụ thuộc vào Claude**. Claude chỉ là người dựng và s
 Mất tài khoản GitHub mới là mất hết. Hãy cất các thông tin sau ở nơi sếp cũng truy cập được:
 
 1. **Tài khoản GitHub `kigogroupvn-dot`**: email đăng nhập, mật khẩu, và **mã khôi phục 2 lớp (recovery codes)**. Tải mã khôi phục tại GitHub → Settings → Password and authentication → Recovery codes.
-2. **Tài khoản nhà đăng ký tên miền**, và nhớ **gia hạn hằng năm**. Quên gia hạn là mất tên miền.
+2. **Tài khoản Nhân Hòa** (nơi mua tên miền), nhớ **gia hạn trước 25/12/2027** và nộp **bản khai tên miền** có chữ ký số / dấu công ty. Quên gia hạn là mất tên miền.
 3. **Mật khẩu chung để sửa web** (`/admin`).
 4. **Chìa khóa GitHub dùng cho trang sửa** (tên "Sua web Ninemila" trong GitHub → Settings → Developer settings → Fine-grained tokens). Khi hết hạn hoặc lộ: xóa chìa khóa cũ, tạo chìa khóa mới rồi dán lại ở trang cài đặt.
 
@@ -43,15 +43,17 @@ Mất tài khoản GitHub mới là mất hết. Hãy cất các thông tin sau 
 
 Kích thước ảnh chuẩn cho từng vị trí: xem `docs/quy-chuan-anh.png`.
 
-## 4. Gắn tên miền khi đã mua
+## 4. Tên miền (đã gắn ngày 25/12/2026)
 
-1. Mua tên miền (ví dụ `ninemila.vn`).
-2. Vào trang quản lý tên miền, thêm bản ghi DNS:
+Đã làm xong. Ghi lại để kiểm tra khi có sự cố hoặc khi chuyển nhà đăng ký:
+
+1. Tên miền `ninemila.vn` mua ở Nhân Hòa (trang quản lý → Tên miền → nút **DNS Record**).
+2. Bản ghi DNS đang dùng:
    - 4 bản ghi **A** cho `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - 1 bản ghi **CNAME** cho `www`: `kigogroupvn-dot.github.io`
-3. Trong kho GitHub → Settings → Pages → Custom domain: điền tên miền, bấm Save, tích **Enforce HTTPS** khi GitHub cho phép (vài phút đến vài giờ).
-4. Sửa file `.github/workflows/xem-thu.yml`: đổi `PUBLIC_ORIGIN` thành `https://ninemila.vn`, **xóa** 2 dòng `PUBLIC_BASE` và `PUBLIC_NOINDEX` (để Google tìm thấy web).
-5. Khai báo web với Google Search Console và gửi `https://ninemila.vn/sitemap.xml`.
+3. Kho GitHub → Settings → Pages → Custom domain = `ninemila.vn`, đã bật **Enforce HTTPS** (chứng chỉ miễn phí, tự gia hạn).
+4. File `.github/workflows/xem-thu.yml`: `PUBLIC_ORIGIN: https://ninemila.vn` (không còn chế độ ẩn Google).
+5. Việc tiếp theo: khai báo web với Google Search Console và gửi `https://ninemila.vn/sitemap.xml`.
 
 ## 5. Dành cho lập trình viên (khi cần đổi giao diện)
 
