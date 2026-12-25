@@ -138,3 +138,6 @@ img.fp { object-position: var(--pd, 50% 50%); }
   .m-rail::-webkit-scrollbar { display: none; }
   .m-rail > * { scroll-snap-align: start; }
 }
+
+/* điện thoại: link chữ nhỏ (đường dẫn Trang chủ / ...) có vùng bấm đủ lớn mà không đổi bố cục */
+@media (max-width: 960px) { .crumb a { display: inline-block; padding: 8px 0; margin: -8px 0; } }
