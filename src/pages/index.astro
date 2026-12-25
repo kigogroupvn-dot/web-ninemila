@@ -223,15 +223,17 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
 
 <style>
   .hero { position: relative; background: var(--cream); }
-  .slide { display: none; grid-template-columns: minmax(0, min(46%, 640px)) 1fr; }
+  .slide { display: none; grid-template-columns: minmax(0, min(46%, 640px)) 1fr; max-width: 1600px; margin: 0 auto; }
   .slide.on { display: grid; animation: fade .7s ease; }
   @keyframes fade { from { opacity: .3; } }
   .slide-img { position: relative; overflow: hidden; aspect-ratio: 9 / 10; }
   .slide-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .slide-txt { align-self: center; padding: 60px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 80px 72px; max-width: 760px; }
+  /* màn rất rộng: khung chữ không bị bóp (trước đây max-width + lề phải theo màn hình làm chữ còn 1 từ/dòng ở 2560px) */
+  .slide-txt { align-self: center; padding: 60px var(--gutter) 80px 72px; }
+  .slide-txt > * { max-width: 640px; }
   .slide-txt .slide-h { font-size: clamp(40px, 4.6vw, 68px); color: var(--cocoa); margin: 8px 0 22px; }
   .slide-p { color: var(--cocoa); font-size: 16px; max-width: 46ch; margin-bottom: 34px; }
-  .dots { position: absolute; left: calc(46% + 72px); bottom: 40px; display: flex; gap: 10px; }
+  .dots { position: absolute; left: calc(max(0px, (100% - 1600px) / 2) + min(46%, 640px) + 72px); bottom: 40px; display: flex; gap: 10px; }
   .dots button { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
   .dots button.on { background: var(--orange); }
   @media (max-width: 860px) {
@@ -268,7 +270,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
   @media (max-width: 600px) { .bs-foot { flex-direction: column-reverse; } .bs-foot .btn { width: 100%; } }
 
 
-  .story { position: relative; text-align: center; }
+  .story { position: relative; text-align: center; max-width: 1920px; margin: 0 auto; }
   .story-card { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 40px)); background: rgba(254, 249, 245, .95); padding: 28px 32px 26px; }
   .story-card.reveal, .story-card.reveal.in { transform: translate(-50%, -50%); }
   .story-card .tt { font-size: clamp(28px, 3vw, 40px); }
@@ -289,7 +291,7 @@ const baiViet = TIPS.slice(0, 3).map((t) => ({ anh: t.anh, ngay: t.ngay, ten: t.
   @media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .cert-t { font-size: 22px; margin-bottom: 30px; } }
 
-  .tt-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); }
+  .tt-in { max-width: 1920px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; padding-left: max(var(--gutter), calc((min(100vw, 1920px) - var(--wrap)) / 2)); }
   .tt-l { padding: var(--section) 0; }
   .tt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 28px; }
   .tt-tabs button { padding: 10px 18px 9px; border: 1px solid var(--line); font-size: 15px; transition: .2s; background: var(--cream); }
