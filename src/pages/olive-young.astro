@@ -1,0 +1,232 @@
+---
+// Ninemila tại Olive Young — trang bằng chứng cho chuỗi bán lẻ và khách lẻ.
+// Ảnh chụp thật từ oliveyoung.co.kr (26/12/2026) ở public/olive-young/. Khung đỏ = vùng được dịch.
+// Đã duyệt 26/12/2026: có trong menu Về Ninemila, footer và sitemap.
+import Base from "../layouts/Base.astro";
+const OY = (id: string) => `https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=${id}`;
+const OY_BRAND = "https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%82%98%EC%9D%B8%EB%B0%80%EB%9D%BC";
+
+// khung đỏ: [trái, trên, rộng, cao] theo % ảnh
+type Khung = { o: [number, number, number, number]; han: string; vi: string };
+const ONLY: Khung = { o: [50.2, 10, 10.8, 15.8], han: "ONLY 올리브영 단독기획", vi: "Bộ sản phẩm bán riêng tại Olive Young" };
+const sp: { id: string; nhan: string; ten: string; oy: string; shot: string; khung: Khung[] }[] = [
+  {
+    id: "serum-men-bia", nhan: "Serum da đầu số 1", ten: "Serum dưỡng da đầu men bia", oy: OY("A000000219840"), shot: "/olive-young/serum-men-bia.webp",
+    khung: [
+      { o: [64.9, 9.8, 33.6, 7.4], han: "1등 두피세럼 / 특허 맥주효모", vi: "Serum da đầu số 1 · Men bia được cấp bằng sáng chế" },
+      { o: [64.9, 29.6, 12.6, 4], han: "★ 4.9 | 리뷰 5,540건", vi: "4.9 sao từ 5.540 lượt đánh giá" },
+      ONLY,
+    ],
+  },
+  {
+    id: "dau-goi-men-bia", nhan: "Dầu gội giảm rụng tóc số 1", ten: "Dầu gội men bia", oy: OY("A000000219838"), shot: "/olive-young/dau-goi-men-bia.webp",
+    khung: [
+      { o: [64.9, 9.8, 33.6, 7.4], han: "1등 탈모샴푸 / 특허 맥주효모", vi: "Dầu gội giảm rụng tóc số 1 · Men bia được cấp bằng sáng chế" },
+      { o: [64.9, 32.5, 12.6, 4], han: "★ 4.9 | 리뷰 3,268건", vi: "4.9 sao từ 3.268 lượt đánh giá" },
+      ONLY,
+    ],
+  },
+  {
+    id: "tay-te-bao-chet-men-bia", nhan: "Làm sạch sâu da đầu", ten: "Tẩy tế bào chết da đầu men bia", oy: OY("A000000230508"), shot: "/olive-young/tay-te-bao-chet-men-bia.webp",
+    khung: [
+      { o: [64.9, 9.8, 33.6, 7.4], han: "지성두피케어 / 딥클렌징", vi: "Chăm sóc da đầu dầu · Làm sạch sâu" },
+      { o: [64.9, 32.5, 11.6, 4], han: "★ 4.9 | 리뷰 920건", vi: "4.9 sao từ 920 lượt đánh giá" },
+    ],
+  },
+  {
+    id: "dau-hat-duong-toc", nhan: "Dưỡng tóc mềm mượt", ten: "Dầu hạt dưỡng tóc", oy: OY("A000000254008"), shot: "/olive-young/dau-hat-duong-toc.webp",
+    khung: [
+      { o: [64.9, 9.8, 28, 4.6], han: "시드오일 헤어에센스", vi: "Tinh chất dưỡng tóc dầu hạt" },
+      { o: [64.9, 26.2, 11.2, 4], han: "★ 5 | 리뷰 535건", vi: "5.0 sao từ 535 lượt đánh giá" },
+    ],
+  },
+];
+---
+<Base title="Thành tích tại Olive Young" description="Ninemila – thương hiệu hạng 1 ngành hàng Hair Care tại Olive Young Hàn Quốc, 4.9/5 sao từ hơn 10.000 lượt đánh giá. Hình ảnh chụp từ trang bán chính thức của Olive Young.">
+  <!-- MỞ ĐẦU: kiểu banner chia đôi -->
+  <section class="oy-hero">
+    <div class="oy-hero-img"><img src="/img/md/4-sp-ban.webp" alt="Bộ sản phẩm men bia Ninemila" fetchpriority="high" /></div>
+    <div class="oy-hero-txt">
+      <p class="cap">Sản phẩm nội địa Hàn Quốc</p>
+      <h1 class="oy-h1">Hạng 1 Hair Care tại Olive Young</h1>
+      <p class="oy-p">Bộ sản phẩm men bia Ninemila dẫn đầu ngành hàng Hair Care tại Olive Young, chuỗi mỹ phẩm lớn nhất Hàn Quốc, xuất sắc nhận được đánh giá trung bình lên tới 4.9/5 sao từ hơn 10.000 lượt đánh giá tại Website của Olive Young Hàn Quốc.</p>
+      <a href={OY_BRAND} target="_blank" rel="noopener" class="btn btn-buy oy-btn">Xem trực tiếp tại website Olive Young</a>
+    </div>
+  </section>
+
+  <section class="nums glow">
+    <div class="wrap">
+      <div class="nums-in">
+        <div class="reveal"><b>Hạng 1</b><span>ngành hàng Hair Care trên Olive Young*</span></div>
+        <div class="reveal"><b>4.9/5 ★</b><span>từ 10.263 lượt đánh giá trên Olive Young</span></div>
+        <div class="reveal"><b>5,1 triệu</b><span>sản phẩm đã bán trên toàn thương hiệu*</span></div>
+      </div>
+      <p class="nums-note">*Theo thông tin trên trang sản phẩm Ninemila tại Olive Young. Số lượt đánh giá cập nhật ngày 26/12/2026.</p>
+    </div>
+  </section>
+
+  <!-- HẠNG 1: chia đôi -->
+  <section class="oy-row oy-top" id="hang-1">
+    <div class="oy-row-in">
+      <div class="oy-row-img reveal">
+        <div class="oy-shot">
+          <img src="/olive-young/banner-top1-serum.webp" width="755" height="662" loading="lazy" alt="Banner Hạng 1 Olive Young trong trang serum men bia" />
+          <span class="oy-k" style="left:12%;top:78%;width:76%;height:15%"><i>1</i></span>
+        </div>
+      </div>
+      <div class="oy-row-txt reveal">
+        <p class="cap">Bằng chứng từ Olive Young</p>
+        <h2 class="oy-h2">Hạng 1 trên Olive Young</h2>
+        <div class="oy-dich lon">
+          <div><i>1</i><p><small>올리브영 1위</small>Hạng 1 Olive Young</p></div>
+        </div>
+        <div class="oy-shot oy-strip">
+          <img src="/olive-young/banner-top1-dau-goi.webp" width="755" height="176" loading="lazy" alt="Banner Hạng 1 bảng xếp hạng Hair Care Olive Young trong trang dầu gội men bia" />
+          <span class="oy-k" style="left:2.5%;top:8%;width:95%;height:84%"><i>2</i></span>
+        </div>
+        <div class="oy-dich lon">
+          <div><i>2</i><p><small>올리브영 헤어케어 판매 랭킹 1위</small>Hạng 1 bảng xếp hạng bán chạy Hair Care Olive Young</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TỪNG SẢN PHẨM: chia đôi, xen kẽ trái phải -->
+  {sp.map((s, k) => (
+    <section class={"oy-row" + (k % 2 ? "" : " rev")} id={s.id}>
+      <div class="oy-row-in">
+        <div class="oy-row-img reveal">
+          <a class="oy-shot" href={s.shot} target="_blank" rel="noopener" title="Bấm để xem ảnh lớn">
+            <img src={s.shot} width="1417" height="960" loading="lazy" alt={`Ảnh chụp trang bán ${s.ten} trên Olive Young`} />
+            {s.khung.map((x, i) => <span class="oy-k" style={`left:${x.o[0]}%;top:${x.o[1]}%;width:${x.o[2]}%;height:${x.o[3]}%`}><i>{i + 1}</i></span>)}
+          </a>
+        </div>
+        <div class="oy-row-txt reveal">
+          <p class="cap">{s.nhan}</p>
+          <h2 class="oy-h2">{s.ten}</h2>
+          <div class="oy-dich lon">
+            {s.khung.map((x, i) => <div><i>{i + 1}</i><p><small>{x.han}</small>{x.vi}</p></div>)}
+          </div>
+          <a href={s.oy} target="_blank" rel="noopener" class="btn btn-buy oy-btn">Xem trực tiếp tại website Olive Young</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- ĐÁNH GIÁ -->
+  <section class="section oy-rv">
+    <div class="wrap">
+      <div class="oy-head reveal">
+        <p class="cap">Từ khách hàng Hàn Quốc</p>
+        <h2 class="tt">Khách hàng <b>nói gì</b></h2>
+      </div>
+      <div class="oy-two">
+        <figure class="oy-card reveal">
+          <div class="oy-shot">
+            <img src="/olive-young/danh-gia-serum-tong.webp" width="760" height="445" loading="lazy" alt="Thống kê đánh giá serum men bia trên Olive Young" />
+            <span class="oy-k" style="left:9%;top:23%;width:27%;height:23%"><i>1</i></span>
+            <span class="oy-k" style="left:40%;top:19%;width:10%;height:32%"><i>2</i></span>
+          </div>
+          <figcaption class="oy-dich">
+            <div><i>1</i><p><small>4.9 · 총 5,540건</small>4.9 sao từ 5.540 lượt đánh giá</p></div>
+            <div><i>2</i><p><small>95% · 5점</small>95% khách chấm 5 sao</p></div>
+            <span class="oy-from">Serum dưỡng da đầu men bia</span>
+          </figcaption>
+        </figure>
+        <figure class="oy-card reveal">
+          <div class="oy-shot">
+            <img src="/olive-young/danh-gia-dau-goi-tong.webp" width="760" height="520" loading="lazy" alt="Thống kê đánh giá dầu gội men bia trên Olive Young" />
+            <span class="oy-k" style="left:32.5%;top:17%;width:57.5%;height:16.5%"><i>1</i></span>
+            <span class="oy-k" style="left:32.5%;top:34.5%;width:57.5%;height:16.5%"><i>2</i></span>
+          </div>
+          <figcaption class="oy-dich">
+            <div><i>1</i><p><small>세정력 아주 만족해요 82% · 자극도 자극없이 순해요 85%</small>82% rất hài lòng độ sạch · 85% khen dịu nhẹ, không kích ứng</p></div>
+            <div><i>2</i><p><small>거품이 풍성해요 84% · 향 아주 만족해요 84%</small>84% khen bọt dày · 84% rất hài lòng mùi hương</p></div>
+            <span class="oy-from">Dầu gội men bia</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+</Base>
+
+<style>
+  /* mở đầu chia đôi như banner trang chủ */
+  .oy-hero { display: grid; grid-template-columns: minmax(0, min(50%, 720px)) 1fr; max-width: 1600px; margin: 0 auto; background: var(--cream); }
+  .oy-hero-img { position: relative; overflow: hidden; aspect-ratio: 9 / 10; }
+  .oy-hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
+  .oy-hero-txt { align-self: center; padding: 60px var(--gutter) 80px 72px; }
+  .oy-hero-txt > * { max-width: 620px; }
+  .oy-h1 { font-family: var(--f-title); font-size: clamp(40px, 4.6vw, 68px); line-height: 1.08; color: var(--cocoa); margin: 8px 0 22px; }
+  .oy-p { color: var(--cocoa); font-size: 16px; max-width: 46ch; margin-bottom: 34px; }
+  @media (max-width: 860px) {
+    .oy-hero { grid-template-columns: 1fr; }
+    .oy-hero-img { aspect-ratio: 4 / 3; }
+    .oy-hero-txt { padding: 26px var(--gutter) 56px; }
+    .oy-h1 { font-size: 34px; margin: 4px 0 14px; }
+    .oy-p { font-size: 15px; margin-bottom: 24px; }
+    .oy-hero-txt .btn { width: 100%; }
+  }
+
+  .nums { padding: 72px 0 56px; }
+  .nums-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+  .nums b { display: block; font-family: var(--f-cond); font-weight: 700; font-size: clamp(40px, 4.4vw, 64px); text-transform: uppercase; color: var(--amber); line-height: 1.1; }
+  .nums span { font-size: 15px; color: rgba(254, 249, 245, .78); }
+  .nums-note { margin-top: 36px; text-align: center; font-size: 12px; color: rgba(254, 249, 245, .5); }
+  @media (max-width: 760px) { .nums-in { grid-template-columns: 1fr; gap: 28px; } .nums { padding: 56px 0 44px; } }
+
+  .oy-head { text-align: center; margin-bottom: 44px; }
+  .oy-head .tt { margin-top: 6px; }
+
+  /* ảnh chụp + khung đỏ */
+  .oy-shot { position: relative; display: block; background: #fff; }
+  .oy-shot img { display: block; width: 100%; height: auto; }
+  a.oy-shot { cursor: zoom-in; }
+  .oy-k { position: absolute; border: 3px solid #E0261B; border-radius: 4px; box-shadow: 0 0 0 3px rgba(224, 38, 27, .15); pointer-events: none; }
+  .oy-k i { position: absolute; top: -13px; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: #E0261B; color: #fff; font: 600 13px/24px var(--f-body); font-style: normal; text-align: center; }
+
+  /* bản dịch */
+  .oy-dich > div { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .oy-dich > div:first-child { border-top: 0; }
+  .oy-dich i { flex: none; width: 26px; height: 26px; margin-top: 4px; border-radius: 50%; background: #E0261B; color: #fff; font: 600 13px/26px var(--f-body); font-style: normal; text-align: center; }
+  .oy-dich p { font-family: var(--f-title); font-size: 21px; line-height: 1.3; color: var(--espresso); }
+  .oy-dich small { display: block; font-family: var(--f-body); font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+  .oy-dich.lon p { font-size: clamp(20px, 1.9vw, 26px); }
+  .oy-from { display: block; margin-top: 10px; font-family: var(--f-cond); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--copper); }
+
+  .oy-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .oy-card { margin: 0; background: #fff; border: 1px solid var(--line); }
+  .oy-card .oy-shot { border-bottom: 1px solid var(--line); }
+  .oy-card figcaption { padding: 18px 24px 22px; }
+  @media (max-width: 860px) { .oy-two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .oy-card figcaption { padding: 14px 16px 18px; } }
+
+  /* hàng sản phẩm chia đôi, xen kẽ trái phải (ảnh luôn ở cột rộng) */
+  .oy-row { background: var(--cream-2); padding: 72px 0; }
+  .oy-row.rev { background: var(--cream); }
+  .oy-row-in { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .oy-row.rev .oy-row-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+  .oy-row.rev .oy-row-img { order: 2; }
+  .oy-top .oy-row-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .oy-strip { margin: 22px 0 8px; border: 1px solid var(--line); }
+  .oy-row-img .oy-shot { border: 1px solid var(--line); box-shadow: 0 24px 50px -30px rgba(45, 8, 0, .45); }
+  .oy-h2 { font-family: var(--f-title); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.12; color: var(--cocoa); margin: 6px 0 18px; }
+  .oy-row-txt .btn { margin-top: 22px; }
+  @media (max-width: 860px) {
+    .oy-row { padding: 48px 0; }
+    .oy-row-in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .oy-row.rev .oy-row-in, .oy-top .oy-row-in { grid-template-columns: minmax(0, 1fr); }
+    .oy-row.rev .oy-row-img { order: 0; }
+    .oy-row-txt .btn { width: 100%; }
+    .oy-k { border-width: 2px; }
+    .oy-k i { width: 18px; height: 18px; font-size: 11px; line-height: 18px; top: -10px; left: -10px; }
+  }
+
+  .oy-rv { background: var(--cream); }
+
+  /* nút "Xem trực tiếp tại website Olive Young": nổi bật */
+  .oy-btn { padding: 18px 28px; font-size: 18px; letter-spacing: .04em; box-shadow: 0 14px 30px -14px rgba(241, 97, 0, .85); }
+  .oy-btn:hover { box-shadow: 0 18px 34px -14px rgba(241, 97, 0, .95); }
+  @media (max-width: 860px) { .oy-btn { width: 100%; justify-content: center; padding: 16px 18px; font-size: 16px; } }
+</style>
